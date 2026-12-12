@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="0%" r="80%">
+      <stop offset="0%" stop-color="#1e2a52"/>
+      <stop offset="100%" stop-color="#0b1026"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <g fill="#f6ecd8" opacity="0.35">
+    <circle cx="140" cy="110" r="3"/><circle cx="310" cy="70" r="2"/><circle cx="470" cy="140" r="2"/>
+    <circle cx="880" cy="90" r="3"/><circle cx="1050" cy="150" r="2"/><circle cx="760" cy="60" r="2"/>
+  </g>
+  <g transform="translate(470 120) scale(2.1)">
+    <path d="M20 24 17 13l9 6zM44 24l3-11-9 6z" fill="#caa27a" stroke="#2a2118" stroke-width="1.5"/>
+    <path d="M32 14c-9 0-15 7-15 17 0 11 6 19 15 19s15-8 15-19c0-10-6-17-15-17z" fill="#caa27a" stroke="#2a2118" stroke-width="1.5"/>
+    <ellipse cx="32" cy="36" rx="9" ry="10" fill="#f3e6d0"/>
+    <circle cx="26" cy="28" r="5" fill="#fdfbf4"/><circle cx="38" cy="28" r="5" fill="#fdfbf4"/>
+    <circle cx="27" cy="29" r="2.4" fill="#2a2118"/><circle cx="37" cy="29" r="2.4" fill="#2a2118"/>
+    <path d="M32 33l-3 4h6z" fill="#c9a227"/>
+  </g>
+  <text x="600" y="470" text-anchor="middle" font-family="Georgia, serif" font-size="72" fill="#f6ecd8">Owl Post</text>
+  <text x="600" y="525" text-anchor="middle" font-family="Georgia, serif" font-size="30" fill="#c9a227">You've received an owl post</text>
+</svg>
