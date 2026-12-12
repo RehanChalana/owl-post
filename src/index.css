@@ -1,3 +1,7 @@
+@import '@fontsource/im-fell-english/400.css';
+@import '@fontsource/im-fell-english/400-italic.css';
+@import '@fontsource/caveat/600.css';
+
 @tailwind base;
 @tailwind components;
 
@@ -438,7 +442,9 @@ textarea {
       color-mix(in srgb, var(--paper-line, #d8c9a6) 35%, transparent),
       transparent 55%
     ),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='320' height='320'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.34'/></svg>"),
     var(--paper, #f6ecd8);
+  background-blend-mode: normal, multiply, normal;
   padding: clamp(1.4rem, 4.5vw, 2.7rem);
   color: var(--ink, #2a2118);
   font-family: var(--font-letter, Georgia, serif);
@@ -458,15 +464,19 @@ textarea {
   margin: 0;
   overflow-wrap: anywhere;
   white-space: pre-wrap;
+  color: var(--ink, #2a2118);
   font-size: clamp(1.05rem, 2.4vw, 1.24rem);
   line-height: 1.78;
+  text-shadow: 0 0 1px rgba(42, 33, 24, 0.35);
 }
 
 .letter-from {
-  margin: 1.5rem 0 0;
+  margin: 1.2rem 0 0;
   text-align: right;
-  color: var(--muted, #6b5c48);
-  font-style: italic;
+  color: color-mix(in srgb, var(--ink, #2a2118) 82%, #26315e);
+  font-family: var(--font-sign, 'Caveat', cursive);
+  font-size: 1.7rem;
+  line-height: 1.2;
 }
 
 .letter-compact {
@@ -506,7 +516,10 @@ textarea {
   top: 10%;
   bottom: 8%;
   border-radius: 4px;
-  background: var(--paper, #f6ecd8);
+  background:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='320' height='320'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.3'/></svg>"),
+    var(--paper, #f6ecd8);
+  background-blend-mode: multiply, normal;
   opacity: 0;
   transform: translateY(14%) scale(0.97);
   transition: transform 600ms cubic-bezier(0.2, 0.8, 0.2, 1), opacity 320ms ease;
@@ -581,9 +594,10 @@ textarea {
 }
 
 .sample-letter .sample-from {
-  margin-top: 0.7rem;
-  color: var(--muted, #6b5c48);
-  font-style: italic;
+  margin-top: 0.5rem;
+  color: color-mix(in srgb, var(--ink, #2a2118) 82%, #26315e);
+  font-family: var(--font-sign, 'Caveat', cursive);
+  font-size: 1.45rem;
   text-align: right;
 }
 
