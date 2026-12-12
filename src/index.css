@@ -76,6 +76,7 @@ textarea {
   position: relative;
   z-index: 1;
   display: inline-flex;
+  min-height: 44px;
   align-items: center;
   gap: 0.7rem;
   color: inherit;
@@ -90,7 +91,7 @@ textarea {
 
 .brand strong {
   display: block;
-  font-size: 1.05rem;
+  font-size: 1rem;
   letter-spacing: 0.01em;
 }
 
@@ -197,12 +198,12 @@ textarea {
 
 .error {
   margin: 0.9rem 0 0;
-  border: 1px solid color-mix(in srgb, #e05252 55%, transparent);
+  border: 1px solid var(--error-line, rgba(224, 82, 82, 0.55));
   border-radius: 10px;
-  background: color-mix(in srgb, #e05252 12%, transparent);
+  background: var(--error-fill, rgba(224, 82, 82, 0.14));
   padding: 0.65rem 0.8rem;
   font-size: 0.82rem;
-  color: #ffd7d7;
+  color: var(--error-text, #ffd7d7);
 }
 
 .btn {
@@ -231,7 +232,7 @@ textarea {
 
 .btn-primary {
   background: var(--accent, #c9a227);
-  color: var(--bg, #0b1026);
+  color: var(--on-accent, var(--bg, #0b1026));
 }
 
 .btn-ghost {
@@ -299,7 +300,7 @@ textarea {
   overflow: hidden;
   border: 1px solid color-mix(in srgb, var(--bg-ink, #f6ecd8) 16%, transparent);
   border-radius: 16px;
-  background: transparent;
+  background: var(--bg, transparent);
   padding: 0.8rem;
   text-align: left;
   color: inherit;
@@ -321,7 +322,7 @@ textarea {
   display: block;
   height: 7.5rem;
   overflow: hidden;
-  border-radius: 11px;
+  border-radius: 10px;
   background:
     radial-gradient(
       240px 120px at 20% 0%,
@@ -366,8 +367,8 @@ textarea {
   position: absolute;
   right: 10%;
   bottom: 6%;
-  width: 38%;
-  height: auto;
+  width: auto;
+  height: 82%;
   filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.25));
 }
 
@@ -376,6 +377,11 @@ textarea {
   flex-direction: column;
   gap: 0.15rem;
   padding: 0 0.2rem 0.2rem;
+  color: var(--bg-ink, inherit);
+}
+
+.title:focus {
+  outline: none;
 }
 
 .theme-copy strong {
@@ -400,7 +406,7 @@ textarea {
   background: transparent;
   padding: 0.7rem 0.4rem 0.6rem;
   color: inherit;
-  font-size: 0.76rem;
+  font-size: 0.8rem;
   cursor: pointer;
   transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
 }
@@ -499,7 +505,7 @@ textarea {
   right: 7%;
   top: 10%;
   bottom: 8%;
-  border-radius: 6px;
+  border-radius: 4px;
   background: var(--paper, #f6ecd8);
   opacity: 0;
   transform: translateY(14%) scale(0.97);
@@ -551,6 +557,52 @@ textarea {
 .envelope.is-open .envelope-letter {
   opacity: 1;
   transform: translateY(-34%) scale(1);
+  transition-delay: 250ms;
+}
+
+.envelope-sm {
+  width: 210px;
+}
+
+.sample-letter {
+  border-radius: 10px;
+  background: var(--paper, #f6ecd8);
+  padding: 1.1rem 1.25rem;
+  color: var(--ink, #2a2118);
+  font-family: var(--font-letter, Georgia, serif);
+  box-shadow: inset 0 0 0 1px var(--paper-line, #d8c9a6);
+  transform: rotate(-1.2deg);
+}
+
+.sample-letter p {
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.65;
+}
+
+.sample-letter .sample-from {
+  margin-top: 0.7rem;
+  color: var(--muted, #6b5c48);
+  font-style: italic;
+  text-align: right;
+}
+
+.step-dot-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  border: 0;
+  background: transparent;
+  padding: 0.25rem 0.35rem;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+}
+
+.step-dot-btn:hover .step-number {
+  border-color: var(--accent, #c9a227);
 }
 
 .envelope.is-open .envelope-seal {
@@ -610,6 +662,19 @@ textarea {
 }
 
 @tailwind utilities;
+
+@media (max-width: 639px) {
+  .wizard-nav {
+    position: sticky;
+    bottom: 0;
+    z-index: 20;
+    margin-inline: -0.5rem;
+    border-top: 1px solid color-mix(in srgb, var(--bg-ink, #f6ecd8) 14%, transparent);
+    background: color-mix(in srgb, var(--bg, #0b1026) 88%, transparent);
+    padding: 0.75rem 0.5rem calc(0.75rem + env(safe-area-inset-bottom));
+    backdrop-filter: blur(8px);
+  }
+}
 
 @media (prefers-reduced-motion: reduce) {
   *,

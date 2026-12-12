@@ -7,14 +7,13 @@ type Props = {
 }
 
 export default function Owl({ pose, className, title }: Props) {
-  const label = title ?? (pose === 'sleepy' ? 'A sleepy owl' : 'A small owl')
-
   return (
     <svg
       viewBox="0 0 120 120"
       className={className}
-      role="img"
-      aria-label={label}
+      {...(title
+        ? { role: 'img' as const, 'aria-label': title }
+        : { 'aria-hidden': true as const, focusable: false as const })}
       xmlns="http://www.w3.org/2000/svg"
     >
       <ellipse cx="60" cy="112" rx="30" ry="4" fill="var(--owl-shadow, rgba(0,0,0,.25))" />
@@ -112,13 +111,25 @@ export default function Owl({ pose, className, title }: Props) {
         </>
       )}
 
-      <path
-        d="M60 66 L53 75 L67 75 Z"
-        fill="var(--accent, #c9a227)"
-        stroke="var(--owl-dark, #2a2118)"
-        strokeWidth="2"
-        strokeLinejoin="round"
-      />
+      {pose === 'happy' ? (
+        <ellipse
+          cx="60"
+          cy="74"
+          rx="5.5"
+          ry="4.5"
+          fill="var(--accent, #c9a227)"
+          stroke="var(--owl-dark, #2a2118)"
+          strokeWidth="2"
+        />
+      ) : (
+        <path
+          d="M60 66 L53 75 L67 75 Z"
+          fill="var(--accent, #c9a227)"
+          stroke="var(--owl-dark, #2a2118)"
+          strokeWidth="2"
+          strokeLinejoin="round"
+        />
+      )}
 
       {pose === 'perched' && (
         <path

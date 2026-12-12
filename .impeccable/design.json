@@ -1,0 +1,515 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-12T14:24:27Z",
+  "title": "Design System: Owl Post",
+  "extensions": {
+    "colorMeta": {
+      "seal-gold": {
+        "role": "primary",
+        "displayName": "Seal Gold",
+        "canonical": "#c9a227",
+        "tonalRamp": [
+          "oklch(15% 0.1069 89.73)",
+          "oklch(26% 0.1297 89.73)",
+          "oklch(37% 0.1380 89.73)",
+          "oklch(48% 0.1380 89.73)",
+          "oklch(60% 0.1380 89.73)",
+          "oklch(72% 0.1380 89.73)",
+          "oklch(84% 0.1196 89.73)",
+          "oklch(95% 0.0690 89.73)"
+        ]
+      },
+      "envelope-blue": {
+        "role": "secondary",
+        "displayName": "Envelope Blue",
+        "canonical": "#1e2a52",
+        "tonalRamp": [
+          "oklch(15% 0.0576 268.98)",
+          "oklch(26% 0.0698 268.98)",
+          "oklch(37% 0.0743 268.98)",
+          "oklch(48% 0.0743 268.98)",
+          "oklch(60% 0.0743 268.98)",
+          "oklch(72% 0.0743 268.98)",
+          "oklch(84% 0.0644 268.98)",
+          "oklch(95% 0.0371 268.98)"
+        ]
+      },
+      "envelope-blue-deep": {
+        "role": "secondary",
+        "displayName": "Envelope Blue Deep",
+        "canonical": "#2f3f73",
+        "tonalRamp": [
+          "oklch(15% 0.0705 268.92)",
+          "oklch(26% 0.0855 268.92)",
+          "oklch(37% 0.0910 268.92)",
+          "oklch(48% 0.0910 268.92)",
+          "oklch(60% 0.0910 268.92)",
+          "oklch(72% 0.0910 268.92)",
+          "oklch(84% 0.0789 268.92)",
+          "oklch(95% 0.0455 268.92)"
+        ]
+      },
+      "owl-buff": {
+        "role": "tertiary",
+        "displayName": "Owl Buff",
+        "canonical": "#caa27a",
+        "tonalRamp": [
+          "oklch(15% 0.0557 66.33)",
+          "oklch(26% 0.0676 66.33)",
+          "oklch(37% 0.0719 66.33)",
+          "oklch(48% 0.0719 66.33)",
+          "oklch(60% 0.0719 66.33)",
+          "oklch(72% 0.0719 66.33)",
+          "oklch(84% 0.0623 66.33)",
+          "oklch(95% 0.0359 66.33)"
+        ]
+      },
+      "owl-belly": {
+        "role": "tertiary",
+        "displayName": "Owl Belly",
+        "canonical": "#f3e6d0",
+        "tonalRamp": [
+          "oklch(15% 0.0251 80.99)",
+          "oklch(26% 0.0305 80.99)",
+          "oklch(37% 0.0324 80.99)",
+          "oklch(48% 0.0324 80.99)",
+          "oklch(60% 0.0324 80.99)",
+          "oklch(72% 0.0324 80.99)",
+          "oklch(84% 0.0281 80.99)",
+          "oklch(95% 0.0162 80.99)"
+        ]
+      },
+      "owl-line": {
+        "role": "tertiary",
+        "displayName": "Owl Line",
+        "canonical": "#2a2118",
+        "tonalRamp": [
+          "oklch(15% 0.0164 66.64)",
+          "oklch(26% 0.0199 66.64)",
+          "oklch(37% 0.0212 66.64)",
+          "oklch(48% 0.0212 66.64)",
+          "oklch(60% 0.0212 66.64)",
+          "oklch(72% 0.0212 66.64)",
+          "oklch(84% 0.0184 66.64)",
+          "oklch(95% 0.0106 66.64)"
+        ]
+      },
+      "night-ink": {
+        "role": "neutral",
+        "displayName": "Night Ink",
+        "canonical": "#0b1026",
+        "tonalRamp": [
+          "oklch(15% 0.0353 271.58)",
+          "oklch(26% 0.0428 271.58)",
+          "oklch(37% 0.0456 271.58)",
+          "oklch(48% 0.0456 271.58)",
+          "oklch(60% 0.0456 271.58)",
+          "oklch(72% 0.0456 271.58)",
+          "oklch(84% 0.0395 271.58)",
+          "oklch(95% 0.0228 271.58)"
+        ]
+      },
+      "night-raised": {
+        "role": "neutral",
+        "displayName": "Night Raised",
+        "canonical": "#141c3a",
+        "tonalRamp": [
+          "oklch(15% 0.0454 270.20)",
+          "oklch(26% 0.0551 270.20)",
+          "oklch(37% 0.0586 270.20)",
+          "oklch(48% 0.0586 270.20)",
+          "oklch(60% 0.0586 270.20)",
+          "oklch(72% 0.0586 270.20)",
+          "oklch(84% 0.0508 270.20)",
+          "oklch(95% 0.0293 270.20)"
+        ]
+      },
+      "cream-ink": {
+        "role": "neutral",
+        "displayName": "Cream Ink",
+        "canonical": "#f6ecd8",
+        "tonalRamp": [
+          "oklch(15% 0.0221 84.59)",
+          "oklch(26% 0.0269 84.59)",
+          "oklch(37% 0.0286 84.59)",
+          "oklch(48% 0.0286 84.59)",
+          "oklch(60% 0.0286 84.59)",
+          "oklch(72% 0.0286 84.59)",
+          "oklch(84% 0.0248 84.59)",
+          "oklch(95% 0.0143 84.59)"
+        ]
+      },
+      "straw-muted": {
+        "role": "neutral",
+        "displayName": "Straw Muted",
+        "canonical": "#a9a28f",
+        "tonalRamp": [
+          "oklch(15% 0.0217 90.15)",
+          "oklch(26% 0.0263 90.15)",
+          "oklch(37% 0.0280 90.15)",
+          "oklch(48% 0.0280 90.15)",
+          "oklch(60% 0.0280 90.15)",
+          "oklch(72% 0.0280 90.15)",
+          "oklch(84% 0.0243 90.15)",
+          "oklch(95% 0.0140 90.15)"
+        ]
+      },
+      "paper-cream": {
+        "role": "neutral",
+        "displayName": "Paper Cream",
+        "canonical": "#f6ecd8",
+        "tonalRamp": [
+          "oklch(15% 0.0221 84.59)",
+          "oklch(26% 0.0269 84.59)",
+          "oklch(37% 0.0286 84.59)",
+          "oklch(48% 0.0286 84.59)",
+          "oklch(60% 0.0286 84.59)",
+          "oklch(72% 0.0286 84.59)",
+          "oklch(84% 0.0248 84.59)",
+          "oklch(95% 0.0143 84.59)"
+        ]
+      },
+      "paper-line": {
+        "role": "neutral",
+        "displayName": "Paper Line",
+        "canonical": "#d8c9a6",
+        "tonalRamp": [
+          "oklch(15% 0.0385 87.56)",
+          "oklch(26% 0.0467 87.56)",
+          "oklch(37% 0.0497 87.56)",
+          "oklch(48% 0.0497 87.56)",
+          "oklch(60% 0.0497 87.56)",
+          "oklch(72% 0.0497 87.56)",
+          "oklch(84% 0.0431 87.56)",
+          "oklch(95% 0.0249 87.56)"
+        ]
+      },
+      "letter-ink": {
+        "role": "neutral",
+        "displayName": "Letter Ink",
+        "canonical": "#2a2118",
+        "tonalRamp": [
+          "oklch(15% 0.0164 66.64)",
+          "oklch(26% 0.0199 66.64)",
+          "oklch(37% 0.0212 66.64)",
+          "oklch(48% 0.0212 66.64)",
+          "oklch(60% 0.0212 66.64)",
+          "oklch(72% 0.0212 66.64)",
+          "oklch(84% 0.0184 66.64)",
+          "oklch(95% 0.0106 66.64)"
+        ]
+      },
+      "letter-muted": {
+        "role": "neutral",
+        "displayName": "Letter Muted",
+        "canonical": "#6b5c48",
+        "tonalRamp": [
+          "oklch(15% 0.0280 74.73)",
+          "oklch(26% 0.0340 74.73)",
+          "oklch(37% 0.0362 74.73)",
+          "oklch(48% 0.0362 74.73)",
+          "oklch(60% 0.0362 74.73)",
+          "oklch(72% 0.0362 74.73)",
+          "oklch(84% 0.0313 74.73)",
+          "oklch(95% 0.0181 74.73)"
+        ]
+      },
+      "error-rust": {
+        "role": "neutral",
+        "displayName": "Error Rust",
+        "canonical": "#e05252",
+        "tonalRamp": [
+          "oklch(15% 0.1376 23.72)",
+          "oklch(26% 0.1669 23.72)",
+          "oklch(37% 0.1776 23.72)",
+          "oklch(48% 0.1776 23.72)",
+          "oklch(60% 0.1776 23.72)",
+          "oklch(72% 0.1776 23.72)",
+          "oklch(84% 0.1539 23.72)",
+          "oklch(95% 0.0888 23.72)"
+        ]
+      },
+      "error-text": {
+        "role": "neutral",
+        "displayName": "Error Text",
+        "canonical": "#ffd7d7",
+        "tonalRamp": [
+          "oklch(15% 0.0347 18.00)",
+          "oklch(26% 0.0421 18.00)",
+          "oklch(37% 0.0448 18.00)",
+          "oklch(48% 0.0448 18.00)",
+          "oklch(60% 0.0448 18.00)",
+          "oklch(72% 0.0448 18.00)",
+          "oklch(84% 0.0388 18.00)",
+          "oklch(95% 0.0224 18.00)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Page h1; one per screen, sentence case."
+      },
+      "section": {
+        "displayName": "Section",
+        "purpose": "Uppercase step and panel headings."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Interface prose, subtitles, and form copy."
+      },
+      "letter": {
+        "displayName": "Letter",
+        "purpose": "Letter body on paper in the theme's serif."
+      },
+      "hint": {
+        "displayName": "Hint",
+        "purpose": "Helper, expiry, loading, and error support text."
+      },
+      "micro": {
+        "displayName": "Micro",
+        "purpose": "Expiry pill, step labels, and footer."
+      }
+    },
+    "shadows": [
+      {
+        "name": "letter-lift",
+        "value": "0 30px 60px -22px rgba(0, 0, 0, 0.55), inset 0 0 0 1px #d8c9a6",
+        "purpose": "Raises the letter paper above the shell."
+      },
+      {
+        "name": "envelope-float",
+        "value": "drop-shadow(0 24px 30px rgba(0, 0, 0, 0.32))",
+        "purpose": "Lifts the envelope on the reveal stage."
+      },
+      {
+        "name": "paper-swatch",
+        "value": "0 10px 24px rgba(0, 0, 0, 0.28)",
+        "purpose": "Separates the tilted paper inside theme cards."
+      },
+      {
+        "name": "owl-lift",
+        "value": "drop-shadow(0 8px 12px rgba(0, 0, 0, 0.25))",
+        "purpose": "Keeps the owl in theme cards off the background."
+      },
+      {
+        "name": "selection-ring",
+        "value": "0 0 0 2px rgba(201, 162, 39, 0.55)",
+        "purpose": "Marks the active theme card and owl choice."
+      }
+    ],
+    "motion": [
+      {
+        "name": "hover-lift",
+        "value": "transform 150ms ease",
+        "purpose": "Buttons and choice cards rise 1–2px on hover."
+      },
+      {
+        "name": "field-focus",
+        "value": "border-color 160ms ease, background 160ms ease",
+        "purpose": "Focus and hover on inputs."
+      },
+      {
+        "name": "fade-up",
+        "value": "fade-up 280ms ease both",
+        "purpose": "Page and step entry."
+      },
+      {
+        "name": "flap-open",
+        "value": "transform 650ms cubic-bezier(0.2, 0.8, 0.2, 1)",
+        "purpose": "Envelope flap rotating open."
+      },
+      {
+        "name": "letter-rise",
+        "value": "transform 600ms cubic-bezier(0.2, 0.8, 0.2, 1), opacity 320ms ease",
+        "purpose": "Letter sliding up inside the envelope."
+      },
+      {
+        "name": "seal-fade",
+        "value": "opacity 300ms ease",
+        "purpose": "Wax seal disappearing as the flap opens."
+      },
+      {
+        "name": "owl-float",
+        "value": "owl-float 5s ease-in-out infinite",
+        "purpose": "Idle envelope owl, the only looping motion."
+      },
+      {
+        "name": "owl-hop",
+        "value": "owl-hop 900ms ease both",
+        "purpose": "One hop as the letter opens."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Seal-gold pill for the main action on a step.",
+      "html": "<button class=\"ds-btn-primary\">Write the letter</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid transparent; border-radius: 999px; padding: 12.5px 21.6px; background: #c9a227; color: #0b1026; font-family: ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif; font-size: 16px; font-weight: 650; line-height: 1.2; text-decoration: none; cursor: pointer; transition: transform 150ms ease, opacity 150ms ease; } .ds-btn-primary:hover { transform: translateY(-1px); } .ds-btn-primary:active { transform: translateY(0); } .ds-btn-primary:focus-visible { outline: 2px solid #c9a227; outline-offset: 3px; } .ds-btn-primary:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Quiet outlined pill for back, share, and secondary actions.",
+      "html": "<button class=\"ds-btn-ghost\">Back</button>",
+      "css": ".ds-btn-ghost { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid rgba(246, 236, 216, 0.24); border-radius: 999px; padding: 12.5px 21.6px; background: transparent; color: #f6ecd8; font-family: ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif; font-size: 16px; font-weight: 650; line-height: 1.2; text-decoration: none; cursor: pointer; transition: transform 150ms ease, opacity 150ms ease; } .ds-btn-ghost:hover { transform: translateY(-1px); } .ds-btn-ghost:active { transform: translateY(0); } .ds-btn-ghost:focus-visible { outline: 2px solid #c9a227; outline-offset: 3px; } .ds-btn-ghost:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Dark translucent input for names and the share link.",
+      "html": "<label class=\"ds-field-label\" for=\"ds-field\">Their name (optional)</label><input id=\"ds-field\" class=\"ds-field\" placeholder=\"Mia\" />",
+      "css": ".ds-field-label { display: block; margin-bottom: 7.2px; color: #a9a28f; font-family: ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif; font-size: 12.5px; font-weight: 600; letter-spacing: 0.04em; } .ds-field { box-sizing: border-box; width: 100%; border: 1px solid rgba(246, 236, 216, 0.18); border-radius: 12px; background: rgba(246, 236, 216, 0.06); color: #f6ecd8; padding: 12px 14.4px; font-family: ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif; font-size: 16px; transition: border-color 160ms ease, background 160ms ease; } .ds-field::placeholder { color: rgba(246, 236, 216, 0.42); } .ds-field:hover { border-color: rgba(246, 236, 216, 0.28); } .ds-field:focus { border-color: #c9a227; background: rgba(246, 236, 216, 0.09); outline: none; } .ds-field:focus-visible { outline: 2px solid #c9a227; outline-offset: 3px; }"
+    },
+    {
+      "name": "Panel",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "Blurred night surface for forms, sidebars, and empty states.",
+      "html": "<div class=\"ds-panel\"><p>Sealed for the next 30 days. Open it while the owl waits.</p></div>",
+      "css": ".ds-panel { border: 1px solid rgba(246, 236, 216, 0.14); border-radius: 18px; background: rgba(20, 28, 58, 0.72); backdrop-filter: blur(6px); padding: 20px; color: #f6ecd8; font-family: ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif; font-size: 16px; line-height: 1.6; }"
+    },
+    {
+      "name": "Theme Card",
+      "kind": "card",
+      "refersTo": "theme-card",
+      "description": "Paper swatch and owl preview; selection adds a gold ring.",
+      "html": "<button class=\"ds-theme-card\" aria-pressed=\"true\"><span class=\"ds-theme-swatch\"><span class=\"ds-theme-paper\"><span></span><span></span><span></span></span><svg class=\"ds-theme-owl\" viewBox=\"0 0 120 120\" role=\"img\" aria-label=\"A small owl\" xmlns=\"http://www.w3.org/2000/svg\"><ellipse cx=\"60\" cy=\"112\" rx=\"30\" ry=\"4\" fill=\"rgba(0,0,0,0.28)\"/><path d=\"M38 42 L31 21 L49 34 Z\" fill=\"#caa27a\" stroke=\"#2a2118\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M82 42 L89 21 L71 34 Z\" fill=\"#caa27a\" stroke=\"#2a2118\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M60 27 C42 27 30 42 30 64 C30 88 44 103 60 103 C76 103 90 88 90 64 C90 42 78 27 60 27 Z\" fill=\"#caa27a\" stroke=\"#2a2118\" stroke-width=\"3\"/><ellipse cx=\"60\" cy=\"78\" rx=\"19\" ry=\"20\" fill=\"#f3e6d0\" opacity=\".92\"/><circle cx=\"48\" cy=\"60\" r=\"11\" fill=\"#fdfbf4\" stroke=\"#2a2118\" stroke-width=\"1.5\"/><circle cx=\"72\" cy=\"60\" r=\"11\" fill=\"#fdfbf4\" stroke=\"#2a2118\" stroke-width=\"1.5\"/><circle cx=\"49\" cy=\"61\" r=\"5.5\" fill=\"#2a2118\"/><circle cx=\"71\" cy=\"61\" r=\"5.5\" fill=\"#2a2118\"/><path d=\"M60 66 L53 75 L67 75 Z\" fill=\"#c9a227\" stroke=\"#2a2118\" stroke-width=\"2\" stroke-linejoin=\"round\"/></svg></span><span class=\"ds-theme-copy\"><strong>Midnight Post</strong><span>Ink-black skies and a gold seal.</span></span></button>",
+      "css": ".ds-theme-card { display: flex; flex-direction: column; gap: 13.6px; overflow: hidden; box-sizing: border-box; border: 1px solid rgba(246, 236, 216, 0.16); border-radius: 16px; background: transparent; padding: 12.8px; color: #f6ecd8; text-align: left; cursor: pointer; transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease; } .ds-theme-card:hover { transform: translateY(-2px); } .ds-theme-card[aria-pressed=\"true\"] { border-color: #c9a227; box-shadow: 0 0 0 2px rgba(201, 162, 39, 0.55); } .ds-theme-card:focus-visible { outline: 2px solid #c9a227; outline-offset: 3px; } .ds-theme-swatch { position: relative; display: block; height: 120px; overflow: hidden; border-radius: 11px; background: radial-gradient(240px 120px at 20% 0%, rgba(201, 162, 39, 0.2), transparent 70%), #0b1026; } .ds-theme-paper { position: absolute; left: 14%; top: 22%; display: flex; width: 48%; height: 62%; flex-direction: column; gap: 6.7px; border-radius: 4px; background: #f6ecd8; padding: 11.2px 9.6px; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28); transform: rotate(-4deg); } .ds-theme-paper span { display: block; height: 4px; border-radius: 999px; background: rgba(42, 33, 24, 0.26); } .ds-theme-paper span:nth-child(2) { width: 72%; } .ds-theme-paper span:nth-child(3) { width: 86%; } .ds-theme-owl { position: absolute; right: 10%; bottom: 6%; width: 38%; height: auto; filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.25)); } .ds-theme-copy { display: flex; flex-direction: column; gap: 2.4px; padding: 0 3.2px 3.2px; } .ds-theme-copy strong { font-family: ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif; font-size: 15.7px; } .ds-theme-copy span { color: #a9a28f; font-family: ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif; font-size: 12.5px; line-height: 1.4; }"
+    },
+    {
+      "name": "Owl Choice",
+      "kind": "button",
+      "description": "Pose picker tile with the owl centered above its name.",
+      "html": "<button class=\"ds-owl-choice\" aria-pressed=\"false\"><svg class=\"ds-owl-art\" viewBox=\"0 0 120 120\" role=\"img\" aria-label=\"A small owl\" xmlns=\"http://www.w3.org/2000/svg\"><ellipse cx=\"60\" cy=\"112\" rx=\"30\" ry=\"4\" fill=\"rgba(0,0,0,0.28)\"/><path d=\"M38 42 L31 21 L49 34 Z\" fill=\"#caa27a\" stroke=\"#2a2118\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M82 42 L89 21 L71 34 Z\" fill=\"#caa27a\" stroke=\"#2a2118\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M60 27 C42 27 30 42 30 64 C30 88 44 103 60 103 C76 103 90 88 90 64 C90 42 78 27 60 27 Z\" fill=\"#caa27a\" stroke=\"#2a2118\" stroke-width=\"3\"/><ellipse cx=\"60\" cy=\"78\" rx=\"19\" ry=\"20\" fill=\"#f3e6d0\" opacity=\".92\"/><circle cx=\"48\" cy=\"60\" r=\"11\" fill=\"#fdfbf4\" stroke=\"#2a2118\" stroke-width=\"1.5\"/><circle cx=\"72\" cy=\"60\" r=\"11\" fill=\"#fdfbf4\" stroke=\"#2a2118\" stroke-width=\"1.5\"/><circle cx=\"49\" cy=\"61\" r=\"5.5\" fill=\"#2a2118\"/><circle cx=\"71\" cy=\"61\" r=\"5.5\" fill=\"#2a2118\"/><path d=\"M60 66 L53 75 L67 75 Z\" fill=\"#c9a227\" stroke=\"#2a2118\" stroke-width=\"2\" stroke-linejoin=\"round\"/></svg><span>Perched</span></button>",
+      "css": ".ds-owl-choice { display: flex; flex-direction: column; align-items: center; gap: 6.4px; border: 1px solid rgba(246, 236, 216, 0.16); border-radius: 14px; background: transparent; padding: 11.2px 6.4px 9.6px; color: #f6ecd8; font-family: ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif; font-size: 12.2px; cursor: pointer; transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease; } .ds-owl-choice:hover { transform: translateY(-2px); } .ds-owl-choice[aria-pressed=\"true\"] { border-color: #c9a227; box-shadow: 0 0 0 2px rgba(201, 162, 39, 0.55); } .ds-owl-choice:focus-visible { outline: 2px solid #c9a227; outline-offset: 3px; } .ds-owl-art { width: 70.4px; height: 70.4px; }"
+    },
+    {
+      "name": "Letter",
+      "kind": "custom",
+      "refersTo": "letter",
+      "description": "Cream paper with serif ink, one gold star, and a signature.",
+      "html": "<article class=\"ds-letter\"><div class=\"ds-letter-ornament\" aria-hidden=\"true\">✦</div><p class=\"ds-letter-body\">Dear friend,\n\nI was thinking about you today.</p><p class=\"ds-letter-from\">— Rehan</p></article>",
+      "css": ".ds-letter { box-sizing: border-box; width: 100%; max-width: 672px; margin-inline: auto; border-radius: 14px; background: radial-gradient(120% 90% at 50% 0%, rgba(216, 201, 166, 0.35), transparent 55%), #f6ecd8; padding: clamp(22.4px, 4.5vw, 43.2px); color: #2a2118; font-family: \"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif; box-shadow: 0 30px 60px -22px rgba(0, 0, 0, 0.55), inset 0 0 0 1px #d8c9a6; } .ds-letter-ornament { margin-bottom: 14.4px; text-align: center; color: #c9a227; font-size: 16px; } .ds-letter-body { margin: 0; overflow-wrap: anywhere; white-space: pre-wrap; font-size: clamp(16.8px, 2.4vw, 19.8px); line-height: 1.78; } .ds-letter-from { margin: 24px 0 0; text-align: right; color: #6b5c48; font-style: italic; }"
+    },
+    {
+      "name": "Envelope Reveal",
+      "kind": "custom",
+      "description": "Folded envelope with a floating owl and a wax seal; toggles open.",
+      "html": "<div class=\"ds-envelope is-open\"><div class=\"ds-envelope-owl\"><svg viewBox=\"0 0 120 120\" role=\"img\" aria-label=\"A small owl\" xmlns=\"http://www.w3.org/2000/svg\"><ellipse cx=\"60\" cy=\"112\" rx=\"30\" ry=\"4\" fill=\"rgba(0,0,0,0.28)\"/><path d=\"M38 42 L31 21 L49 34 Z\" fill=\"#caa27a\" stroke=\"#2a2118\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M82 42 L89 21 L71 34 Z\" fill=\"#caa27a\" stroke=\"#2a2118\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M60 27 C42 27 30 42 30 64 C30 88 44 103 60 103 C76 103 90 88 90 64 C90 42 78 27 60 27 Z\" fill=\"#caa27a\" stroke=\"#2a2118\" stroke-width=\"3\"/><ellipse cx=\"60\" cy=\"78\" rx=\"19\" ry=\"20\" fill=\"#f3e6d0\" opacity=\".92\"/><circle cx=\"48\" cy=\"60\" r=\"11\" fill=\"#fdfbf4\" stroke=\"#2a2118\" stroke-width=\"1.5\"/><circle cx=\"72\" cy=\"60\" r=\"11\" fill=\"#fdfbf4\" stroke=\"#2a2118\" stroke-width=\"1.5\"/><circle cx=\"49\" cy=\"61\" r=\"5.5\" fill=\"#2a2118\"/><circle cx=\"71\" cy=\"61\" r=\"5.5\" fill=\"#2a2118\"/><path d=\"M60 66 L53 75 L67 75 Z\" fill=\"#c9a227\" stroke=\"#2a2118\" stroke-width=\"2\" stroke-linejoin=\"round\"/></svg></div><div class=\"ds-envelope-body\"><div class=\"ds-envelope-letter\"></div><div class=\"ds-envelope-flap\"></div><div class=\"ds-envelope-seal\">✦</div></div></div>",
+      "css": ".ds-envelope { position: relative; width: clamp(230px, 62vw, 340px); aspect-ratio: 3 / 2; margin-inline: auto; filter: drop-shadow(0 24px 30px rgba(0, 0, 0, 0.32)); } .ds-envelope-body { position: absolute; inset: 18% 0 0; overflow: visible; border: 2px solid #2f3f73; border-radius: 12px; background: #1e2a52; } .ds-envelope-letter { position: absolute; z-index: 3; left: 7%; right: 7%; top: 10%; bottom: 8%; border-radius: 6px; background: #f6ecd8; opacity: 0; transform: translateY(14%) scale(0.97); transition: transform 600ms cubic-bezier(0.2, 0.8, 0.2, 1), opacity 320ms ease; } .ds-envelope-flap { position: absolute; z-index: 2; inset: 0; border-radius: 10px 10px 0 0; background: #2f3f73; clip-path: polygon(0 0, 100% 0, 50% 64%); transform-origin: 50% 0; transition: transform 650ms cubic-bezier(0.2, 0.8, 0.2, 1); } .ds-envelope-seal { position: absolute; z-index: 4; left: 50%; top: 55%; display: grid; width: 43.2px; height: 43.2px; place-items: center; border-radius: 50%; background: #c9a227; color: #0b1026; font-size: 16px; transform: translate(-50%, -50%); transition: opacity 300ms ease; } .ds-envelope-owl { position: absolute; z-index: 5; top: -30%; right: 3%; width: 34%; animation: ds-owl-float 5s ease-in-out infinite; } .ds-envelope.is-open .ds-envelope-flap { transform: rotateX(180deg); z-index: 1; } .ds-envelope.is-open .ds-envelope-letter { opacity: 1; transform: translateY(-34%) scale(1); } .ds-envelope.is-open .ds-envelope-seal { opacity: 0; } @keyframes ds-owl-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }"
+    },
+    {
+      "name": "Step Dots",
+      "kind": "nav",
+      "description": "Three-step progress in a numbered row.",
+      "html": "<ol class=\"ds-step-dots\" aria-label=\"Progress\"><li aria-current=\"step\"><span class=\"ds-step-number is-current\">1</span><span class=\"ds-step-label is-current\">Decorate</span></li><li><span class=\"ds-step-number\">2</span><span class=\"ds-step-label\">Write</span></li><li><span class=\"ds-step-number\">3</span><span class=\"ds-step-label\">Send</span></li></ol>",
+      "css": ".ds-step-dots { display: flex; flex-wrap: wrap; gap: 17.6px; margin: 24px 0 0; padding: 0; list-style: none; } .ds-step-dots li { display: inline-flex; align-items: center; gap: 7.2px; color: #a9a28f; font-family: ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif; font-size: 11.2px; letter-spacing: 0.1em; text-transform: uppercase; } .ds-step-number { display: grid; width: 24.8px; height: 24.8px; place-items: center; border: 1px solid rgba(246, 236, 216, 0.22); border-radius: 50%; font-size: 11.2px; letter-spacing: 0; } .ds-step-number.is-current { border-color: #c9a227; background: #c9a227; color: #0b1026; } .ds-step-label.is-current { color: #f6ecd8; }"
+    },
+    {
+      "name": "Brand Header",
+      "kind": "nav",
+      "description": "Owl mark, wordmark, tagline, and optional expiry pill.",
+      "html": "<header class=\"ds-brand-header\"><a class=\"ds-brand\" href=\"#\"><svg class=\"ds-brand-owl\" viewBox=\"0 0 120 120\" role=\"img\" aria-label=\"A small owl\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M38 42 L31 21 L49 34 Z\" fill=\"#caa27a\" stroke=\"#2a2118\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M82 42 L89 21 L71 34 Z\" fill=\"#caa27a\" stroke=\"#2a2118\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M60 27 C42 27 30 42 30 64 C30 88 44 103 60 103 C76 103 90 88 90 64 C90 42 78 27 60 27 Z\" fill=\"#caa27a\" stroke=\"#2a2118\" stroke-width=\"3\"/><ellipse cx=\"60\" cy=\"78\" rx=\"19\" ry=\"20\" fill=\"#f3e6d0\" opacity=\".92\"/><circle cx=\"48\" cy=\"60\" r=\"11\" fill=\"#fdfbf4\" stroke=\"#2a2118\" stroke-width=\"1.5\"/><circle cx=\"72\" cy=\"60\" r=\"11\" fill=\"#fdfbf4\" stroke=\"#2a2118\" stroke-width=\"1.5\"/><circle cx=\"49\" cy=\"61\" r=\"5.5\" fill=\"#2a2118\"/><circle cx=\"71\" cy=\"61\" r=\"5.5\" fill=\"#2a2118\"/><path d=\"M60 66 L53 75 L67 75 Z\" fill=\"#c9a227\" stroke=\"#2a2118\" stroke-width=\"2\" stroke-linejoin=\"round\"/></svg><span><strong>Owl Post</strong><small>a private letter, delivered by owl</small></span></a><span class=\"ds-pill\">expires in 30 days</span></header>",
+      "css": ".ds-brand-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; } .ds-brand { display: inline-flex; align-items: center; gap: 11.2px; color: #f6ecd8; text-decoration: none; } .ds-brand-owl { width: 41.6px; height: 41.6px; flex-shrink: 0; } .ds-brand strong { display: block; font-family: ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif; font-size: 16.8px; letter-spacing: 0.01em; } .ds-brand small { display: block; margin-top: 1.6px; color: #a9a28f; font-family: ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif; font-size: 11.5px; } .ds-brand:focus-visible { outline: 2px solid #c9a227; outline-offset: 3px; } .ds-pill { border: 1px solid rgba(246, 236, 216, 0.18); border-radius: 999px; padding: 6.4px 12.8px; color: #a9a28f; font-family: ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif; font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Night Desk",
+    "overview": "Owl Post is a writing desk after dark. The room is ink-blue and mostly still; a warm lamp picks out cream paper, a gold wax seal, and one small owl waiting at the edge. Everything on screen exists to make that desk feel real enough that a short message becomes something worth keeping.\n\nThe materials are paper, ink, wax, and feathers. Original SVG line work supplies the owl, the folded envelope, and the paper swatches, and no third-party art enters the scene. Chrome stays quiet and translucent so the letter itself is the brightest, plainest object in the room.\n\nThe system rejects the platform look: no dashboard grids, no glossy card carousel, no chat bubbles, no growth banners. Ornament is limited to the four-point star (✦) that appears on the letter and the seal. Motion is small and physical — a hover lift, a flap opening, an owl hopping once — and it stops entirely under `prefers-reduced-motion`.",
+    "keyCharacteristics": [
+      "Ink-blue night chrome, cream paper, one gold accent.",
+      "Two type voices: system sans for the interface, literary serif for the letter.",
+      "Hand-drawn owls and folded-paper geometry as the only illustration.",
+      "Layered paper depth: translucent panels below, the letter above.",
+      "Soft pill actions, rounded cards, restrained 150–650ms motion."
+    ],
+    "rules": [
+      {
+        "name": "The One Gold Rule",
+        "body": "Gold is for action and selection only: primary buttons, the current step, the selected card ring, the letter ornament, and the envelope seal. It never colors body copy or a large fill.",
+        "section": "colors"
+      },
+      {
+        "name": "The Paper Wins Rule",
+        "body": "The letter is always the brightest, least textured surface on screen. Chrome may carry gradients, glow, and a masked starfield; paper carries only a soft top shading, a 1px inset line, and ink.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Voices Rule",
+        "body": "The interface never speaks in the letter serif, and a letter never speaks in the interface sans. The type switch is the moment the product becomes a keepsake.",
+        "section": "typography"
+      },
+      {
+        "name": "The One H1 Rule",
+        "body": "Each screen has exactly one Display heading; section labels are uppercase Section style, never a second Display.",
+        "section": "typography"
+      },
+      {
+        "name": "The Lifted Paper Rule",
+        "body": "Only the letter and the envelope earn a large ambient shadow. Chrome gets a hairline border and, when selected, a 2px gold ring — never a heavy drop shadow.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Lamp Rule",
+        "body": "Glow comes from the room, not the components: the two radial washes on the shell are the only large light sources. Do not add halos to buttons, cards, or text.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Hand-Cut Rule",
+        "body": "Shapes may look folded, tilted, or drawn, but never torn, grungy, or skeuomorphic to the point of texture. Paper is a plane with a line, not a photograph.",
+        "section": "shapes"
+      },
+      {
+        "name": "The One Star Rule",
+        "body": "✦ marks the letter and the seal. It is not a bullet, a divider, or a background pattern.",
+        "section": "shapes"
+      },
+      {
+        "name": "The No Chrome Inside Rule",
+        "body": "The letter contains paper, ink, and one star. No badges, buttons, metadata, or sender avatars are printed on the page itself.",
+        "section": "components"
+      },
+      {
+        "name": "The One Motion Rule",
+        "body": "A component may move for feedback (hover lift, flap, hop, fade-up) but never loops except the idle owl float. Everything collapses to 0.01ms under `prefers-reduced-motion`.",
+        "section": "components"
+      }
+    ],
+    "dos": [
+      "Do keep the shell on Night Ink (#0b1026) with the gold and buff radial washes; the reader should feel the same desk in every theme.",
+      "Do reserve Seal Gold (#c9a227) for primary actions, selection rings, the current step, the letter star, and the envelope seal.",
+      "Do set letter copy in the theme's serif and all interface copy in the system sans.",
+      "Do keep paper at #f6ecd8 or the theme equivalent, with Letter Ink (#2a2118) text and a 1px Paper Line (#d8c9a6) inset.",
+      "Do use 999px pills for actions and 12–18px radii for surfaces.",
+      "Do give the letter and envelope the large ambient shadows and leave panels to hairlines and blur.",
+      "Do honor `prefers-reduced-motion` by opening the letter immediately and removing the float and hop.",
+      "Do keep illustration strokes at 2–3px in Owl Line (#2a2118) and fills in Owl Buff (#caa27a) and Owl Belly (#f3e6d0)."
+    ],
+    "donts": [
+      "Don't introduce a second accent color, gradient button, or glowing text; gold is the only accent.",
+      "Don't put the interface sans on letter paper or the letter serif in buttons, labels, or navigation.",
+      "Don't add dashboard furniture: stat cards, badges, avatars, sidebars, or public navigation.",
+      "Don't use a heavier shadow on panels, cards, or buttons than the selection ring and 1–2px lift.",
+      "Don't place the star ✦ anywhere except the letter ornament and the envelope seal.",
+      "Don't use sharp corners, 2px+ borders, or photographic/grunge paper textures.",
+      "Don't write in corporate or growth language; follow the existing voice (\"Your owl is away\", \"This letter has flown away\").",
+      "Don't quote the letter contents in link previews, page titles, or metadata."
+    ]
+  }
+}
