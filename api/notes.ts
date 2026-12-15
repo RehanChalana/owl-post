@@ -1,8 +1,9 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node'
+import { NOTE_DEFAULTS } from '../shared/constants'
 import { expiryFrom } from '../shared/expiry'
 import { createNoteId } from '../shared/id'
 import { validateNote } from '../shared/validate'
-import { db } from './_lib/db'
+import { db, ensureNotesColumns } from './_lib/db'
 import { underRateLimit } from './_lib/rate-limit'
 
 function baseUrl(req: VercelRequest) {
@@ -40,21 +41,34 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
   }
 
   try {
+    await ensureNotesColumns()
+
     if (!(await underRateLimit(req))) {
       res.status(429).json({ error: 'A few too many letters. Try again in an hour.' })
       return
     }
 
     const expiresAt = expiryFrom()
-    const { message, senderName, recipientName, theme, owl } = parsed.value
+    const { message, senderName, recipientName, theme, owl, seal, handwriting, envelope, music } =
+      parsed.value
 
     for (let attempt = 0; attempt < 3; attempt++) {
       const id = createNoteId()
       try {
         await db()`
-          INSERT INTO notes (id, message, sender_name, recipient_name, theme, owl, expires_at)
-          VALUES (${id}, ${message}, ${senderName ?? null}, ${recipientName ?? null},
-                  ${theme}, ${owl}, ${expiresAt.toISOString()})
+          INSERT INTO notes (
+            id, message, sender_name, recipient_name, theme, owl,
+            seal, handwriting, envelope, music, expires_at
+          )
+          VALUES (
+            ${id}, ${message}, ${senderName ?? null}, ${recipientName ?? null},
+            ${theme}, ${owl},
+            ${seal ?? NOTE_DEFAULTS.seal},
+            ${handwriting ?? NOTE_DEFAULTS.handwriting},
+            ${envelope ?? NOTE_DEFAULTS.envelope},
+            ${music ?? NOTE_DEFAULTS.music},
+            ${expiresAt.toISOString()}
+          )
         `
         res.status(201).json({
           id,

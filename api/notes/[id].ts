@@ -1,6 +1,6 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node'
-import { NOTE_ID_PATTERN } from '../../shared/constants'
-import { db } from '../_lib/db'
+import { NOTE_DEFAULTS, NOTE_ID_PATTERN } from '../../shared/constants'
+import { db, ensureNotesColumns } from '../_lib/db'
 
 type Row = {
   id: string
@@ -9,6 +9,10 @@ type Row = {
   recipient_name: string | null
   theme: string
   owl: string
+  seal: string | null
+  handwriting: string | null
+  envelope: string | null
+  music: string | null
   created_at: string | Date
   expires_at: string | Date
 }
@@ -28,8 +32,11 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
   }
 
   try {
+    await ensureNotesColumns()
+
     const rows = (await db()`
-      SELECT id, message, sender_name, recipient_name, theme, owl, created_at, expires_at
+      SELECT id, message, sender_name, recipient_name, theme, owl,
+             seal, handwriting, envelope, music, created_at, expires_at
       FROM notes
       WHERE id = ${id} AND expires_at > now()
     `) as unknown as Row[]
@@ -49,6 +56,10 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
       recipientName: row.recipient_name,
       theme: row.theme,
       owl: row.owl,
+      seal: row.seal ?? NOTE_DEFAULTS.seal,
+      handwriting: row.handwriting ?? NOTE_DEFAULTS.handwriting,
+      envelope: row.envelope ?? NOTE_DEFAULTS.envelope,
+      music: row.music ?? NOTE_DEFAULTS.music,
       createdAt: new Date(row.created_at).toISOString(),
       expiresAt: new Date(row.expires_at).toISOString(),
     })

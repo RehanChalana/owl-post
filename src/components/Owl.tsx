@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import type { OwlId } from '../../shared/constants'
 
 type Props = {
@@ -6,367 +7,381 @@ type Props = {
   title?: string
 }
 
-const ink = 'var(--owl-dark, #2a2118)'
-const owl = 'var(--owl, #caa27a)'
-const belly = 'var(--owl-belly, #f3e6d0)'
-const accent = 'var(--accent, #c9a227)'
+const INK = '#2a2118'
+const BUFF = '#caa27a'
+const BUFF_DARK = '#b3855c'
+const BELLY = '#f3e6d0'
+const SNOW = '#f1e9da'
+const SNOW_SHADE = '#dbcfba'
+const GOLD = '#d9a53a'
+const BEAK = '#e0a136'
+const NAVY = '#2d3e6b'
+const NAVY_DARK = '#22305a'
+const RED = '#a8292d'
+const RED_DARK = '#7d1c21'
+const BROWN = '#8a5a34'
+const BROWN_DARK = '#62401f'
+const LEAF = '#738b4b'
+const LEAF_DARK = '#566b37'
 
-function Defs() {
-  return (
-    <defs>
-      <radialGradient id="owl-body" cx="50%" cy="32%" r="80%">
-        <stop offset="0%" style={{ stopColor: belly }} stopOpacity="0.55" />
-        <stop offset="42%" style={{ stopColor: owl }} />
-        <stop offset="100%" style={{ stopColor: ink }} stopOpacity="0.38" />
-      </radialGradient>
-      <radialGradient id="owl-iris" cx="42%" cy="38%" r="65%">
-        <stop offset="0%" stopColor="#f2b24a" />
-        <stop offset="55%" stopColor="#c47a1d" />
-        <stop offset="100%" stopColor="#7c4a10" />
-      </radialGradient>
-      <linearGradient id="owl-wing" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" style={{ stopColor: owl }} />
-        <stop offset="100%" style={{ stopColor: ink }} stopOpacity="0.45" />
-      </linearGradient>
-      <pattern id="owl-scallop" width="17" height="13" patternUnits="userSpaceOnUse">
-        <path
-          d="M0 11 Q8.5 2 17 11"
-          fill="none"
-          style={{ stroke: ink }}
-          strokeWidth="1.6"
-          opacity="0.32"
-        />
-      </pattern>
-      <pattern id="owl-barring" width="12" height="12" patternUnits="userSpaceOnUse">
-        <path d="M0 6 Q6 2 12 6" fill="none" style={{ stroke: ink }} strokeWidth="1.4" opacity="0.28" />
-      </pattern>
-    </defs>
-  )
-}
-
-function OpenEye({ cx, cy }: { cx: number; cy: number }) {
+function Face({ mood }: { mood: 'open' | 'happy' | 'sleepy' }) {
   return (
     <g>
-      <circle cx={cx} cy={cy} r="14" fill="url(#owl-iris)" stroke={ink} strokeWidth="2" />
-      <circle cx={cx} cy={cy + 1} r="6.5" fill="#17100a" />
-      <circle cx={cx - 3.5} cy={cy - 4} r="3" fill="#fff" />
-      <circle cx={cx + 3.5} cy={cy + 3.5} r="1.5" fill="#fff" opacity="0.85" />
+      {/* Heart-shaped facial disc */}
       <path
-        d={`M${cx - 15} ${cy - 6} Q${cx} ${cy - 18} ${cx + 15} ${cy - 6}`}
-        fill="none"
-        stroke={ink}
-        strokeWidth="3"
-        strokeLinecap="round"
+        d="M100 47 C88 38 62 40 53 59 C44 79 55 101 77 101 C88 101 96 98 100 92 C104 98 112 101 123 101 C145 101 156 79 147 59 C138 40 112 38 100 47 Z"
+        fill={BELLY}
       />
-      <path
-        d={`M${cx - 12} ${cy - 11} l-3 -4 M${cx} ${cy - 14} l0 -5 M${cx + 12} ${cy - 11} l3 -4`}
-        stroke={ink}
-        strokeWidth="2"
-        strokeLinecap="round"
-      />
-    </g>
-  )
-}
+      {/* Blush */}
+      <ellipse cx="62" cy="87" rx="7.5" ry="4.8" fill="#e6a58e" opacity="0.75" />
+      <ellipse cx="138" cy="87" rx="7.5" ry="4.8" fill="#e6a58e" opacity="0.75" />
 
-function ClosedEye({ cx, cy, happy = false }: { cx: number; cy: number; happy?: boolean }) {
-  return (
-    <g stroke={ink} strokeLinecap="round" fill="none">
-      {happy ? (
-        <path d={`M${cx - 13} ${cy + 3} Q${cx} ${cy - 12} ${cx + 13} ${cy + 3}`} strokeWidth="4" />
-      ) : (
-        <>
-          <path d={`M${cx - 13} ${cy - 3} Q${cx} ${cy + 8} ${cx + 13} ${cy - 3}`} strokeWidth="4" />
+      {mood === 'open' && (
+        <g>
+          <circle cx="75" cy="70" r="14.5" fill="#e8a93c" stroke={INK} strokeWidth="3.5" />
+          <circle cx="125" cy="70" r="14.5" fill="#e8a93c" stroke={INK} strokeWidth="3.5" />
+          <circle cx="76" cy="71" r="8.5" fill="#20160f" />
+          <circle cx="126" cy="71" r="8.5" fill="#20160f" />
+          <circle cx="71.5" cy="66" r="3.6" fill="#fff" />
+          <circle cx="121.5" cy="66" r="3.6" fill="#fff" />
+          <circle cx="79.5" cy="75.5" r="1.6" fill="#fff" opacity="0.85" />
+          <circle cx="129.5" cy="75.5" r="1.6" fill="#fff" opacity="0.85" />
+        </g>
+      )}
+
+      {mood === 'sleepy' && (
+        <g fill="none" stroke={INK} strokeWidth="4" strokeLinecap="round">
+          <path d="M62 70 Q75 80 88 70" />
+          <path d="M112 70 Q125 80 138 70" />
+        </g>
+      )}
+
+      {mood === 'happy' && (
+        <g fill="none" stroke={INK} strokeWidth="4" strokeLinecap="round">
+          <path d="M62 72 Q75 59 88 72" />
+          <path d="M112 72 Q125 59 138 72" />
+        </g>
+      )}
+
+      {mood === 'happy' ? (
+        <g>
           <path
-            d={`M${cx - 9} ${cy + 3} l-2 5 M${cx} ${cy + 6} l0 6 M${cx + 9} ${cy + 3} l2 5`}
-            strokeWidth="2"
+            d="M100 80 L90 88 Q100 102 110 88 Z"
+            fill={BEAK}
+            stroke={INK}
+            strokeWidth="3.2"
+            strokeLinejoin="round"
           />
-        </>
+          <path d="M94 89 Q100 96 106 89 Q100 92 94 89 Z" fill="#5a2420" />
+        </g>
+      ) : (
+        <path
+          d="M100 79 L92 88 Q100 96 108 88 Z"
+          fill={BEAK}
+          stroke={INK}
+          strokeWidth="3.2"
+          strokeLinejoin="round"
+        />
       )}
     </g>
   )
 }
 
-function Beak({ open = false, small = false }: { open?: boolean; small?: boolean }) {
-  if (open) {
-    return (
-      <g stroke={ink} strokeWidth="2" strokeLinejoin="round">
-        <ellipse cx="120" cy="121" rx="10" ry="8" fill="#5a2c1c" />
-        <ellipse cx="120" cy="125" rx="5.5" ry="3.5" fill="#d9776b" />
-        <path d="M110 117 L130 117" fill="none" strokeWidth="2.5" />
+function Body({
+  fill = BUFF,
+  tuft = BUFF_DARK,
+  children,
+}: {
+  fill?: string
+  tuft?: string
+  children?: ReactNode
+}) {
+  return (
+    <g>
+      <path d="M58 52 L42 24 L76 36 Z" fill={tuft} stroke={INK} strokeWidth="4" strokeLinejoin="round" />
+      <path d="M142 52 L158 24 L124 36 Z" fill={tuft} stroke={INK} strokeWidth="4" strokeLinejoin="round" />
+      <path
+        d="M100 34 C64 34 42 58 42 92 C42 127 62 162 100 162 C138 162 158 127 158 92 C158 58 136 34 100 34 Z"
+        fill={fill}
+        stroke={INK}
+        strokeWidth="4"
+        strokeLinejoin="round"
+      />
+      <ellipse cx="100" cy="120" rx="36" ry="34" fill={BELLY} />
+      <g fill="none" stroke="#d9bc94" strokeWidth="2.6" strokeLinecap="round">
+        <path d="M88 113 q5 6 10 0 M102 113 q5 6 10 0" />
+        <path d="M79 127 q5 6 10 0 M93 129 q5 6 10 0 M107 129 q5 6 10 0 M121 127 q5 6 10 0" />
       </g>
-    )
-  }
-  return (
-    <g stroke={ink} strokeWidth="2" strokeLinejoin="round">
-      <path d={small ? 'M120 108 L112 118 Q120 122 128 118 Z' : 'M120 104 L107 118 Q120 126 133 118 Z'} fill="#c9862f" />
-      {!small && <path d="M113 121 L120 132 L127 121 Z" fill="#a86a24" />}
-    </g>
-  )
-}
-
-function FaceDisc() {
-  return (
-    <g fill={belly} opacity="0.95">
-      <circle cx="97" cy="94" r="31" />
-      <circle cx="143" cy="94" r="31" />
-      <path d="M97 66 Q120 82 143 66 L143 94 Q120 108 97 94 Z" opacity="0.6" />
-    </g>
-  )
-}
-
-function EarTuft({ side }: { side: 'left' | 'right' }) {
-  const transform = side === 'right' ? 'translate(240 0) scale(-1 1)' : undefined
-  return (
-    <g transform={transform}>
-      <path d="M76 64 L56 24 L98 46 Z" fill="url(#owl-wing)" stroke={ink} strokeWidth="2.5" strokeLinejoin="round" />
-      <path d="M80 56 L66 34 L90 48 Z" fill={belly} opacity="0.75" />
-      <path d="M78 54 L68 36 M86 52 L78 40" stroke={ink} strokeWidth="1.6" opacity="0.45" strokeLinecap="round" />
-    </g>
-  )
-}
-
-function WingSide({ raised = false }: { raised?: boolean }) {
-  return (
-    <g>
-      <path
-        d={
-          raised
-            ? 'M68 122 C42 104 28 72 36 42 C58 64 72 96 74 124 Z'
-            : 'M64 108 C46 134 48 172 66 198 C76 176 78 138 72 114 Z'
-        }
-        fill="url(#owl-wing)"
-        stroke={ink}
-        strokeWidth="2.5"
-        strokeLinejoin="round"
-      />
-      <path
-        d={
-          raised
-            ? 'M56 104 C46 86 44 68 48 52 M64 112 C58 94 56 76 60 60'
-            : 'M58 136 C54 156 56 176 62 190 M66 128 C62 150 64 172 68 188'
-        }
-        fill="none"
-        stroke={ink}
-        strokeWidth="1.8"
-        opacity="0.35"
-        strokeLinecap="round"
-      />
-    </g>
-  )
-}
-
-function ScrollLetter({ x, y, rotate = -14 }: { x: number; y: number; rotate?: number }) {
-  return (
-    <g transform={`translate(${x} ${y}) rotate(${rotate})`}>
-      <rect x="-19" y="-9" width="38" height="18" rx="9" fill="#f3e6d0" stroke={ink} strokeWidth="2" />
-      <ellipse cx="-19" cy="0" rx="5" ry="9" fill="#e8d5b5" stroke={ink} strokeWidth="1.6" />
-      <path d="M-19 -4 Q-15 0 -19 4" fill="none" stroke={ink} strokeWidth="1.4" opacity="0.6" />
-      <path d="M-2 -9 L-2 9" stroke="#b13a3a" strokeWidth="4" />
-      <circle cx="-2" cy="10" r="3" fill="#b13a3a" stroke={ink} strokeWidth="1.2" />
-    </g>
-  )
-}
-
-function Satchel() {
-  return (
-    <g>
-      <path d="M76 118 L152 188" stroke="#6b3f22" strokeWidth="7" strokeLinecap="round" opacity="0.9" />
-      <ScrollLetter x={150} y={150} rotate={-24} />
-      <rect x="136" y="160" width="46" height="38" rx="9" fill="#7a4a2b" stroke={ink} strokeWidth="2.5" />
-      <path d="M136 170 Q159 184 182 170 L182 160 L136 160 Z" fill="#8f5a34" stroke={ink} strokeWidth="2" strokeLinejoin="round" />
-      <path d="M136 176 Q159 189 182 176" fill="none" stroke={ink} strokeWidth="1.6" opacity="0.5" />
-      <rect x="152" y="172" width="14" height="11" rx="2" fill="none" stroke={accent} strokeWidth="2.5" />
-      <path d="M144 186 L152 180 M174 186 L166 180" stroke={ink} strokeWidth="1.6" opacity="0.4" />
-    </g>
-  )
-}
-
-function Leaf({ x, y, rotate }: { x: number; y: number; rotate: number }) {
-  return (
-    <g transform={`translate(${x} ${y}) rotate(${rotate})`}>
-      <path d="M0 0 Q14 -10 28 0 Q14 10 0 0 Z" fill="#71824c" stroke={ink} strokeWidth="1.6" strokeLinejoin="round" />
-      <path d="M2 0 L25 0" stroke={ink} strokeWidth="1.2" opacity="0.55" />
-    </g>
-  )
-}
-
-function FrontBody({ children }: { children: React.ReactNode }) {
-  return (
-    <g>
-      <path
-        d="M120 46 C82 46 60 84 60 130 C60 180 85 214 120 214 C155 214 180 180 180 130 C180 84 158 46 120 46 Z"
-        fill="url(#owl-body)"
-        stroke={ink}
-        strokeWidth="3"
-        strokeLinejoin="round"
-      />
-      <ellipse cx="120" cy="160" rx="39" ry="50" fill={belly} opacity="0.95" />
-      <ellipse cx="120" cy="160" rx="39" ry="50" fill="url(#owl-scallop)" />
-      <path
-        d="M84 132 L98 146 L112 132 L126 146 L140 132 L154 146"
-        fill="none"
-        stroke={ink}
-        strokeWidth="2"
-        opacity="0.3"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
       {children}
     </g>
   )
 }
 
-function Perched() {
+function FoldedWings() {
   return (
-    <g>
-      <ellipse cx="120" cy="226" rx="66" ry="8" fill="var(--owl-shadow, rgba(0,0,0,.25))" />
-      <path d="M14 208 Q120 190 226 208" fill="none" stroke="#5b4028" strokeWidth="11" strokeLinecap="round" />
-      <path d="M30 204 Q120 190 210 204" fill="none" stroke="#77562f" strokeWidth="4" strokeLinecap="round" opacity="0.8" />
-      <Leaf x={22} y={196} rotate={-24} />
-      <Leaf x={196} y={192} rotate={18} />
-      <Leaf x={208} y={206} rotate={52} />
-      <WingSide />
-      <g transform="translate(240 0) scale(-1 1)">
-        <WingSide />
+    <g fill={BUFF_DARK} stroke={INK} strokeWidth="4" strokeLinejoin="round">
+      <path d="M60 84 C40 92 32 124 50 152 C52 134 56 118 68 102 Z" />
+      <path d="M140 84 C160 92 168 124 150 152 C148 134 144 118 132 102 Z" />
+      <g fill="none" strokeWidth="2.5" strokeLinecap="round">
+        <path d="M50 112 Q58 108 64 98" />
+        <path d="M48 130 Q56 124 62 114" />
+        <path d="M150 112 Q142 108 136 98" />
+        <path d="M152 130 Q144 124 138 114" />
       </g>
-      <FrontBody>
-        <Satchel />
-        <EarTuft side="left" />
-        <EarTuft side="right" />
-        <FaceDisc />
-        <OpenEye cx={96} cy={94} />
-        <OpenEye cx={144} cy={94} />
-        <Beak />
-        <path d="M88 196 q6 14 14 4 M100 200 q6 12 14 2 M126 198 q6 12 14 -2 M140 196 q6 12 14 -4" fill="none" stroke={ink} strokeWidth="3" strokeLinecap="round" />
-      </FrontBody>
     </g>
   )
 }
 
-function Sleepy() {
+function RaisedWings({ fill }: { fill: string }) {
   return (
-    <g>
-      <ellipse cx="120" cy="226" rx="60" ry="8" fill="var(--owl-shadow, rgba(0,0,0,.25))" />
-      <path d="M36 212 Q120 198 204 212" fill="none" stroke="#5b4028" strokeWidth="10" strokeLinecap="round" />
-      <WingSide />
-      <g transform="translate(240 0) scale(-1 1)">
-        <WingSide />
+    <g fill={fill} stroke={INK} strokeWidth="4" strokeLinejoin="round">
+      <path d="M58 88 C40 84 20 68 12 34 C32 32 54 44 66 64 C72 74 74 82 74 90 Z" />
+      <path d="M142 88 C160 84 180 68 188 34 C168 32 146 44 134 64 C128 74 126 82 126 90 Z" />
+      <g fill="none" strokeWidth="2.5" strokeLinecap="round">
+        <path d="M22 44 Q40 48 52 62" />
+        <path d="M34 40 Q48 48 58 64" />
+        <path d="M178 44 Q160 48 148 62" />
+        <path d="M166 40 Q152 48 142 64" />
       </g>
-      <FrontBody>
-        <ScrollLetter x={62} y={176} rotate={18} />
-        <path d="M84 52 C88 18 124 2 158 14 C138 24 136 34 142 54 C128 42 100 42 84 52 Z" fill="#7d94b8" stroke={ink} strokeWidth="2.5" strokeLinejoin="round" />
-        <path d="M96 40 C108 26 128 20 144 24 M106 48 C116 36 132 30 146 32" fill="none" stroke="#e8eef4" strokeWidth="4" opacity="0.85" strokeLinecap="round" />
-        <circle cx="158" cy="14" r="10" fill="#e8eef4" stroke={ink} strokeWidth="2" />
-        <FaceDisc />
-        <ClosedEye cx={96} cy={96} />
-        <ClosedEye cx={144} cy={96} />
-        <Beak small />
-        <text x="178" y="72" fill={ink} fontFamily="cursive" fontSize="24" opacity="0.8">z</text>
-        <text x="196" y="52" fill={ink} fontFamily="cursive" fontSize="18" opacity="0.65">z</text>
-      </FrontBody>
     </g>
   )
 }
 
-function Happy() {
+function Branch({ flip = false }: { flip?: boolean }) {
   return (
-    <g>
-      <ellipse cx="120" cy="226" rx="60" ry="8" fill="var(--owl-shadow, rgba(0,0,0,.25))" />
-      <path d="M44 210 Q120 196 196 210" fill="none" stroke="#5b4028" strokeWidth="10" strokeLinecap="round" />
-      <WingSide raised />
-      <g transform="translate(240 0) scale(-1 1)">
-        <WingSide raised />
-      </g>
-      <FrontBody>
-        <Satchel />
-        <EarTuft side="left" />
-        <EarTuft side="right" />
-        <FaceDisc />
-        <ellipse cx="76" cy="116" rx="10" ry="6.5" fill="#e07856" opacity="0.55" />
-        <ellipse cx="164" cy="116" rx="10" ry="6.5" fill="#e07856" opacity="0.55" />
-        <ClosedEye cx={96} cy={94} happy />
-        <ClosedEye cx={144} cy={94} happy />
-        <Beak open />
-        <path d="M40 36 L43 45 L52 48 L43 51 L40 60 L37 51 L28 48 L37 45 Z" fill={accent} stroke={ink} strokeWidth="1.4" strokeLinejoin="round" />
-        <path d="M198 30 L200 37 L207 39 L200 41 L198 48 L196 41 L189 39 L196 37 Z" fill={accent} stroke={ink} strokeWidth="1.2" strokeLinejoin="round" />
-      </FrontBody>
-    </g>
-  )
-}
-
-function Flying() {
-  return (
-    <g>
-      <ellipse cx="120" cy="228" rx="70" ry="8" fill="var(--owl-shadow, rgba(0,0,0,.25))" />
-      <g>
-        <path
-          d="M112 100 C72 58 32 40 6 56 C24 72 28 84 20 96 C38 96 46 104 42 120 C64 116 78 126 84 142 C94 126 104 112 112 100 Z"
-          fill="url(#owl-wing)"
-          stroke={ink}
-          strokeWidth="2.5"
-          strokeLinejoin="round"
-        />
-        <path d="M104 104 C76 78 48 64 26 68 M98 118 C74 104 52 96 34 100" fill="none" stroke={ink} strokeWidth="1.8" opacity="0.35" strokeLinecap="round" />
-      </g>
-      <g transform="translate(240 0) scale(-1 1)">
-        <path
-          d="M112 100 C72 58 32 40 6 56 C24 72 28 84 20 96 C38 96 46 104 42 120 C64 116 78 126 84 142 C94 126 104 112 112 100 Z"
-          fill="url(#owl-wing)"
-          stroke={ink}
-          strokeWidth="2.5"
-          strokeLinejoin="round"
-        />
-        <path d="M104 104 C76 78 48 64 26 68 M98 118 C74 104 52 96 34 100" fill="none" stroke={ink} strokeWidth="1.8" opacity="0.35" strokeLinecap="round" />
-      </g>
-      <g fill="url(#owl-wing)" stroke={ink} strokeWidth="2" strokeLinejoin="round">
-        <path d="M104 168 L88 202 L108 204 L114 176 Z" />
-        <path d="M120 172 L116 208 L132 206 L128 172 Z" />
-        <path d="M136 168 L152 202 L132 204 L126 176 Z" />
-      </g>
+    <g transform={flip ? 'translate(200 0) scale(-1 1)' : undefined}>
+      <path d="M28 170 Q92 160 174 167" fill="none" stroke={BROWN_DARK} strokeWidth="9" strokeLinecap="round" />
+      <path d="M34 168 Q94 159 168 165" fill="none" stroke="#96683d" strokeWidth="2.6" strokeLinecap="round" />
       <path
-        d="M120 52 C92 52 74 82 74 118 C74 154 94 182 120 182 C146 182 166 154 166 118 C166 82 148 52 120 52 Z"
-        fill="url(#owl-body)"
-        stroke={ink}
+        d="M148 164 Q158 146 176 149 Q168 165 148 164 Z"
+        fill={LEAF}
+        stroke={INK}
         strokeWidth="3"
         strokeLinejoin="round"
       />
-      <ellipse cx="120" cy="140" rx="30" ry="36" fill={belly} opacity="0.95" />
-      <ellipse cx="120" cy="140" rx="30" ry="36" fill="url(#owl-scallop)" />
-      <path d="M150 104 C178 94 204 102 218 88 L214 120 C196 128 168 124 148 120 Z" fill="#b13a3a" stroke={ink} strokeWidth="2.5" strokeLinejoin="round" />
-      <path d="M186 100 L190 118 M200 98 L202 116" stroke="#e8a09a" strokeWidth="3" strokeLinecap="round" />
-      <path d="M84 106 Q120 122 156 106" fill="none" stroke="#b13a3a" strokeWidth="11" strokeLinecap="round" />
-      <EarTuft side="left" />
-      <EarTuft side="right" />
-      <FaceDisc />
-      <OpenEye cx={96} cy={94} />
-      <OpenEye cx={144} cy={94} />
-      <Beak />
-      <g transform="translate(120 196) rotate(-6)">
-        <rect x="-36" y="-15" width="72" height="32" rx="5" fill="#f3e6d0" stroke={ink} strokeWidth="2.5" />
-        <path d="M-36 -15 L0 8 L36 -15" fill="none" stroke={ink} strokeWidth="2" strokeLinejoin="round" />
-        <circle cx="0" cy="4" r="9" fill="#b13a3a" stroke="#7a2424" strokeWidth="2" />
-        <path d="M0 -1 L1.8 2.6 L5.5 2.8 L2.6 5 L3.6 8.6 L0 6.4 L-3.6 8.6 L-2.6 5 L-5.5 2.8 L-1.8 2.6 Z" fill="#f3e6d0" />
+      <path d="M154 161 Q163 155 171 151" fill="none" stroke={LEAF_DARK} strokeWidth="2" strokeLinecap="round" />
+      <g>
+        <path d="M166 172 Q178 176 174 186 Q164 183 166 172 Z" fill={LEAF} stroke={INK} strokeWidth="2.6" strokeLinejoin="round" />
+        <path d="M169 175 Q174 178 173 183" fill="none" stroke={LEAF_DARK} strokeWidth="1.8" strokeLinecap="round" />
       </g>
-      <path d="M104 178 q-4 12 4 16 M112 182 q-2 10 6 12 M136 178 q4 12 -4 16 M128 182 q2 10 -6 12" fill="none" stroke={ink} strokeWidth="3.5" strokeLinecap="round" />
     </g>
   )
 }
 
-export default function Owl({ pose, className, title }: Props) {
+const TOES = [
+  [82, 75, 10],
+  [88, 87, 12],
+  [94, 97, 10],
+  [106, 103, 10],
+  [112, 113, 12],
+  [118, 125, 10],
+] as const
+
+function Feet({ y = 158 }: { y?: number }) {
+  return (
+    <g strokeLinecap="round" strokeLinejoin="round" fill="none">
+      {[INK, BEAK].map((color, index) => (
+        <g key={color} stroke={color} strokeWidth={index === 0 ? 7.5 : 3.2}>
+          {TOES.map(([x1, x2, dy]) => (
+            <path key={`${x1}-${x2}`} d={`M${x1} ${y} L${x2} ${y + dy}`} />
+          ))}
+        </g>
+      ))}
+    </g>
+  )
+}
+
+function Satchel({ quill = false }: { quill?: boolean }) {
+  return (
+    <g>
+      <path d="M62 84 Q88 108 128 130" fill="none" stroke={BROWN_DARK} strokeWidth="6" strokeLinecap="round" />
+      {quill && (
+        <g>
+          <path d="M142 134 Q154 110 170 88" fill="none" stroke={BROWN_DARK} strokeWidth="3.2" strokeLinecap="round" />
+          <path
+            d="M164 94 Q172 74 184 68 Q182 84 170 98 Z"
+            fill={GOLD}
+            stroke={INK}
+            strokeWidth="2.8"
+            strokeLinejoin="round"
+          />
+          <path d="M166 94 Q173 86 179 76" fill="none" stroke={BROWN_DARK} strokeWidth="1.8" strokeLinecap="round" />
+        </g>
+      )}
+      <rect x="124" y="126" width="40" height="30" rx="9" fill={BROWN} stroke={INK} strokeWidth="4" />
+      <path
+        d="M125 137 Q144 150 163 137 L163 135 L125 135 Z"
+        fill="#a26b3e"
+        stroke={INK}
+        strokeWidth="3.5"
+        strokeLinejoin="round"
+      />
+      <rect x="140" y="137" width="9" height="8" rx="2" fill={GOLD} stroke={INK} strokeWidth="2.4" />
+      <circle cx="134" cy="128" r="3.4" fill={GOLD} stroke={INK} strokeWidth="2" />
+    </g>
+  )
+}
+
+function PerchedOwl() {
+  return (
+    <g>
+      <Branch />
+      <Body>
+        <FoldedWings />
+        <Satchel />
+        <Face mood="open" />
+      </Body>
+      <Feet y={156} />
+    </g>
+  )
+}
+
+function FlyingOwl() {
+  return (
+    <g>
+      <RaisedWings fill={SNOW} />
+      <Body fill={SNOW} tuft={SNOW_SHADE}>
+        <Face mood="open" />
+      </Body>
+      {/* Scarlet and gold scarf */}
+      <g stroke={INK} strokeWidth="4" strokeLinejoin="round">
+        <path d="M56 98 C72 110 128 110 144 98 L142 114 C126 128 74 128 58 114 Z" fill={RED} />
+        <path d="M58 114 C52 126 42 138 32 148 L44 156 C56 144 68 132 76 122 Z" fill={RED} />
+      </g>
+      <g fill={GOLD}>
+        <path d="M66 106 C80 114 120 114 134 106 L133 111 C119 119 81 119 67 111 Z" />
+        <path d="M49 128 L55 136 L64 128 L58 120 Z" />
+      </g>
+      <g fill="none" stroke={RED_DARK} strokeWidth="2.4" strokeLinecap="round">
+        <path d="M42 145 L40 153 M48 147 L46 155 M54 142 L52 150" />
+      </g>
+      {/* Letter held in talons */}
+      <g transform="rotate(-4 100 166)">
+        <rect x="70" y="148" width="60" height="40" rx="4" fill={BELLY} stroke={INK} strokeWidth="4" />
+        <path d="M72 150 L100 170 L128 150" fill="none" stroke={INK} strokeWidth="3" strokeLinejoin="round" />
+        <circle cx="100" cy="170" r="6.5" fill={RED} stroke={RED_DARK} strokeWidth="2.4" />
+      </g>
+      <g strokeLinecap="round" fill="none">
+        <path d="M82 152 L80 162 M88 153 L88 164 M116 152 L112 162 M118 153 L120 164" stroke={INK} strokeWidth="7" />
+        <path d="M82 152 L80 162 M88 153 L88 164 M116 152 L112 162 M118 153 L120 164" stroke={BEAK} strokeWidth="3" />
+      </g>
+    </g>
+  )
+}
+
+function SleepyOwl() {
+  return (
+    <g>
+      <Branch flip />
+      <Body>
+        <FoldedWings />
+        <Face mood="sleepy" />
+        {/* Spectacles */}
+        <g fill="none" stroke={GOLD} strokeWidth="3.2" strokeLinecap="round">
+          <circle cx="75" cy="71" r="19" />
+          <circle cx="125" cy="71" r="19" />
+          <path d="M94 69 Q100 63 106 69" />
+          <path d="M56 67 L49 63" />
+          <path d="M144 67 L151 63" />
+        </g>
+        {/* Starry nightcap */}
+        <g>
+          <path
+            d="M58 62 C56 36 76 16 104 18 C128 20 144 36 144 58 C140 62 132 60 128 56 C112 48 86 48 68 64 Z"
+            fill={NAVY}
+            stroke={INK}
+            strokeWidth="4"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M62 56 C46 50 30 58 26 76 C24 87 34 92 42 86 C36 74 48 62 64 64 Z"
+            fill={NAVY}
+            stroke={INK}
+            strokeWidth="4"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M62 54 C84 46 116 46 140 54 L140 62 C116 54 84 54 65 62 Z"
+            fill="#3b5288"
+            stroke={INK}
+            strokeWidth="3.4"
+            strokeLinejoin="round"
+          />
+          <circle cx="27" cy="83" r="8.5" fill={BELLY} stroke={INK} strokeWidth="3.4" />
+        </g>
+        {/* Stars on the cap */}
+        <g fill={GOLD}>
+          <path d="M90 36 L92 42 L98 44 L92 46 L90 52 L88 46 L82 44 L88 42 Z" />
+          <path d="M114 32 L115.5 36 L119.5 37.5 L115.5 39 L114 43 L112.5 39 L108.5 37.5 L112.5 36 Z" />
+          <path d="M128 46 L129 49 L132 50 L129 51 L128 54 L127 51 L124 50 L127 49 Z" />
+          <circle cx="74" cy="46" r="2.2" />
+          <circle cx="126" cy="36" r="2.2" />
+        </g>
+      </Body>
+      <Feet y={156} />
+    </g>
+  )
+}
+
+function HappyOwl() {
+  return (
+    <g>
+      <Branch flip />
+      <Body>
+        <RaisedWings fill={BUFF_DARK} />
+        <Satchel quill />
+        <Face mood="happy" />
+        {/* Crooked wizard hat */}
+        <g>
+          <path
+            d="M62 50 C70 32 82 14 100 10 C112 8 126 12 134 18 C140 22 140 28 134 30 C128 32 122 28 118 24 C126 32 134 40 138 50 Z"
+            fill={NAVY}
+            stroke={INK}
+            strokeWidth="4"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M66 46 C88 38 114 38 136 46 L137 56 C114 48 88 48 65 56 Z"
+            fill={GOLD}
+            stroke={INK}
+            strokeWidth="3"
+            strokeLinejoin="round"
+          />
+          <rect x="96" y="40" width="11" height="10" rx="2" fill={GOLD} stroke={INK} strokeWidth="2.4" />
+          <path
+            d="M44 50 Q100 38 156 50 Q100 63 44 50 Z"
+            fill={NAVY_DARK}
+            stroke={INK}
+            strokeWidth="4"
+            strokeLinejoin="round"
+          />
+        </g>
+      </Body>
+      <Feet y={156} />
+    </g>
+  )
+}
+
+export default function Owl({ pose, className = '', title }: Props) {
   return (
     <svg
-      viewBox="0 0 240 240"
-      className={className}
-      {...(title
-        ? { role: 'img' as const, 'aria-label': title }
-        : { 'aria-hidden': true as const, focusable: false as const })}
-      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 200 200"
+      className={`owl-art ${className}`}
+      role={title ? 'img' : undefined}
+      aria-hidden={title ? undefined : true}
+      aria-label={title}
+      focusable="false"
     >
-      <Defs />
-      {pose === 'perched' && <Perched />}
-      {pose === 'flying' && <Flying />}
-      {pose === 'sleepy' && <Sleepy />}
-      {pose === 'happy' && <Happy />}
+      {title ? <title>{title}</title> : null}
+      {pose === 'flying' ? (
+        <FlyingOwl />
+      ) : pose === 'sleepy' ? (
+        <SleepyOwl />
+      ) : pose === 'happy' ? (
+        <HappyOwl />
+      ) : (
+        <PerchedOwl />
+      )}
     </svg>
   )
 }

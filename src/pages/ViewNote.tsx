@@ -1,11 +1,22 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { LIMITS } from '../../shared/constants'
+import type { MusicId } from '../../shared/constants'
+import { LIMITS, NOTE_DEFAULTS } from '../../shared/constants'
 import type { Note } from '../../shared/types'
 import Envelope from '../components/Envelope'
 import Letter from '../components/Letter'
+import { CornerFlourish } from '../components/Ornaments'
 import Owl from '../components/Owl'
-import { themeById, themeStyle } from '../lib/themes'
+import {
+  getPlayingTrack,
+  playSealBreakSound,
+  startMusic,
+  stopMusic,
+  subscribeAudio,
+  toggleMusic,
+} from '../lib/audio'
+import { downloadLetterPdf } from '../lib/letterPdf'
+import { musicById, owlById, themeById, themeStyle } from '../lib/themes'
 
 type LoadState = 'loading' | 'ready' | 'missing' | 'error'
 type Phase = 'closed' | 'opening' | 'open'
@@ -16,7 +27,18 @@ export default function ViewNote() {
   const [note, setNote] = useState<Note | null>(null)
   const [phase, setPhase] = useState<Phase>('closed')
   const [attempt, setAttempt] = useState(0)
+  const [playingTrack, setPlayingTrack] = useState<MusicId | null>(getPlayingTrack)
+  const [pdfState, setPdfState] = useState<'idle' | 'working' | 'error'>('idle')
   const letterRef = useRef<HTMLDivElement | null>(null)
+  const letterCaptureRef = useRef<HTMLDivElement | null>(null)
+
+  useEffect(() => {
+    const unsub = subscribeAudio(() => setPlayingTrack(getPlayingTrack()))
+    return () => {
+      unsub()
+      stopMusic()
+    }
+  }, [])
 
   useEffect(() => {
     if (!id) return
@@ -44,7 +66,7 @@ export default function ViewNote() {
 
   useEffect(() => {
     if (phase !== 'opening') return
-    const timer = window.setTimeout(() => setPhase('open'), 950)
+    const timer = window.setTimeout(() => setPhase('open'), 1050)
     return () => window.clearTimeout(timer)
   }, [phase])
 
@@ -57,7 +79,29 @@ export default function ViewNote() {
     setAttempt((value) => value + 1)
   }
 
+  async function downloadPdf() {
+    const letter = letterCaptureRef.current?.querySelector<HTMLElement>('.letter')
+    if (!note || !letter) return
+    setPdfState('working')
+    try {
+      await downloadLetterPdf({
+        element: letter,
+        paper: theme.vars['--paper'] ?? '#f7edd6',
+        paperEdge: theme.vars['--paper-edge'] ?? '#ead8b1',
+      })
+      setPdfState('idle')
+    } catch {
+      setPdfState('error')
+    }
+  }
+
   function openLetter() {
+    const track = note?.music ?? NOTE_DEFAULTS.music
+    if (track !== 'none') {
+      playSealBreakSound()
+      startMusic(track)
+    }
+
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       setPhase('open')
       return
@@ -65,53 +109,90 @@ export default function ViewNote() {
     setPhase('opening')
   }
 
-  const theme = themeById(note?.theme ?? 'midnight')
+  const theme = themeById(note?.theme ?? NOTE_DEFAULTS.theme)
+  const courier = owlById(note?.owl ?? NOTE_DEFAULTS.owl)
+  const noteMusic = note?.music ?? NOTE_DEFAULTS.music
+  const musicMeta = musicById(noteMusic)
 
   return (
-    <div className="app-shell" style={themeStyle(theme)}>
+    <div className="app-shell" style={themeStyle(theme, note?.seal ?? NOTE_DEFAULTS.seal)}>
+      <div className="ambient-motes" aria-hidden="true">
+        <span className="mote mote-1" />
+        <span className="mote mote-2" />
+        <span className="mote mote-3" />
+        <span className="mote mote-4" />
+        <span className="mote mote-5" />
+      </div>
+
       <main className="mx-auto flex min-h-dvh w-full max-w-3xl flex-col px-5 py-8 sm:py-12">
-        <header className="flex items-center justify-between gap-4">
+        <header className="flex flex-wrap items-center justify-between gap-4">
           <Link to="/" className="brand">
             <Owl pose={note?.owl ?? 'perched'} className="brand-owl" />
             <span>
               <strong>Owl Post</strong>
-              <small>a private letter, delivered by owl</small>
+              <small>dispatched by enchanted owl</small>
             </span>
           </Link>
+          <div className="flex flex-wrap items-center gap-2">
+            {note && noteMusic !== 'none' && phase !== 'closed' ? (
+              <button
+                type="button"
+                className="pill pill-interactive"
+                onClick={() => toggleMusic(noteMusic)}
+              >
+                <span className="pill-star" aria-hidden="true">
+                  ♫
+                </span>{' '}
+                {playingTrack === noteMusic ? `${musicMeta.name} · Pause` : `Play ${musicMeta.name}`}
+              </button>
+            ) : null}
+            {note ? (
+              <span className="pill">
+                <span className="pill-star" aria-hidden="true">
+                  ✦
+                </span>{' '}
+                carried by {courier.name}
+              </span>
+            ) : null}
+          </div>
         </header>
 
         <div className="flex flex-1 flex-col items-center justify-center py-10">
           {state === 'loading' && (
             <div className="reveal-stage text-center" aria-live="polite">
-              <Envelope owl="perched" phase="closed" />
-              <p className="hint mt-8">A letter is on its way…</p>
+              <Envelope owl="flying" phase="closed" />
+              <p className="hint mt-10">Listening for wings in the night…</p>
             </div>
           )}
 
           {state === 'missing' && (
-            <div className="panel page-enter max-w-md p-8 text-center">
-              <Owl pose="sleepy" className="mx-auto w-28" title="A sleepy owl" />
+            <div className="panel panel-ornate page-enter max-w-md p-8 text-center">
+              <CornerFlourish position="tl" className="panel-corner is-tl" />
+              <CornerFlourish position="tr" className="panel-corner is-tr" />
+              <Owl pose="sleepy" className="mx-auto w-36" title="Bramble, a sleepy owl" />
               <h1 className="title mt-4 text-2xl">This letter has flown away</h1>
               <p className="hint mt-2">
-                The link may have expired, or it never carried a letter at all.
+                The parchment may have vanished after thirty days, or this link never carried an owl.
               </p>
               <Link to="/" className="btn btn-primary mt-6">
-                Send your own
+                Send your own owl
               </Link>
             </div>
           )}
 
           {state === 'error' && (
-            <div className="panel page-enter max-w-md p-8 text-center">
-              <Owl pose="sleepy" className="mx-auto w-28" title="A sleepy owl" />
-              <h1 className="title mt-4 text-2xl">The owl got lost</h1>
-              <p className="hint mt-2">Something went wrong on the way here. Try the link again.</p>
+            <div className="panel panel-ornate page-enter max-w-md p-8 text-center">
+              <CornerFlourish position="tl" className="panel-corner is-tl" />
+              <CornerFlourish position="tr" className="panel-corner is-tr" />
+              <Owl pose="sleepy" className="mx-auto w-36" title="Bramble, a sleepy owl" />
+              <h1 className="title mt-4 text-2xl">The owl got lost in the fog</h1>
+              <p className="hint mt-2">Something went wrong along the flight path. Try calling the owl again.</p>
               <div className="mt-6 flex flex-wrap justify-center gap-3">
                 <button type="button" className="btn btn-primary" onClick={retry}>
-                  Try again
+                  Call the owl again
                 </button>
                 <Link to="/" className="btn btn-ghost">
-                  Go home
+                  Return to Owlery
                 </Link>
               </div>
             </div>
@@ -120,28 +201,36 @@ export default function ViewNote() {
           {state === 'ready' && note && phase !== 'open' && (
             <div className="reveal-stage text-center">
               <p className="sr-only" aria-live="polite">
-                {phase === 'opening' ? 'Opening your letter' : ''}
+                {phase === 'opening' ? 'Breaking the wax seal and opening your letter' : ''}
               </p>
-              <Envelope owl={note.owl} phase={phase} onOpen={phase === 'closed' ? openLetter : undefined} />
-              <h1 className="title page-enter mt-10 text-2xl">
+              <Envelope
+                owl={note.owl}
+                seal={note.seal ?? NOTE_DEFAULTS.seal}
+                envelope={note.envelope ?? NOTE_DEFAULTS.envelope}
+                phase={phase}
+                recipientName={note.recipientName}
+                onOpen={phase === 'closed' ? openLetter : undefined}
+              />
+              <h1 className="title page-enter mt-10 text-2xl sm:text-3xl">
                 {note.recipientName
                   ? note.senderName
                     ? `An owl post for ${note.recipientName}, from ${note.senderName}`
                     : `An owl post for ${note.recipientName}`
-                  : 'You have an owl post'}
+                  : 'An owl has arrived for you'}
               </h1>
               <p className="hint mt-2">
-                Sealed until{' '}
+                {courier.name} waits by the window
+                {noteMusic !== 'none' ? ` · With ${musicMeta.name}` : ''}. Sealed until{' '}
                 {new Date(note.expiresAt).toLocaleDateString(undefined, {
                   month: 'long',
                   day: 'numeric',
                   year: 'numeric',
                 })}
-                . Open it while the owl waits.
+                .
               </p>
               {phase === 'closed' ? (
                 <button type="button" className="btn btn-primary mt-6" onClick={openLetter}>
-                  Open the letter
+                  Break the wax seal
                 </button>
               ) : (
                 <button
@@ -149,7 +238,7 @@ export default function ViewNote() {
                   className="btn btn-ghost mt-6"
                   onClick={() => setPhase('open')}
                 >
-                  Skip
+                  Skip animation
                 </button>
               )}
             </div>
@@ -161,14 +250,17 @@ export default function ViewNote() {
               <p className="sr-only" aria-live="polite">
                 Letter opened
               </p>
-              {note.recipientName ? (
-                <p className="mb-3 text-center text-sm tracking-wide text-[color:var(--bg-muted)]">
-                  To {note.recipientName}
-                </p>
-              ) : null}
-              <Letter message={note.message} senderName={note.senderName} theme={note.theme} />
+              <div ref={letterCaptureRef}>
+                <Letter
+                  message={note.message}
+                  recipientName={note.recipientName}
+                  senderName={note.senderName}
+                  theme={note.theme}
+                  handwriting={note.handwriting ?? NOTE_DEFAULTS.handwriting}
+                />
+              </div>
               <p className="hint mt-5 text-center">
-                This letter flies away on{' '}
+                Delivered by {courier.name} · Vanishes into starlight on{' '}
                 {new Date(note.expiresAt).toLocaleDateString(undefined, {
                   month: 'long',
                   day: 'numeric',
@@ -176,9 +268,22 @@ export default function ViewNote() {
                 })}
                 .
               </p>
-              <div className="mt-8 text-center">
+              {pdfState === 'error' ? (
+                <p className="error mx-auto mt-5 max-w-sm text-center" role="alert">
+                  Could not prepare the PDF. Try again.
+                </p>
+              ) : null}
+              <div className="mt-8 flex flex-wrap justify-center gap-3">
+                <button
+                  type="button"
+                  className="btn btn-primary"
+                  disabled={pdfState === 'working'}
+                  onClick={downloadPdf}
+                >
+                  {pdfState === 'working' ? 'Preparing PDF…' : 'Download PDF'}
+                </button>
                 <Link to="/" className="btn btn-ghost">
-                  Send your own owl post
+                  Send an owl back
                 </Link>
               </div>
             </div>
@@ -186,7 +291,7 @@ export default function ViewNote() {
         </div>
 
         <footer className="site-footer">
-          Private link · No account · Deleted after {LIMITS.ttlDays} days.
+          Private Owlery · Unlisted link · Deleted after {LIMITS.ttlDays} days.
         </footer>
       </main>
     </div>

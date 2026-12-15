@@ -1,4 +1,4 @@
-const LABELS = ['Decorate', 'Write', 'Send'] as const
+const LABELS = ['Dress the Owl', 'Ink & Parchment', 'Seal & Dispatch'] as const
 
 type Props = {
   step: 1 | 2 | 3
@@ -11,12 +11,16 @@ export default function StepDots({ step, onJump }: Props) {
       {LABELS.map((label, index) => {
         const number = (index + 1) as 1 | 2 | 3
         const done = number < step
+        const current = number === step
         const content = (
           <>
-            <span className={`step-number ${number === step ? 'is-current' : ''}`} aria-hidden="true">
-              {done ? '✓' : number}
+            <span
+              className={`step-number ${current ? 'is-current' : ''} ${done ? 'is-done' : ''}`}
+              aria-hidden="true"
+            >
+              {done ? '✦' : number}
             </span>
-            <span className={number === step ? 'step-label is-current' : 'step-label'}>
+            <span className={`step-label ${current ? 'is-current' : ''} ${done ? 'is-done' : ''}`}>
               {label}
               {done ? <span className="sr-only"> (completed)</span> : null}
             </span>
@@ -24,7 +28,7 @@ export default function StepDots({ step, onJump }: Props) {
         )
 
         return (
-          <li key={label} aria-current={number === step ? 'step' : undefined}>
+          <li key={label} aria-current={current ? 'step' : undefined}>
             {done && onJump ? (
               <button
                 type="button"
@@ -35,7 +39,7 @@ export default function StepDots({ step, onJump }: Props) {
                 {content}
               </button>
             ) : (
-              content
+              <span className="step-dot-static">{content}</span>
             )}
           </li>
         )

@@ -1,21 +1,64 @@
-import type { ThemeId } from '../../shared/constants'
-import { themeById, themeStyle } from '../lib/themes'
+import type { CSSProperties } from 'react'
+import type { HandwritingId, ThemeId } from '../../shared/constants'
+import { handwritingById, themeById, themeStyle } from '../lib/themes'
+import { CornerFlourish, LetterCrest, OwlPostmark } from './Ornaments'
 
 type Props = {
   message: string
   senderName?: string | null
+  recipientName?: string | null
   theme: ThemeId
+  handwriting?: HandwritingId
   compact?: boolean
 }
 
-export default function Letter({ message, senderName, theme, compact }: Props) {
+export default function Letter({
+  message,
+  senderName,
+  recipientName,
+  theme,
+  handwriting = 'quill',
+  compact,
+}: Props) {
+  const hw = handwritingById(handwriting)
+  const bodyStyle: CSSProperties = {
+    fontFamily: hw.fontFamily,
+    ...(hw.emeraldInk ? { color: 'var(--ink-emerald, #1c5d41)' } : {}),
+    ...(hw.sizeScale
+      ? {
+          fontSize: `calc(clamp(1.06rem, 2.4vw, 1.24rem) * ${hw.sizeScale})`,
+        }
+      : {}),
+  }
+
   return (
-    <article className={`letter ${compact ? 'letter-compact' : ''}`} style={themeStyle(themeById(theme))}>
-      <div className="letter-ornament" aria-hidden="true">
-        ✦
+    <article
+      className={`letter ${compact ? 'letter-compact' : ''}`}
+      style={themeStyle(themeById(theme))}
+    >
+      <div className="letter-frame" aria-hidden="true">
+        <CornerFlourish position="tl" className="letter-corner is-tl" />
+        <CornerFlourish position="tr" className="letter-corner is-tr" />
+        <CornerFlourish position="bl" className="letter-corner is-bl" />
+        <CornerFlourish position="br" className="letter-corner is-br" />
       </div>
-      <p className="letter-body">{message}</p>
-      {senderName ? <p className="letter-from">— {senderName}</p> : null}
+
+      <div className="letter-inner">
+        <div className="letter-ornament" aria-hidden="true">
+          <LetterCrest className="letter-crest" />
+        </div>
+
+        {recipientName ? <p className="letter-to">To {recipientName},</p> : null}
+
+        <p className="letter-body" style={bodyStyle}>
+          {message}
+        </p>
+
+        <div className="letter-footer">
+          {!compact ? <OwlPostmark className="letter-postmark" label="BY OWL POST" /> : <span />}
+          {senderName ? <p className="letter-from">— {senderName}</p> : null}
+        </div>
+      </div>
     </article>
   )
 }

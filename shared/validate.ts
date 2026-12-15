@@ -1,4 +1,13 @@
-import { LIMITS, OWL_IDS, THEME_IDS } from './constants'
+import {
+  ENVELOPE_IDS,
+  HANDWRITING_IDS,
+  LIMITS,
+  MUSIC_IDS,
+  NOTE_DEFAULTS,
+  OWL_IDS,
+  SEAL_IDS,
+  THEME_IDS,
+} from './constants'
 import type { OwlId, ThemeId } from './constants'
 import type { NoteInput } from './types'
 
@@ -10,6 +19,16 @@ function cleanName(value: unknown): string | null | undefined {
   const trimmed = value.trim()
   if (trimmed.length > LIMITS.name) return null
   return trimmed || undefined
+}
+
+function parseOptionalEnum<T extends string>(
+  value: unknown,
+  allowed: readonly T[],
+  fallback: T,
+): T | null {
+  if (value == null) return fallback
+  if (typeof value !== 'string' || !allowed.includes(value as T)) return null
+  return value as T
 }
 
 export function validateNote(input: unknown): Result {
@@ -36,6 +55,30 @@ export function validateNote(input: unknown): Result {
     return { ok: false, error: 'Pick an owl.' }
   }
 
+  const seal = parseOptionalEnum(raw.seal, SEAL_IDS, NOTE_DEFAULTS.seal)
+  if (!seal) {
+    return { ok: false, error: 'Pick a wax seal.' }
+  }
+
+  const handwriting = parseOptionalEnum(
+    raw.handwriting,
+    HANDWRITING_IDS,
+    NOTE_DEFAULTS.handwriting,
+  )
+  if (!handwriting) {
+    return { ok: false, error: 'Pick a handwriting style.' }
+  }
+
+  const envelope = parseOptionalEnum(raw.envelope, ENVELOPE_IDS, NOTE_DEFAULTS.envelope)
+  if (!envelope) {
+    return { ok: false, error: 'Pick an envelope style.' }
+  }
+
+  const music = parseOptionalEnum(raw.music, MUSIC_IDS, NOTE_DEFAULTS.music)
+  if (!music) {
+    return { ok: false, error: 'Pick an ambience track.' }
+  }
+
   const senderName = cleanName(raw.senderName)
   if (senderName === null) {
     return { ok: false, error: 'That sender name is too long.' }
@@ -54,6 +97,10 @@ export function validateNote(input: unknown): Result {
       recipientName,
       theme: raw.theme as ThemeId,
       owl: raw.owl as OwlId,
+      seal,
+      handwriting,
+      envelope,
+      music,
     },
   }
 }

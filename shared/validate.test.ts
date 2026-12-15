@@ -44,6 +44,37 @@ describe('validateNote', () => {
     expect(validateNote({ ...base, owl: 'hedwig' }).ok).toBe(false)
   })
 
+  it('defaults optional customization fields and validates explicit ones', () => {
+    const defaulted = validateNote(base)
+    expect(defaulted.ok).toBe(true)
+    if (defaulted.ok) {
+      expect(defaulted.value.seal).toBe('crest')
+      expect(defaulted.value.handwriting).toBe('quill')
+      expect(defaulted.value.envelope).toBe('parchment')
+      expect(defaulted.value.music).toBe('celesta')
+    }
+
+    const customized = validateNote({
+      ...base,
+      seal: 'snitch',
+      handwriting: 'emerald',
+      envelope: 'howler',
+      music: 'hearth',
+    })
+    expect(customized.ok).toBe(true)
+    if (customized.ok) {
+      expect(customized.value.seal).toBe('snitch')
+      expect(customized.value.handwriting).toBe('emerald')
+      expect(customized.value.envelope).toBe('howler')
+      expect(customized.value.music).toBe('hearth')
+    }
+
+    expect(validateNote({ ...base, seal: 'unknown' }).ok).toBe(false)
+    expect(validateNote({ ...base, handwriting: 'comic-sans' }).ok).toBe(false)
+    expect(validateNote({ ...base, envelope: 'cardboard' }).ok).toBe(false)
+    expect(validateNote({ ...base, music: 'techno' }).ok).toBe(false)
+  })
+
   it('rejects names over 50 characters', () => {
     expect(validateNote({ ...base, senderName: 'x'.repeat(51) }).ok).toBe(false)
   })

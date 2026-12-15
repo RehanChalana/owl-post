@@ -1,23 +1,129 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
   <defs>
-    <radialGradient id="glow" cx="50%" cy="0%" r="80%">
-      <stop offset="0%" stop-color="#1e2a52"/>
-      <stop offset="100%" stop-color="#0b1026"/>
+    <radialGradient id="glow" cx="38%" cy="15%" r="85%">
+      <stop offset="0%" stop-color="#1e2b5c"/>
+      <stop offset="55%" stop-color="#0d1433"/>
+      <stop offset="100%" stop-color="#070b1d"/>
     </radialGradient>
+    <radialGradient id="goldGlow" cx="50%" cy="46%" r="50%">
+      <stop offset="0%" stop-color="#d4a838" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#d4a838" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="owlBody" cx="50%" cy="30%" r="80%">
+      <stop offset="0%" stop-color="#f5e8d2" stop-opacity="0.6"/>
+      <stop offset="45%" stop-color="#caa27a"/>
+      <stop offset="100%" stop-color="#7c5b3e"/>
+    </radialGradient>
+    <linearGradient id="owlWing" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#caa27a"/>
+      <stop offset="100%" stop-color="#705136"/>
+    </linearGradient>
+    <radialGradient id="iris" cx="42%" cy="36%" r="65%">
+      <stop offset="0%" stop-color="#ffd166"/>
+      <stop offset="55%" stop-color="#d98218"/>
+      <stop offset="100%" stop-color="#7a4208"/>
+    </radialGradient>
+    <radialGradient id="wax" cx="35%" cy="30%" r="72%">
+      <stop offset="0%" stop-color="#df5f5c"/>
+      <stop offset="55%" stop-color="#a8292d"/>
+      <stop offset="100%" stop-color="#6f161a"/>
+    </radialGradient>
+    <pattern id="scallop" width="16" height="12" patternUnits="userSpaceOnUse">
+      <path d="M0 10 Q8 2 16 10" fill="none" stroke="#261d15" stroke-width="1.4" opacity="0.28"/>
+    </pattern>
   </defs>
+
   <rect width="1200" height="630" fill="url(#glow)"/>
-  <g fill="#f6ecd8" opacity="0.35">
-    <circle cx="140" cy="110" r="3"/><circle cx="310" cy="70" r="2"/><circle cx="470" cy="140" r="2"/>
-    <circle cx="880" cy="90" r="3"/><circle cx="1050" cy="150" r="2"/><circle cx="760" cy="60" r="2"/>
+  <circle cx="600" cy="240" r="340" fill="url(#goldGlow)"/>
+
+  <!-- Double gilded border frame -->
+  <rect x="28" y="28" width="1144" height="574" rx="16" fill="none" stroke="#d4a838" stroke-opacity="0.38" stroke-width="2"/>
+  <rect x="38" y="38" width="1124" height="554" rx="12" fill="none" stroke="#d4a838" stroke-opacity="0.18" stroke-width="1"/>
+
+  <!-- Stars -->
+  <g fill="#d4a838">
+    <path d="M130 96 L133 105 L142 108 L133 111 L130 120 L127 111 L118 108 L127 105 Z" opacity="0.85"/>
+    <path d="M1065 110 L1068 119 L1077 122 L1068 125 L1065 134 L1062 125 L1053 122 L1062 119 Z" opacity="0.85"/>
+    <path d="M210 250 L212 256 L218 258 L212 260 L210 266 L208 260 L202 258 L208 256 Z" opacity="0.65"/>
+    <path d="M995 270 L997 276 L1003 278 L997 280 L995 286 L993 280 L987 278 L993 276 Z" opacity="0.65"/>
   </g>
-  <g transform="translate(470 120) scale(2.1)">
-    <path d="M20 24 17 13l9 6zM44 24l3-11-9 6z" fill="#caa27a" stroke="#2a2118" stroke-width="1.5"/>
-    <path d="M32 14c-9 0-15 7-15 17 0 11 6 19 15 19s15-8 15-19c0-10-6-17-15-17z" fill="#caa27a" stroke="#2a2118" stroke-width="1.5"/>
-    <ellipse cx="32" cy="36" rx="9" ry="10" fill="#f3e6d0"/>
-    <circle cx="26" cy="28" r="5" fill="#fdfbf4"/><circle cx="38" cy="28" r="5" fill="#fdfbf4"/>
-    <circle cx="27" cy="29" r="2.4" fill="#2a2118"/><circle cx="37" cy="29" r="2.4" fill="#2a2118"/>
-    <path d="M32 33l-3 4h6z" fill="#c9a227"/>
+  <g fill="#f6ecd8" opacity="0.4">
+    <circle cx="310" cy="85" r="2.5"/><circle cx="460" cy="105" r="2"/><circle cx="770" cy="78" r="2.5"/>
+    <circle cx="910" cy="135" r="2"/><circle cx="170" cy="390" r="2"/><circle cx="1030" cy="410" r="2.5"/>
   </g>
-  <text x="600" y="470" text-anchor="middle" font-family="Georgia, serif" font-size="72" fill="#f6ecd8">Owl Post</text>
-  <text x="600" y="525" text-anchor="middle" font-family="Georgia, serif" font-size="30" fill="#c9a227">You've received an owl post</text>
+
+  <!-- Sealed Enchanted Envelope -->
+  <g transform="translate(295 148)">
+    <rect x="0" y="34" width="320" height="205" rx="14" fill="#1b264c" stroke="#364b8c" stroke-width="3"/>
+    <!-- Folded bottom pocket lines -->
+    <path d="M4 235 L160 128 L316 235" fill="#212e5a" stroke="#364b8c" stroke-opacity="0.5" stroke-width="1.5"/>
+    <!-- Top flap -->
+    <path d="M2 36 L160 150 L318 36 Z" fill="#2b3b72" stroke="#3b5299" stroke-width="2.2" stroke-linejoin="round"/>
+    <!-- Address strip in emerald ink -->
+    <rect x="24" y="176" width="146" height="32" rx="5" fill="#f7edd6" transform="rotate(-2 95 192)"/>
+    <path d="M40 192 H142" stroke="#1c5d41" stroke-width="3.6" stroke-linecap="round" opacity="0.82"/>
+    <!-- Postmark -->
+    <g transform="translate(262 186) rotate(-12)" fill="none" stroke="#d4a838" opacity="0.62">
+      <circle cx="0" cy="0" r="24" stroke-width="1.4" stroke-dasharray="3 2"/>
+      <circle cx="0" cy="0" r="14" stroke-width="1"/>
+      <path d="M-32 -6 Q-22 -10 -14 -6 M-32 0 Q-22 -4 -14 0 M-32 6 Q-22 2 -14 6" stroke-width="1.2"/>
+    </g>
+    <!-- Organic Wax Seal -->
+    <g transform="translate(120 106)">
+      <path d="M40 6 C46 5 52 8 56 11 C61 11 66 15 68 20 C73 24 75 30 73 36 C76 41 75 48 71 53 C72 59 68 64 62 67 C58 72 52 74 46 73 C41 76 34 75 29 71 C23 72 17 68 15 62 C10 58 8 52 10 46 C6 41 7 34 11 29 C10 23 14 17 19 15 C23 10 29 7 35 8 Z" fill="url(#wax)" stroke="#6f161a" stroke-width="1.8"/>
+      <circle cx="40" cy="40" r="21" fill="none" stroke="#f7dfa8" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="2.5 3"/>
+      <g fill="#f7dfa8">
+        <path d="M36 42 C29 39 24 34 22 29 C27 31 32 34 36 38 Z"/>
+        <path d="M44 42 C51 39 56 34 58 29 C53 31 48 34 44 38 Z"/>
+        <path d="M40 24 L42 30 L48 32 L42 34 L40 40 L38 34 L32 32 L38 30 Z"/>
+        <path d="M40 40 L44 50 L40 55 L36 50 Z"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- Perched Owl with Wings, Satchel & Scroll -->
+  <g transform="translate(655 96) scale(1.22)">
+    <!-- Branch & leaves -->
+    <path d="M16 208 Q120 190 224 208" fill="none" stroke="#533822" stroke-width="12" stroke-linecap="round"/>
+    <path d="M30 204 Q120 190 210 204" fill="none" stroke="#755230" stroke-width="4" stroke-linecap="round" opacity="0.8"/>
+    <path d="M22 196 Q36 184 50 196 Q36 208 22 196 Z" fill="#667b42" stroke="#261d15" stroke-width="1.5" transform="rotate(-24 22 196)"/>
+    <path d="M196 192 Q210 180 224 192 Q210 204 196 192 Z" fill="#667b42" stroke="#261d15" stroke-width="1.5" transform="rotate(18 196 192)"/>
+    <!-- Wings -->
+    <path d="M64 108 C43 136 46 174 66 200 C77 177 79 138 72 114 Z" fill="url(#owlWing)" stroke="#261d15" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M176 108 C197 136 194 174 174 200 C163 177 161 138 168 114 Z" fill="url(#owlWing)" stroke="#261d15" stroke-width="2.5" stroke-linejoin="round"/>
+    <!-- Body -->
+    <path d="M120 46 C82 46 60 84 60 130 C60 180 85 214 120 214 C155 214 180 180 180 130 C180 84 158 46 120 46 Z" fill="url(#owlBody)" stroke="#261d15" stroke-width="3"/>
+    <ellipse cx="120" cy="160" rx="39" ry="50" fill="#f5e8d2"/>
+    <ellipse cx="120" cy="160" rx="39" ry="50" fill="url(#scallop)"/>
+    <!-- Scroll & Satchel -->
+    <path d="M74 118 L153 188" stroke="#5c3318" stroke-width="7.5" stroke-linecap="round"/>
+    <g transform="translate(151 148) rotate(-24)">
+      <rect x="-19" y="-9" width="38" height="18" rx="9" fill="#f7ebd2" stroke="#261d15" stroke-width="2"/>
+      <path d="M-2 -9 L-2 9" stroke="#a8292d" stroke-width="4.2"/>
+    </g>
+    <rect x="135" y="159" width="48" height="40" rx="9" fill="#774525" stroke="#261d15" stroke-width="2.5"/>
+    <path d="M135 169 Q159 185 183 169 L183 159 L135 159 Z" fill="#915933" stroke="#261d15" stroke-width="2"/>
+    <rect x="152" y="172" width="14" height="11" rx="2" fill="none" stroke="#d4a838" stroke-width="2.6"/>
+    <circle cx="141" cy="197" r="4.5" fill="#d4a838" stroke="#261d15" stroke-width="1.4"/>
+    <!-- Ear tufts -->
+    <path d="M78 64 L52 20 L99 45 Z" fill="url(#owlWing)" stroke="#261d15" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M162 64 L188 20 L141 45 Z" fill="url(#owlWing)" stroke="#261d15" stroke-width="2.4" stroke-linejoin="round"/>
+    <!-- Face -->
+    <circle cx="96" cy="94" r="30" fill="#f5e8d2"/>
+    <circle cx="144" cy="94" r="30" fill="#f5e8d2"/>
+    <circle cx="96" cy="94" r="14.5" fill="url(#iris)" stroke="#261d15" stroke-width="2.2"/>
+    <circle cx="144" cy="94" r="14.5" fill="url(#iris)" stroke="#261d15" stroke-width="2.2"/>
+    <circle cx="96" cy="95" r="6.8" fill="#140d07"/>
+    <circle cx="144" cy="95" r="6.8" fill="#140d07"/>
+    <circle cx="92.5" cy="90" r="3.2" fill="#fff"/>
+    <circle cx="140.5" cy="90" r="3.2" fill="#fff"/>
+    <path d="M80 87 Q96 74 112 87 M128 87 Q144 74 160 87" fill="none" stroke="#261d15" stroke-width="3" stroke-linecap="round"/>
+    <path d="M120 104 L107 118 Q120 126 133 118 Z" fill="#d48c2a" stroke="#261d15" stroke-width="2" stroke-linejoin="round"/>
+    <!-- Talons -->
+    <path d="M88 197 q6 14 14 4 M100 201 q6 12 14 2 M126 199 q6 12 14 -2 M140 197 q6 12 14 -4" fill="none" stroke="#261d15" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <!-- Title & subtitle -->
+  <text x="600" y="485" text-anchor="middle" font-family="Georgia, serif" font-size="68" font-weight="700" letter-spacing="6" fill="#f6ecd8">OWL POST</text>
+  <text x="600" y="536" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="28" fill="#d4a838">An enchanted letter awaits — break the wax seal to read</text>
 </svg>

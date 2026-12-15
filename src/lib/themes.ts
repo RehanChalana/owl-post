@@ -1,38 +1,89 @@
 import type { CSSProperties } from 'react'
-import type { OwlId, ThemeId } from '../../shared/constants'
+import type {
+  EnvelopeId,
+  HandwritingId,
+  MusicId,
+  OwlId,
+  SealId,
+  ThemeId,
+} from '../../shared/constants'
 
 export type Theme = {
   id: ThemeId
   name: string
+  subtitle: string
   description: string
   vars: Record<string, string>
+}
+
+export type OwlMeta = {
+  id: OwlId
+  name: string
+  species: string
+  tagline: string
+  dispatchedLine: string
+}
+
+export type SealMeta = {
+  id: SealId
+  name: string
+  description: string
+  wax: string
+  waxDark: string
+  waxHighlight: string
+  waxInk: string
+}
+
+export type HandwritingMeta = {
+  id: HandwritingId
+  name: string
+  description: string
+  fontFamily: string
+  sample: string
+  emeraldInk?: boolean
+  sizeScale?: number
+}
+
+export type EnvelopeMeta = {
+  id: EnvelopeId
+  name: string
+  description: string
+}
+
+export type MusicMeta = {
+  id: MusicId
+  name: string
+  description: string
 }
 
 export const THEMES: Theme[] = [
   {
     id: 'midnight',
-    name: 'Midnight Post',
-    description: 'Ink-black skies and a gold seal.',
+    name: 'Astronomy Tower',
+    subtitle: 'Midnight Post',
+    description: 'Starry indigo skies, burnished brass, and warm vellum.',
     vars: {
-      '--bg': '#0b1026',
-      '--bg-2': '#141c3a',
+      '--bg': '#080d22',
+      '--bg-2': '#121a38',
       '--bg-ink': '#f6ecd8',
-      '--bg-muted': '#a9a28f',
-      '--paper': '#f6ecd8',
-      '--paper-line': '#d8c9a6',
-      '--ink': '#2a2118',
-      '--muted': '#6b5c48',
-      '--accent': '#c9a227',
-      '--on-accent': '#0b1026',
+      '--bg-muted': '#b2a891',
+      '--paper': '#f7edd6',
+      '--paper-edge': '#ead8b1',
+      '--paper-line': '#d4be8e',
+      '--ink': '#261d15',
+      '--ink-emerald': '#1c5d41',
+      '--muted': '#6c5a44',
+      '--accent': '#d4a838',
+      '--on-accent': '#090e22',
       '--error-text': '#ffd7d7',
       '--error-fill': 'rgba(224, 82, 82, 0.14)',
       '--error-line': 'rgba(224, 82, 82, 0.55)',
-      '--envelope': '#1e2a52',
-      '--envelope-dark': '#2f3f73',
-      '--owl': '#caa27a',
-      '--owl-dark': '#2a2118',
-      '--owl-belly': '#f3e6d0',
-      '--owl-shadow': 'rgba(0, 0, 0, 0.28)',
+      '--envelope': '#1b264c',
+      '--envelope-fold': '#233160',
+      '--envelope-dark': '#2d3e76',
+      '--envelope-lining': '#131b38',
+      '--owl-shadow': 'rgba(0, 0, 0, 0.38)',
+      '--font-display': '"Cinzel", "IM Fell English", Georgia, serif',
       '--font-letter': '"IM Fell English", "Iowan Old Style", Georgia, serif',
       '--font-sign': '"Caveat", cursive',
       '--font-ui': 'ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif',
@@ -40,28 +91,31 @@ export const THEMES: Theme[] = [
   },
   {
     id: 'parchment',
-    name: 'Parchment',
-    description: 'Warm paper and a worn desk.',
+    name: 'Ancient Parchment',
+    subtitle: 'Emerald Ink',
+    description: 'Aged vellum, emerald-green ink, and a scholar’s desk.',
     vars: {
-      '--bg': '#e6d9c0',
-      '--bg-2': '#efe6d4',
-      '--bg-ink': '#3b2f24',
-      '--bg-muted': '#6b5840',
-      '--paper': '#fff8ea',
-      '--paper-line': '#ddc9a3',
-      '--ink': '#3b2f24',
-      '--muted': '#7a6a56',
-      '--accent': '#9a6b3f',
-      '--on-accent': '#ffffff',
+      '--bg': '#e4d3b3',
+      '--bg-2': '#efe3ca',
+      '--bg-ink': '#36281c',
+      '--bg-muted': '#68543d',
+      '--paper': '#fcf4e1',
+      '--paper-edge': '#eedcb8',
+      '--paper-line': '#d7be92',
+      '--ink': '#332519',
+      '--ink-emerald': '#195e40',
+      '--muted': '#74614b',
+      '--accent': '#1e6646',
+      '--on-accent': '#fbf3e0',
       '--error-text': '#7a1f1f',
       '--error-fill': 'rgba(180, 60, 50, 0.12)',
       '--error-line': 'rgba(150, 45, 40, 0.45)',
-      '--envelope': '#c9a97a',
-      '--envelope-dark': '#b08e5c',
-      '--owl': '#b08968',
-      '--owl-dark': '#3b2f24',
-      '--owl-belly': '#f6ead6',
-      '--owl-shadow': 'rgba(59, 47, 36, 0.22)',
+      '--envelope': '#ccb082',
+      '--envelope-fold': '#c0a170',
+      '--envelope-dark': '#a88754',
+      '--envelope-lining': '#8f6f42',
+      '--owl-shadow': 'rgba(54, 40, 28, 0.25)',
+      '--font-display': '"Cinzel", "IM Fell English", Georgia, serif',
       '--font-letter': '"IM Fell English", Georgia, "Times New Roman", serif',
       '--font-sign': '"Caveat", cursive',
       '--font-ui': 'ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif',
@@ -69,28 +123,31 @@ export const THEMES: Theme[] = [
   },
   {
     id: 'snowfall',
-    name: 'Snowfall',
-    description: 'Quiet blue light and fresh snow.',
+    name: 'Hogsmeade Snow',
+    subtitle: 'Winter Owlery',
+    description: 'Frosted twilight blue, crisp snow paper, and silver light.',
     vars: {
-      '--bg': '#dfe9f3',
-      '--bg-2': '#eef4f9',
-      '--bg-ink': '#243447',
-      '--bg-muted': '#46586c',
-      '--paper': '#fdfefe',
-      '--paper-line': '#c9d8e6',
-      '--ink': '#243447',
-      '--muted': '#5c7186',
-      '--accent': '#6b8fb5',
-      '--on-accent': '#16222e',
+      '--bg': '#d7e3f0',
+      '--bg-2': '#eaf1f8',
+      '--bg-ink': '#1e2f42',
+      '--bg-muted': '#475b71',
+      '--paper': '#fdfeff',
+      '--paper-edge': '#e7eff7',
+      '--paper-line': '#c5d6e6',
+      '--ink': '#1e2f42',
+      '--ink-emerald': '#26536e',
+      '--muted': '#566b81',
+      '--accent': '#3b5d85',
+      '--on-accent': '#ffffff',
       '--error-text': '#7a1f1f',
       '--error-fill': 'rgba(180, 60, 50, 0.12)',
       '--error-line': 'rgba(150, 45, 40, 0.45)',
-      '--envelope': '#b9cde0',
-      '--envelope-dark': '#96b2cc',
-      '--owl': '#e8eef4',
-      '--owl-dark': '#243447',
-      '--owl-belly': '#ffffff',
-      '--owl-shadow': 'rgba(36, 52, 71, 0.18)',
+      '--envelope': '#b4cae0',
+      '--envelope-fold': '#a4bdd6',
+      '--envelope-dark': '#8ba9c7',
+      '--envelope-lining': '#6c8cad',
+      '--owl-shadow': 'rgba(30, 47, 66, 0.2)',
+      '--font-display': '"Cinzel", "IM Fell English", Georgia, serif',
       '--font-letter': '"IM Fell English", Optima, Georgia, serif',
       '--font-sign': '"Caveat", cursive',
       '--font-ui': 'ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif',
@@ -98,28 +155,31 @@ export const THEMES: Theme[] = [
   },
   {
     id: 'hearth',
-    name: 'Hearth',
-    description: 'Firelight, amber wax, late evening.',
+    name: 'Common Room Hearth',
+    subtitle: 'Scarlet & Gold',
+    description: 'Crackling firelight, mahogany wood, and warm amber.',
     vars: {
-      '--bg': '#2a1a17',
-      '--bg-2': '#3a2621',
-      '--bg-ink': '#f7e7d3',
-      '--bg-muted': '#c2a58c',
-      '--paper': '#f7e7d3',
-      '--paper-line': '#dcc3a4',
-      '--ink': '#33221c',
-      '--muted': '#7b5c48',
-      '--accent': '#d97742',
-      '--on-accent': '#2a1a17',
+      '--bg': '#221210',
+      '--bg-2': '#351d19',
+      '--bg-ink': '#f8e9d4',
+      '--bg-muted': '#c8aa8f',
+      '--paper': '#f8e9d2',
+      '--paper-edge': '#e9d0ad',
+      '--paper-line': '#d7b994',
+      '--ink': '#301f19',
+      '--ink-emerald': '#264e3a',
+      '--muted': '#7b5b47',
+      '--accent': '#df9a3a',
+      '--on-accent': '#221210',
       '--error-text': '#ffb3ab',
       '--error-fill': 'rgba(224, 82, 82, 0.18)',
       '--error-line': 'rgba(224, 82, 82, 0.5)',
-      '--envelope': '#6b3a2e',
-      '--envelope-dark': '#85503f',
-      '--owl': '#caa27a',
-      '--owl-dark': '#33221c',
-      '--owl-belly': '#f3e0c8',
-      '--owl-shadow': 'rgba(0, 0, 0, 0.3)',
+      '--envelope': '#642420',
+      '--envelope-fold': '#732b26',
+      '--envelope-dark': '#883a32',
+      '--envelope-lining': '#481815',
+      '--owl-shadow': 'rgba(0, 0, 0, 0.38)',
+      '--font-display': '"Cinzel", "IM Fell English", Georgia, serif',
       '--font-letter': '"IM Fell English", Baskerville, Georgia, serif',
       '--font-sign': '"Caveat", cursive',
       '--font-ui': 'ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif',
@@ -127,17 +187,204 @@ export const THEMES: Theme[] = [
   },
 ]
 
-export const OWLS: { id: OwlId; name: string }[] = [
-  { id: 'perched', name: 'Perched' },
-  { id: 'flying', name: 'In flight' },
-  { id: 'sleepy', name: 'Sleepy' },
-  { id: 'happy', name: 'Chirpy' },
+export const OWLS: OwlMeta[] = [
+  {
+    id: 'perched',
+    name: 'Barnaby',
+    species: 'Warm baritone hoot',
+    tagline: 'Cozy satchel & oak twig',
+    dispatchedLine: 'Barnaby buckled his leather satchel, gave a gentle hoot, and soared into the dusk.',
+  },
+  {
+    id: 'flying',
+    name: 'Pip',
+    species: 'Bright snowy trill',
+    tagline: 'Scarlet scarf in mid-flight',
+    dispatchedLine: 'Pip caught the night wind in her snowy wings, your letter tucked safely in her claws.',
+  },
+  {
+    id: 'sleepy',
+    name: 'Bramble',
+    species: 'Sleepy sighing hoot',
+    tagline: 'Starry nightcap & spectacles',
+    dispatchedLine: 'Bramble blinked awake behind his spectacles, yawned a soft hoot, and drifted skyward.',
+  },
+  {
+    id: 'happy',
+    name: 'Pippin',
+    species: 'Bubbly double chirp',
+    tagline: 'Crooked hat & golden quill',
+    dispatchedLine: 'Pippin gave a cheerful chirp-hoot under his crooked hat and vanished into the stars.',
+  },
+]
+
+export const SEALS: SealMeta[] = [
+  {
+    id: 'crest',
+    name: 'Owlery Crest',
+    description: 'Deep crimson wax',
+    wax: '#a8292d',
+    waxDark: '#691418',
+    waxHighlight: '#e16460',
+    waxInk: '#f8e0aa',
+  },
+  {
+    id: 'snitch',
+    name: 'Winged Snitch',
+    description: 'Burnished gold wax',
+    wax: '#c89422',
+    waxDark: '#7a540c',
+    waxHighlight: '#f4cf6a',
+    waxInk: '#fff4d1',
+  },
+  {
+    id: 'stag',
+    name: 'Silver Stag',
+    description: 'Patronus sapphire wax',
+    wax: '#2a4c84',
+    waxDark: '#16294b',
+    waxHighlight: '#6289c9',
+    waxInk: '#e3f1ff',
+  },
+  {
+    id: 'phoenix',
+    name: 'Phoenix Flame',
+    description: 'Ember scarlet wax',
+    wax: '#bd431e',
+    waxDark: '#73220b',
+    waxHighlight: '#ee7c52',
+    waxInk: '#fde6bd',
+  },
+  {
+    id: 'hallows',
+    name: 'Elder Sigil',
+    description: 'Forest emerald wax',
+    wax: '#1d6646',
+    waxDark: '#0d3825',
+    waxHighlight: '#4ca67e',
+    waxInk: '#e8f7dd',
+  },
+]
+
+export const HANDWRITINGS: HandwritingMeta[] = [
+  {
+    id: 'quill',
+    name: 'Hogwarts Quill',
+    description: '17th-century book serif',
+    fontFamily: '"IM Fell English", Georgia, serif',
+    sample: 'Dear friend, meet me at dusk…',
+    sizeScale: 1,
+  },
+  {
+    id: 'emerald',
+    name: 'Emerald Ink',
+    description: 'Warm handwritten pen',
+    fontFamily: '"Caveat", cursive',
+    sample: 'Dear friend, meet me at dusk…',
+    emeraldInk: true,
+    sizeScale: 1.28,
+  },
+  {
+    id: 'calligraphy',
+    name: 'Grand Flourish',
+    description: 'Swirling enchanted script',
+    fontFamily: '"Dancing Script", cursive',
+    sample: 'Dear friend, meet me at dusk…',
+    sizeScale: 1.18,
+  },
+  {
+    id: 'arcane',
+    name: 'Ancient Tome',
+    description: 'Illuminated spellbook hand',
+    fontFamily: '"Uncial Antiqua", Georgia, serif',
+    sample: 'Dear friend, meet me at dusk…',
+    sizeScale: 0.9,
+  },
+]
+
+export const ENVELOPES: EnvelopeMeta[] = [
+  {
+    id: 'parchment',
+    name: 'Ministry Parchment',
+    description: 'Aged cream cotton with emerald ink label',
+  },
+  {
+    id: 'velvet',
+    name: 'Starry Velvet',
+    description: 'Midnight-lined stationery with gold constellations',
+  },
+  {
+    id: 'howler',
+    name: 'Scarlet Howler',
+    description: 'Fiery crimson paper that trembles as it opens',
+  },
+  {
+    id: 'royal',
+    name: 'Gilded Ribbon',
+    description: 'Ceremonial folio bound in satin & gold corners',
+  },
+]
+
+export const MUSICS: MusicMeta[] = [
+  {
+    id: 'celesta',
+    name: 'Starlight Celesta',
+    description: 'Magical music-box waltz',
+  },
+  {
+    id: 'hearth',
+    name: 'Common Room Hearth',
+    description: 'Crackling fire & soft harp',
+  },
+  {
+    id: 'owlery',
+    name: 'Midnight Owlery',
+    description: 'Night breeze, hoots & chimes',
+  },
+  {
+    id: 'feast',
+    name: 'Great Hall Harp',
+    description: 'Warm candlelit harp chords',
+  },
+  {
+    id: 'none',
+    name: 'Silent Parchment',
+    description: 'No background sound',
+  },
 ]
 
 export function themeById(id: ThemeId): Theme {
   return THEMES.find((theme) => theme.id === id) ?? THEMES[0]
 }
 
-export function themeStyle(theme: Theme): CSSProperties {
-  return theme.vars as unknown as CSSProperties
+export function owlById(id: OwlId): OwlMeta {
+  return OWLS.find((owl) => owl.id === id) ?? OWLS[0]
+}
+
+export function sealById(id: SealId): SealMeta {
+  return SEALS.find((seal) => seal.id === id) ?? SEALS[0]
+}
+
+export function handwritingById(id: HandwritingId): HandwritingMeta {
+  return HANDWRITINGS.find((hw) => hw.id === id) ?? HANDWRITINGS[0]
+}
+
+export function envelopeById(id: EnvelopeId): EnvelopeMeta {
+  return ENVELOPES.find((env) => env.id === id) ?? ENVELOPES[0]
+}
+
+export function musicById(id: MusicId): MusicMeta {
+  return MUSICS.find((m) => m.id === id) ?? MUSICS[0]
+}
+
+export function themeStyle(theme: Theme, sealId?: SealId): CSSProperties {
+  const seal = sealId ? sealById(sealId) : null
+  const vars: Record<string, string> = { ...theme.vars }
+  if (seal) {
+    vars['--wax'] = seal.wax
+    vars['--wax-dark'] = seal.waxDark
+    vars['--wax-highlight'] = seal.waxHighlight
+    vars['--wax-ink'] = seal.waxInk
+  }
+  return vars as unknown as CSSProperties
 }
