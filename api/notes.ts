@@ -1,10 +1,10 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node'
-import { NOTE_DEFAULTS } from '../shared/constants'
-import { expiryFrom } from '../shared/expiry'
-import { createNoteId } from '../shared/id'
-import { validateNote } from '../shared/validate'
-import { db, ensureNotesColumns } from './_lib/db'
-import { underRateLimit } from './_lib/rate-limit'
+import { NOTE_DEFAULTS } from '../shared/constants.js'
+import { expiryFrom } from '../shared/expiry.js'
+import { createNoteId } from '../shared/id.js'
+import { validateNote } from '../shared/validate.js'
+import { db, ensureNotesColumns } from './_lib/db.js'
+import { underRateLimit } from './_lib/rate-limit.js'
 
 function baseUrl(req: VercelRequest) {
   const forwardedHost = req.headers['x-forwarded-host']

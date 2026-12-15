@@ -1,6 +1,6 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node'
-import { NOTE_DEFAULTS, NOTE_ID_PATTERN } from '../../shared/constants'
-import { db, ensureNotesColumns } from '../_lib/db'
+import { NOTE_DEFAULTS, NOTE_ID_PATTERN } from '../../shared/constants.js'
+import { db, ensureNotesColumns } from '../_lib/db.js'
 
 type Row = {
   id: string

@@ -1,4 +1,4 @@
-import { NOTE_ID_LENGTH } from './constants'
+import { NOTE_ID_LENGTH } from './constants.js'
 
 const ALPHABET = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'
 

@@ -5,7 +5,7 @@ import type {
   OwlId,
   SealId,
   ThemeId,
-} from './constants'
+} from './constants.js'
 
 export type NoteInput = {
   message: string

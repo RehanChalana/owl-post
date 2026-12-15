@@ -7,9 +7,9 @@ import {
   OWL_IDS,
   SEAL_IDS,
   THEME_IDS,
-} from './constants'
-import type { OwlId, ThemeId } from './constants'
-import type { NoteInput } from './types'
+} from './constants.js'
+import type { OwlId, ThemeId } from './constants.js'
+import type { NoteInput } from './types.js'
 
 type Result = { ok: true; value: NoteInput } | { ok: false; error: string }
 

@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto'
 import type { VercelRequest } from '@vercel/node'
-import { LIMITS } from '../../shared/constants'
-import { db } from './db'
+import { LIMITS } from '../../shared/constants.js'
+import { db } from './db.js'
 
 function clientKey(req: VercelRequest) {
   const forwarded = req.headers['x-forwarded-for']

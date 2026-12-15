@@ -1,4 +1,4 @@
-import { LIMITS } from './constants'
+import { LIMITS } from './constants.js'
 
 const DAY_MS = 24 * 60 * 60 * 1000
 
