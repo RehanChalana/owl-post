@@ -136,49 +136,57 @@ function playBell(
   osc2.stop(now + duration + 0.05)
 }
 
-// Operatic soprano-like voice: saw/triangle through vowel formants with a slow cry-bend and vibrato
-function playVoice(state: EngineState, freq: number, duration = 2.7, volume = 0.11) {
+// Operatic soprano-like voice: saw/triangle through vowel formants with a long sad cry-bend and vibrato
+function playVoice(state: EngineState, freq: number, duration = 3.6, volume = 0.14) {
   const { ctx, master, delayL, delayR } = state
   const now = ctx.currentTime
   const peak = volume * 2.8
+  const settle = now + 0.38
+  const fallStart = now + Math.max(0.45, duration * 0.62)
 
   const osc = ctx.createOscillator()
   osc.type = 'sawtooth'
-  osc.frequency.setValueAtTime(freq * 0.985, now)
-  osc.frequency.exponentialRampToValueAtTime(freq, now + 0.2)
+  osc.frequency.setValueAtTime(freq * 0.94, now)
+  osc.frequency.exponentialRampToValueAtTime(freq, settle)
+  osc.frequency.setValueAtTime(freq, fallStart)
+  osc.frequency.exponentialRampToValueAtTime(freq * 0.93, now + duration)
 
   const osc2 = ctx.createOscillator()
   osc2.type = 'triangle'
-  osc2.frequency.setValueAtTime(freq * 0.985, now)
-  osc2.frequency.exponentialRampToValueAtTime(freq, now + 0.2)
+  osc2.frequency.setValueAtTime(freq * 0.94, now)
+  osc2.frequency.exponentialRampToValueAtTime(freq, settle)
+  osc2.frequency.setValueAtTime(freq, fallStart)
+  osc2.frequency.exponentialRampToValueAtTime(freq * 0.93, now + duration)
 
   const lfo = ctx.createOscillator()
-  lfo.frequency.setValueAtTime(5.3, now)
+  lfo.frequency.setValueAtTime(5.1, now)
   const lfoGain = ctx.createGain()
   lfoGain.gain.setValueAtTime(0, now)
-  lfoGain.gain.linearRampToValueAtTime(freq * 0.014, now + 0.35)
+  lfoGain.gain.linearRampToValueAtTime(freq * 0.004, now + 0.6)
+  lfoGain.gain.linearRampToValueAtTime(freq * 0.018, now + duration * 0.75)
   lfo.connect(lfoGain)
   lfoGain.connect(osc.frequency)
   lfoGain.connect(osc2.frequency)
 
   const formant1 = ctx.createBiquadFilter()
   formant1.type = 'bandpass'
-  formant1.frequency.setValueAtTime(760, now)
-  formant1.Q.setValueAtTime(1.4, now)
+  formant1.frequency.setValueAtTime(720, now)
+  formant1.Q.setValueAtTime(1.2, now)
   const formant2 = ctx.createBiquadFilter()
   formant2.type = 'bandpass'
-  formant2.frequency.setValueAtTime(1450, now)
-  formant2.Q.setValueAtTime(2.2, now)
+  formant2.frequency.setValueAtTime(1220, now)
+  formant2.Q.setValueAtTime(1.8, now)
   const formant3 = ctx.createBiquadFilter()
   formant3.type = 'bandpass'
-  formant3.frequency.setValueAtTime(2850, now)
-  formant3.Q.setValueAtTime(2.6, now)
+  formant3.frequency.setValueAtTime(2800, now)
+  formant3.Q.setValueAtTime(2.4, now)
 
   const env = ctx.createGain()
   env.gain.setValueAtTime(0.0001, now)
-  env.gain.linearRampToValueAtTime(peak * 0.55, now + duration * 0.16)
-  env.gain.linearRampToValueAtTime(peak, now + duration * 0.42)
-  env.gain.setValueAtTime(peak * 0.82, now + duration * 0.72)
+  env.gain.linearRampToValueAtTime(peak * 0.5, now + duration * 0.14)
+  env.gain.linearRampToValueAtTime(peak, now + duration * 0.38)
+  env.gain.linearRampToValueAtTime(peak * 0.72, now + duration * 0.55)
+  env.gain.linearRampToValueAtTime(peak * 0.95, now + duration * 0.72)
   env.gain.exponentialRampToValueAtTime(0.0001, now + duration)
 
   osc.connect(formant1)
@@ -201,27 +209,32 @@ function playVoice(state: EngineState, freq: number, duration = 2.7, volume = 0.
   lfo.stop(now + duration + 0.08)
 }
 
-function playSleighBells(state: EngineState, volume = 0.03) {
+function playSleighBells(state: EngineState, volume = 0.04) {
   const { ctx, master } = state
   const now = ctx.currentTime
-  const buf = createNoiseBuffer(ctx, 0.07, false)
-  const src = ctx.createBufferSource()
-  src.buffer = buf
+  const buf = createNoiseBuffer(ctx, 0.16, false)
   const hp = ctx.createBiquadFilter()
   hp.type = 'highpass'
-  hp.frequency.setValueAtTime(4200, now)
+  hp.frequency.setValueAtTime(3600, now)
   const bp = ctx.createBiquadFilter()
   bp.type = 'bandpass'
-  bp.frequency.setValueAtTime(6200, now)
-  bp.Q.setValueAtTime(1.2, now)
-  const g = ctx.createGain()
-  g.gain.setValueAtTime(volume, now)
-  g.gain.exponentialRampToValueAtTime(0.0001, now + 0.065)
-  src.connect(hp)
+  bp.frequency.setValueAtTime(5600, now)
+  bp.Q.setValueAtTime(1.1, now)
   hp.connect(bp)
-  bp.connect(g)
-  g.connect(master)
-  src.start(now)
+  bp.connect(master)
+
+  for (let i = 0; i < 3; i++) {
+    const src = ctx.createBufferSource()
+    src.buffer = buf
+    const g = ctx.createGain()
+    const at = now + i * 0.034
+    g.gain.setValueAtTime(volume * (1 - i * 0.22), at)
+    g.gain.exponentialRampToValueAtTime(0.0001, at + 0.035)
+    src.connect(g)
+    g.connect(hp)
+    src.start(at)
+    src.stop(at + 0.05)
+  }
 }
 
 function playOwlHoot(state: EngineState) {
@@ -285,23 +298,44 @@ const HEARTH_ARP = [
 
 const OWLERY_CHIMES = [587.33, 659.25, 880.0, 987.77, 1174.66, 1318.51]
 
-// Owlery Christmas: original cheerful C-major carol with sleigh bells
+// Owlery Christmas: Jingle Bells chorus (public domain, 1857) arranged with bells and sleigh bells
 const CHRISTMAS_MELODY = [
-  523.25, 659.25, 783.99, 659.25, 783.99, 880.0,
-  987.77, 880.0, 783.99, 698.46, 659.25, 783.99,
-  880.0, 783.99, 698.46, 659.25, 587.33, 523.25,
-  587.33, 659.25, 587.33, 523.25, 493.88, 523.25,
+  // Jingle bells, jingle bells
+  329.63, 329.63, 329.63, 0, 329.63, 329.63, 329.63, 0,
+  // Jingle all the way
+  329.63, 392.0, 523.25, 587.33, 659.25, 0, 0, 0,
+  // Oh what fun it is to ride
+  698.46, 698.46, 698.46, 698.46, 698.46, 659.25, 659.25, 659.25,
+  // In a one-horse open sleigh, hey
+  659.25, 587.33, 587.33, 659.25, 587.33, 783.99, 0, 0,
+  // Jingle bells, jingle bells
+  329.63, 329.63, 329.63, 0, 329.63, 329.63, 329.63, 0,
+  // Jingle all the way
+  329.63, 392.0, 523.25, 587.33, 659.25, 0, 0, 0,
+  // Oh what fun it is to ride
+  698.46, 698.46, 698.46, 698.46, 698.46, 659.25, 659.25, 659.25,
+  // In a one-horse open sleigh
+  783.99, 783.99, 698.46, 587.33, 523.25, 0, 0, 0,
 ]
-const CHRISTMAS_ROOTS = [130.81, 174.61, 196.0, 174.61, 130.81, 196.0, 196.0, 130.81]
+const CHRISTMAS_CHORDS: [number, number, number][] = [
+  [130.81, 164.81, 196.0], // C
+  [130.81, 164.81, 196.0], // C
+  [174.61, 220.0, 261.63], // F
+  [196.0, 246.94, 293.66], // G
+  [130.81, 164.81, 196.0], // C
+  [130.81, 164.81, 196.0], // C
+  [174.61, 220.0, 261.63], // F
+  [130.81, 164.81, 196.0], // C
+]
 
-// Mother's Lament: original slow F-minor operatic lament for a mourning mother
+// Mother's Lament: very slow F-minor operatic cry, one long held sob per phrase
 const LAMENT_MELODY = [
-  523.25, 0, 0, 466.16, 0, 0,
-  415.3, 0, 0, 392.0, 0, 0,
-  349.23, 0, 0, 311.13, 0, 0,
-  277.18, 0, 0, 349.23, 0, 0,
+  523.25, 0, 0, 0, 554.37, 0, 0, 0,
+  523.25, 0, 0, 0, 415.3, 0, 0, 0,
+  466.16, 0, 0, 0, 415.3, 0, 0, 0,
+  392.0, 0, 0, 0, 349.23, 0, 0, 0,
 ]
-const LAMENT_BASS = [174.61, 138.59, 116.54, 103.83]
+const LAMENT_BASS = [174.61, 138.59, 116.54, 174.61]
 
 function setupAmbientBed(state: EngineState) {
   const { ctx, master, track } = state
@@ -394,19 +428,26 @@ function tick(state: EngineState) {
     state.step++
   } else if (state.track === 'overture') {
     const idx = state.step % CHRISTMAS_MELODY.length
-    playBell(state, CHRISTMAS_MELODY[idx], 1.35, 0.115, 'celesta')
-    const beat = state.step % 3
-    const root = CHRISTMAS_ROOTS[Math.floor(state.step / 3) % CHRISTMAS_ROOTS.length]
-    if (beat === 0) playBell(state, root, 1.9, 0.075, 'harp')
-    playSleighBells(state, beat === 0 ? 0.05 : beat === 1 ? 0.03 : 0.04)
+    const freq = CHRISTMAS_MELODY[idx]
+    const beat = state.step % 8
+    const bar = Math.floor(state.step / 8) % CHRISTMAS_CHORDS.length
+    const [bass, third, fifth] = CHRISTMAS_CHORDS[bar]
+
+    if (freq) playBell(state, freq, 0.95, 0.13, 'chime')
+    if (beat === 0 || beat === 4) playBell(state, bass, 1.35, 0.09, 'harp')
+    if (beat === 2 || beat === 6) {
+      playBell(state, third, 0.9, 0.028, 'harp')
+      playBell(state, fifth, 0.9, 0.024, 'harp')
+    }
+    playSleighBells(state, beat % 2 === 0 ? 0.05 : 0.033)
     state.step++
   } else if (state.track === 'lullaby') {
     const idx = state.step % LAMENT_MELODY.length
     const freq = LAMENT_MELODY[idx]
-    if (freq) playVoice(state, freq, 2.9, 0.115)
-    if (state.step % 6 === 0) {
-      const root = LAMENT_BASS[Math.floor(state.step / 6) % LAMENT_BASS.length]
-      playBell(state, root, 4.6, 0.075, 'harp')
+    if (freq) playVoice(state, freq, 3.6, 0.14)
+    if (state.step % 8 === 0) {
+      const root = LAMENT_BASS[Math.floor(state.step / 8) % LAMENT_BASS.length]
+      playBell(state, root, 5.5, 0.07, 'harp')
     }
     state.step++
   }
@@ -460,8 +501,8 @@ export function startMusic(track: MusicId) {
       feast: 380,
       hearth: 360,
       owlery: 620,
-      overture: 360,
-      lullaby: 540,
+      overture: 250,
+      lullaby: 700,
     }
     const intervalMs = INTERVALS[track] ?? 500
 

@@ -513,12 +513,12 @@ export const MUSICS: MusicMeta[] = [
   {
     id: 'overture',
     name: 'Owlery Christmas',
-    description: 'Sleigh bells and a cheerful carol',
+    description: 'Sleigh bells and a jolly carol',
   },
   {
     id: 'lullaby',
     name: "Mother's Lament",
-    description: 'A tearful operatic farewell',
+    description: 'A slow, prolonged operatic cry',
   },
   {
     id: 'none',
