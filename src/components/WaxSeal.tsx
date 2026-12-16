@@ -76,6 +76,57 @@ function Sigil({ seal, stroke }: { seal: SealId; stroke: string }) {
     )
   }
 
+  if (seal === 'owl') {
+    return (
+      <g>
+        <path d="M32 29 L27 21 L36 25 Z M48 29 L53 21 L44 25 Z" />
+        <path d="M40 26 C31 26 27 34 28 43 C29 50 34 54 40 54 C46 54 51 50 52 43 C53 34 49 26 40 26 Z" />
+        <circle cx="34.5" cy="39" r="3.4" fill="none" stroke="currentColor" strokeWidth="1.7" />
+        <circle cx="45.5" cy="39" r="3.4" fill="none" stroke="currentColor" strokeWidth="1.7" />
+        <path d="M40 42 L37 46 L43 46 Z" />
+      </g>
+    )
+  }
+
+  if (seal === 'feather') {
+    return (
+      <g>
+        <path d="M26 56 C30 43 38 31 53 22 C51 34 45 45 33 52 Z" />
+        <path
+          d="M26 56 L42 39 M36 39 L33 31 M42 35 L41 27 M45 38 L52 37"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+        />
+      </g>
+    )
+  }
+
+  if (seal === 'key') {
+    return (
+      <g fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round">
+        <circle cx="31" cy="33" r="6.5" />
+        <path d="M35.5 38 L53 55 M45 47 L49 43 M49 51 L53 47" />
+      </g>
+    )
+  }
+
+  if (seal === 'hourglass') {
+    return (
+      <g>
+        <path
+          d="M30 23 H50 M30 57 H50 M33 23 C33 33 40 36 40 40 C40 44 33 47 33 57 M47 23 C47 33 40 36 40 40 C40 44 47 47 47 57"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+        />
+        <path d="M35 29 H45 L40 36 Z M35 51 H45 L40 44 Z" />
+      </g>
+    )
+  }
+
   // Default: 'crest' (Owlery winged star crest)
   return (
     <g>

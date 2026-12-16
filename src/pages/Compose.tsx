@@ -364,7 +364,8 @@ export default function Compose() {
         <p
           style={{
             fontFamily: selectedHw.fontFamily,
-            ...(selectedHw.emeraldInk ? { color: 'var(--ink-emerald, #1c5d41)' } : {}),
+            ...(selectedHw.fontStyle ? { fontStyle: selectedHw.fontStyle } : {}),
+            ...(selectedHw.inkColor ? { color: selectedHw.inkColor } : {}),
           }}
         >
           Meet me by the clocktower when the moon rises. I saved you a treacle tart and a warm seat
@@ -745,7 +746,8 @@ export default function Compose() {
                       className="font-choice-sample"
                       style={{
                         fontFamily: option.fontFamily,
-                        color: option.emeraldInk ? '#4dc48c' : undefined,
+                        fontStyle: option.fontStyle,
+                        color: option.inkColor ? '#4dc48c' : undefined,
                       }}
                     >
                       {option.sample}

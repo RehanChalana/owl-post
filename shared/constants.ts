@@ -10,10 +10,38 @@ export const NOTE_ID_PATTERN = /^[0-9A-Za-z]{8}$/
 
 export const THEME_IDS = ['midnight', 'parchment', 'snowfall', 'hearth', 'archive', 'dawn'] as const
 export const OWL_IDS = ['perched', 'flying', 'sleepy', 'happy'] as const
-export const SEAL_IDS = ['crest', 'snitch', 'stag', 'phoenix', 'hallows'] as const
-export const HANDWRITING_IDS = ['quill', 'emerald', 'calligraphy', 'arcane'] as const
-export const ENVELOPE_IDS = ['parchment', 'velvet', 'howler', 'royal'] as const
-export const MUSIC_IDS = ['celesta', 'hearth', 'owlery', 'feast', 'none'] as const
+export const SEAL_IDS = [
+  'crest',
+  'snitch',
+  'stag',
+  'phoenix',
+  'hallows',
+  'owl',
+  'feather',
+  'key',
+  'hourglass',
+] as const
+export const HANDWRITING_IDS = [
+  'quill',
+  'emerald',
+  'calligraphy',
+  'arcane',
+  'pinyon',
+  'memo',
+  'scholar',
+  'scribble',
+] as const
+export const ENVELOPE_IDS = [
+  'parchment',
+  'velvet',
+  'howler',
+  'royal',
+  'kraft',
+  'forest',
+  'frost',
+  'rose',
+] as const
+export const MUSIC_IDS = ['celesta', 'hearth', 'owlery', 'feast', 'overture', 'lullaby', 'none'] as const
 
 export type ThemeId = (typeof THEME_IDS)[number]
 export type OwlId = (typeof OWL_IDS)[number]

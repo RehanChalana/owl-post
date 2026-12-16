@@ -197,6 +197,34 @@ const HEARTH_ARP = [
 
 const OWLERY_CHIMES = [587.33, 659.25, 880.0, 987.77, 1174.66, 1318.51]
 
+// Owlery Overture: original bright 3/4 celesta waltz with a soaring main-title air
+const OVERTURE_MELODY = [
+  659.25, 493.88, 587.33, 493.88, 440.0, 493.88,
+  523.25, 440.0, 392.0, 369.99, 392.0, 493.88,
+  659.25, 587.33, 493.88, 523.25, 587.33, 659.25,
+  783.99, 739.99, 659.25, 587.33, 493.88, 587.33,
+]
+const OVERTURE_BASS = [
+  164.81, 0, 246.94, 164.81, 0, 246.94,
+  146.83, 0, 220.0, 164.81, 0, 246.94,
+  130.81, 0, 196.0, 146.83, 0, 220.0,
+  164.81, 0, 246.94, 196.0, 0, 293.66,
+]
+
+// Hearth Lullaby: original slow music-box lullaby for quiet evenings
+const LULLABY_MELODY = [
+  440.0, 523.25, 659.25, 587.33, 523.25, 440.0,
+  392.0, 440.0, 523.25, 493.88, 440.0, 329.63,
+  349.23, 440.0, 523.25, 493.88, 440.0, 392.0,
+  349.23, 329.63, 293.66, 329.63, 392.0, 440.0,
+]
+const LULLABY_BASS = [
+  220.0, 0, 0, 196.0, 0, 0,
+  174.61, 0, 0, 164.81, 0, 0,
+  220.0, 0, 0, 196.0, 0, 0,
+  174.61, 0, 0, 146.83, 0, 0,
+]
+
 function setupAmbientBed(state: EngineState) {
   const { ctx, master, track } = state
   if (track === 'hearth' || track === 'owlery') {
@@ -219,14 +247,21 @@ function setupAmbientBed(state: EngineState) {
     state.ambientNodes.push(src, filter, g)
   }
 
-  if (track === 'celesta' || track === 'feast') {
-    const freqs = track === 'celesta' ? [164.81, 246.94] : [130.81, 196.0]
+  if (track === 'celesta' || track === 'feast' || track === 'overture' || track === 'lullaby') {
+    const freqs =
+      track === 'celesta'
+        ? [164.81, 246.94]
+        : track === 'feast'
+          ? [130.81, 196.0]
+          : track === 'overture'
+            ? [164.81, 246.94]
+            : [110.0, 164.81]
     for (const f of freqs) {
       const osc = ctx.createOscillator()
       osc.type = 'sine'
       osc.frequency.value = f
       const g = ctx.createGain()
-      g.gain.value = 0.032
+      g.gain.value = track === 'lullaby' ? 0.026 : 0.032
       osc.connect(g)
       g.connect(master)
       osc.start()
@@ -279,6 +314,18 @@ function tick(state: EngineState) {
       playBell(state, f, 2.5, 0.07, 'chime')
     }
     state.step++
+  } else if (state.track === 'overture') {
+    const idx = state.step % OVERTURE_MELODY.length
+    playBell(state, OVERTURE_MELODY[idx], 1.9, 0.13, 'celesta')
+    const bass = OVERTURE_BASS[idx]
+    if (bass) playBell(state, bass, 2.2, 0.07, 'harp')
+    state.step++
+  } else if (state.track === 'lullaby') {
+    const idx = state.step % LULLABY_MELODY.length
+    playBell(state, LULLABY_MELODY[idx], 3.1, 0.11, 'celesta')
+    const bass = LULLABY_BASS[idx]
+    if (bass) playBell(state, bass, 3.6, 0.055, 'harp')
+    state.step++
   }
 }
 
@@ -325,8 +372,15 @@ export function startMusic(track: MusicId) {
     engine = state
     setupAmbientBed(state)
 
-    const intervalMs =
-      track === 'celesta' ? 420 : track === 'feast' ? 380 : track === 'hearth' ? 360 : 620
+    const INTERVALS: Partial<Record<MusicId, number>> = {
+      celesta: 420,
+      feast: 380,
+      hearth: 360,
+      owlery: 620,
+      overture: 460,
+      lullaby: 780,
+    }
+    const intervalMs = INTERVALS[track] ?? 500
 
     tick(state)
     state.timer = window.setInterval(() => tick(state), intervalMs)

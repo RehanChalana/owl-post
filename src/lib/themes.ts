@@ -40,7 +40,8 @@ export type HandwritingMeta = {
   description: string
   fontFamily: string
   sample: string
-  emeraldInk?: boolean
+  inkColor?: string
+  fontStyle?: 'italic'
   sizeScale?: number
 }
 
@@ -328,6 +329,42 @@ export const SEALS: SealMeta[] = [
     waxHighlight: '#4ca67e',
     waxInk: '#e8f7dd',
   },
+  {
+    id: 'owl',
+    name: 'Owlery Watcher',
+    description: 'Midnight-blue wax',
+    wax: '#274a7a',
+    waxDark: '#12284a',
+    waxHighlight: '#5d82b8',
+    waxInk: '#e6f0ff',
+  },
+  {
+    id: 'feather',
+    name: 'Night Quill',
+    description: 'Charcoal-black wax',
+    wax: '#33343b',
+    waxDark: '#16171c',
+    waxHighlight: '#6b6d78',
+    waxInk: '#f0e7d2',
+  },
+  {
+    id: 'key',
+    name: "Keeper's Key",
+    description: 'Antique copper wax',
+    wax: '#9c5a2d',
+    waxDark: '#582c10',
+    waxHighlight: '#d99862',
+    waxInk: '#fff0d8',
+  },
+  {
+    id: 'hourglass',
+    name: 'Hourglass Sigil',
+    description: 'Amethyst violet wax',
+    wax: '#5b3b86',
+    waxDark: '#2d1a4b',
+    waxHighlight: '#9d7ac7',
+    waxInk: '#f1e4ff',
+  },
 ]
 
 export const HANDWRITINGS: HandwritingMeta[] = [
@@ -345,7 +382,7 @@ export const HANDWRITINGS: HandwritingMeta[] = [
     description: 'Warm handwritten pen',
     fontFamily: '"Caveat", cursive',
     sample: 'Dear friend, meet me at dusk…',
-    emeraldInk: true,
+    inkColor: '#1a5c40',
     sizeScale: 1.28,
   },
   {
@@ -363,6 +400,39 @@ export const HANDWRITINGS: HandwritingMeta[] = [
     fontFamily: '"Uncial Antiqua", Georgia, serif',
     sample: 'Dear friend, meet me at dusk…',
     sizeScale: 0.9,
+  },
+  {
+    id: 'pinyon',
+    name: 'Pensieve Script',
+    description: 'Formal copperplate flourish',
+    fontFamily: '"Pinyon Script", cursive',
+    sample: 'Dear friend, meet me at dusk…',
+    sizeScale: 1.42,
+  },
+  {
+    id: 'memo',
+    name: 'Ministry Memo',
+    description: 'Clipped typewriter note',
+    fontFamily: '"Special Elite", "Courier New", monospace',
+    sample: 'Dear friend, meet me at dusk…',
+    sizeScale: 1.02,
+  },
+  {
+    id: 'scholar',
+    name: 'Ravenclaw Scholar',
+    description: 'Elegant italic book hand',
+    fontFamily: '"Cormorant Garamond", Georgia, serif',
+    sample: 'Dear friend, meet me at dusk…',
+    fontStyle: 'italic',
+    sizeScale: 1.16,
+  },
+  {
+    id: 'scribble',
+    name: 'Diary Scribble',
+    description: 'Loose personal hand',
+    fontFamily: '"Homemade Apple", cursive',
+    sample: 'Dear friend, meet me at dusk…',
+    sizeScale: 0.86,
   },
 ]
 
@@ -387,6 +457,26 @@ export const ENVELOPES: EnvelopeMeta[] = [
     name: 'Gilded Ribbon',
     description: 'Ceremonial folio bound in satin & gold corners',
   },
+  {
+    id: 'kraft',
+    name: 'Owlery Parcel',
+    description: 'Kraft-brown wrapper tied with twine',
+  },
+  {
+    id: 'forest',
+    name: 'Forbidden Forest',
+    description: 'Moss-green stock with bronze piping',
+  },
+  {
+    id: 'frost',
+    name: 'Frosted Gale',
+    description: 'Pale ice-blue paper with silver drift',
+  },
+  {
+    id: 'rose',
+    name: 'Rose Petal',
+    description: 'Blush-pink fold with a scalloped rim',
+  },
 ]
 
 export const MUSICS: MusicMeta[] = [
@@ -409,6 +499,16 @@ export const MUSICS: MusicMeta[] = [
     id: 'feast',
     name: 'Great Hall Harp',
     description: 'Warm candlelit harp chords',
+  },
+  {
+    id: 'overture',
+    name: 'Owlery Overture',
+    description: 'Soaring celesta waltz, main-title air',
+  },
+  {
+    id: 'lullaby',
+    name: 'Hearth Lullaby',
+    description: 'Tender music-box lullaby',
   },
   {
     id: 'none',

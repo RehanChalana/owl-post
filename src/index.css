@@ -7,6 +7,10 @@
 @import '@fontsource/caveat/700.css';
 @import '@fontsource/dancing-script/600.css';
 @import '@fontsource/uncial-antiqua/400.css';
+@import '@fontsource/pinyon-script/latin-400.css';
+@import '@fontsource/special-elite/latin-400.css';
+@import '@fontsource/cormorant-garamond/latin-500-italic.css';
+@import '@fontsource/homemade-apple/latin-400.css';
 
 @tailwind base;
 @tailwind components;
@@ -827,6 +831,39 @@ textarea {
   background: #a8292d;
 }
 
+.mini-env-kraft {
+  background:
+    linear-gradient(
+      to right,
+      transparent calc(50% - 1px),
+      #ead3ac calc(50% - 1px) calc(50% + 1px),
+      transparent calc(50% + 1px)
+    ),
+    linear-gradient(
+      to bottom,
+      transparent calc(44% - 1px),
+      #ead3ac calc(44% - 1px) calc(44% + 1px),
+      transparent calc(44% + 1px)
+    ),
+    #b88b5e;
+  border: 1.5px solid #7f5a38;
+}
+
+.mini-env-forest {
+  background: #274633;
+  border: 1.5px solid #b08a45;
+}
+
+.mini-env-frost {
+  background: #cfe2f0;
+  border: 1.5px solid #7fa3bf;
+}
+
+.mini-env-rose {
+  background: #e2afb8;
+  border: 1.5px solid #b87c89;
+}
+
 .seal-choice {
   flex-direction: column;
   align-items: center;
@@ -1175,6 +1212,96 @@ textarea {
 
 .envelope-royal .envelope-postmark {
   color: #7c5619;
+}
+
+.envelope-kraft {
+  --envelope: #b88b5e;
+  --envelope-fold: #a6784d;
+  --envelope-dark: #7f5a38;
+  --envelope-lining: #8a633d;
+}
+
+.envelope-kraft .envelope-postmark {
+  color: #4f341b;
+}
+
+.envelope-kraft .envelope-lining {
+  background: var(--envelope-lining, #8a633d);
+}
+
+.envelope-forest {
+  --envelope: #274633;
+  --envelope-fold: #1e3829;
+  --envelope-dark: #b08a45;
+  --envelope-lining: #16291e;
+}
+
+.envelope-forest .envelope-postmark {
+  color: #d8b76c;
+}
+
+.envelope-frost {
+  --envelope: #cfe2f0;
+  --envelope-fold: #bcd4e6;
+  --envelope-dark: #7fa3bf;
+  --envelope-lining: #6f92ae;
+}
+
+.envelope-frost .envelope-postmark {
+  color: #3e6482;
+}
+
+.envelope-frost .envelope-lining {
+  background:
+    radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.7) 1.6px, transparent 2.2px),
+    radial-gradient(circle at 72% 68%, rgba(255, 255, 255, 0.55) 1.2px, transparent 1.8px),
+    var(--envelope-lining, #6f92ae);
+  background-size: 34px 34px, 23px 23px;
+}
+
+.envelope-rose {
+  --envelope: #e2afb8;
+  --envelope-fold: #d498a4;
+  --envelope-dark: #b87c89;
+  --envelope-lining: #f7e3dd;
+}
+
+.envelope-rose .envelope-flap {
+  clip-path: polygon(0 0, 100% 0, 100% 18%, 50% 66%, 0 18%);
+}
+
+.envelope-rose .envelope-postmark {
+  color: #7d3f4b;
+}
+
+.envelope-rose .envelope-lining {
+  background:
+    radial-gradient(circle at 50% 50%, #f7e3dd 0 2px, transparent 2.4px),
+    var(--envelope-lining, #f7e3dd);
+  background-size: 22px 22px;
+}
+
+.envelope-twine {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  pointer-events: none;
+  border-radius: 10px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 44%, #d9b47d 0 4.5px, #a67641 5px 5.8px, transparent 6.2px),
+    linear-gradient(
+      to right,
+      transparent calc(50% - 1.5px),
+      #bd9155 calc(50% - 1.5px) calc(50% + 1.5px),
+      transparent calc(50% + 1.5px)
+    ),
+    linear-gradient(
+      to bottom,
+      transparent calc(44% - 1.5px),
+      #bd9155 calc(44% - 1.5px) calc(44% + 1.5px),
+      transparent calc(44% + 1.5px)
+    );
 }
 
 .envelope-ribbon {

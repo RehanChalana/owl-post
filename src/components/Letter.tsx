@@ -23,7 +23,8 @@ export default function Letter({
   const hw = handwritingById(handwriting)
   const bodyStyle: CSSProperties = {
     fontFamily: hw.fontFamily,
-    ...(hw.emeraldInk ? { color: 'var(--ink-emerald, #1c5d41)' } : {}),
+    ...(hw.fontStyle ? { fontStyle: hw.fontStyle } : {}),
+    ...(hw.inkColor ? { color: hw.inkColor } : {}),
     ...(hw.sizeScale
       ? {
           fontSize: `calc(clamp(1.06rem, 2.4vw, 1.24rem) * ${hw.sizeScale})`,

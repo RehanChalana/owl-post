@@ -56,6 +56,7 @@ export default function Envelope({
         </div>
         <div className="envelope-pocket" />
         {envelope === 'royal' ? <div className="envelope-ribbon" /> : null}
+        {envelope === 'kraft' ? <div className="envelope-twine" /> : null}
         <div className="envelope-face">
           <OwlPostmark
             className="envelope-postmark"
