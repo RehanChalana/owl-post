@@ -28,23 +28,30 @@ export function CornerFlourish({
       <g transform={transforms[position]} fill="none" stroke="currentColor" strokeLinecap="round">
         {ornament === 'celestial' ? (
           <>
-            <path d="M5 32 V7 Q5 5 7 5 H32" strokeWidth="1.2" opacity="0.6" />
-            <path d="M8 24 Q8 8 24 8" strokeWidth="1" strokeDasharray="1.5 3" opacity="0.7" />
+            <path d="M4 33 V7 Q4 5 6 5 H33" strokeWidth="1.1" opacity="0.5" />
+            <path d="M8 25 Q8 8 25 8" strokeWidth="1" strokeDasharray="1.5 3" opacity="0.62" />
             <path
-              d="M14 13 A7.5 7.5 0 1 0 21 22 A5.8 5.8 0 1 1 14 13 Z"
+              d="M13 10 A8 8 0 1 0 22 21 A6.2 6.2 0 1 1 13 10 Z"
               fill="currentColor"
               stroke="none"
-              opacity="0.88"
+              opacity="0.9"
             />
             <path
-              d="M28 5 L29.4 9.1 L33.5 10.5 L29.4 11.9 L28 16 L26.6 11.9 L22.5 10.5 L26.6 9.1 Z"
+              d="M28 4 L29.5 8.2 L33.7 9.7 L29.5 11.2 L28 15.4 L26.5 11.2 L22.3 9.7 L26.5 8.2 Z"
               fill="currentColor"
               stroke="none"
-              opacity="0.82"
+              opacity="0.85"
             />
-            <circle cx="9" cy="9" r="1.2" fill="currentColor" stroke="none" opacity="0.7" />
-            <circle cx="30" cy="25" r="1" fill="currentColor" stroke="none" opacity="0.55" />
-            <circle cx="24" cy="30" r="1.4" fill="currentColor" stroke="none" opacity="0.65" />
+            <path
+              d="M18 22 L18.9 24.4 L21.3 25.3 L18.9 26.2 L18 28.6 L17.1 26.2 L14.7 25.3 L17.1 24.4 Z"
+              fill="currentColor"
+              stroke="none"
+              opacity="0.55"
+            />
+            <circle cx="9" cy="24" r="1.1" fill="currentColor" stroke="none" opacity="0.6" />
+            <circle cx="31" cy="22" r="0.9" fill="currentColor" stroke="none" opacity="0.55" />
+            <circle cx="24" cy="31" r="1.2" fill="currentColor" stroke="none" opacity="0.65" />
+            <circle cx="20" cy="9" r="0.8" fill="currentColor" stroke="none" opacity="0.5" />
           </>
         ) : ornament === 'ivy' ? (
           <>
@@ -106,6 +113,57 @@ export function CornerFlourish({
               stroke="none"
               opacity="0.5"
             />
+          </>
+        ) : ornament === 'frost' ? (
+          <>
+            <path d="M5 33 V7 Q5 5 7 5 H33" strokeWidth="1.2" opacity="0.55" />
+            <path
+              d="M11 3 L12.5 8.5 L18 10 L12.5 11.5 L11 17 L9.5 11.5 L4 10 L9.5 8.5 Z"
+              fill="currentColor"
+              stroke="none"
+              opacity="0.86"
+            />
+            <path
+              d="M25 6 L28 11 L25 16 L22 11 Z"
+              fill="currentColor"
+              stroke="none"
+              opacity="0.62"
+            />
+            <path
+              d="M6 25 L11 22 L16 25 L11 28 Z"
+              fill="currentColor"
+              stroke="none"
+              opacity="0.62"
+            />
+            <path
+              d="M23 22 L26 25 L23 28 L20 25 Z"
+              fill="currentColor"
+              stroke="none"
+              opacity="0.48"
+            />
+            <circle cx="30" cy="15" r="1" fill="currentColor" stroke="none" opacity="0.55" />
+            <circle cx="16" cy="31" r="1" fill="currentColor" stroke="none" opacity="0.5" />
+          </>
+        ) : ornament === 'sunrise' ? (
+          <>
+            <path d="M5 33 V7 Q5 5 7 5 H33" strokeWidth="1.1" opacity="0.5" />
+            <path d="M7 24 A17 17 0 0 1 24 7" strokeWidth="1.3" opacity="0.75" />
+            <path d="M7 16 A9 9 0 0 1 16 7" strokeWidth="1" opacity="0.6" />
+            <circle cx="11" cy="11" r="4.6" fill="currentColor" stroke="none" opacity="0.82" />
+            <path
+              d="M22 4 L23.2 7.3 L26.5 8.5 L23.2 9.7 L22 13 L20.8 9.7 L17.5 8.5 L20.8 7.3 Z"
+              fill="currentColor"
+              stroke="none"
+              opacity="0.7"
+            />
+            <path
+              d="M4 21 L7.3 22.2 L8.5 25.5 L9.7 22.2 L13 21 L9.7 19.8 L8.5 16.5 L7.3 19.8 Z"
+              fill="currentColor"
+              stroke="none"
+              opacity="0.58"
+            />
+            <circle cx="29" cy="22" r="1" fill="currentColor" stroke="none" opacity="0.55" />
+            <circle cx="21" cy="29" r="1.1" fill="currentColor" stroke="none" opacity="0.55" />
           </>
         ) : (
           <>
@@ -237,6 +295,45 @@ export function LetterCrest({
             <path d="M90 9 L95 17 L90 25 L85 17 Z" strokeWidth="1.1" opacity="0.8" />
             <path d="M90 3 V31" strokeWidth="0.8" opacity="0.55" />
             <path d="M70 17 H78 M102 17 H110" strokeWidth="1.3" opacity="0.65" />
+          </>
+        ) : ornament === 'frost' ? (
+          <>
+            <path d="M8 17 H64 M116 17 H172" strokeWidth="1" opacity="0.5" />
+            <path
+              d="M64 17 L70 13 L76 17 L70 21 Z M104 17 L110 13 L116 17 L110 21 Z"
+              fill="currentColor"
+              stroke="none"
+              opacity="0.55"
+            />
+            <path
+              d="M90 3 V31 M77 8 L103 26 M103 8 L77 26"
+              strokeWidth="1.25"
+              opacity="0.75"
+            />
+            <path
+              d="M84 15 L90 17 L96 15 M84 19 L90 17 L96 19 M86 7 L90 11 L94 7 M86 27 L90 23 L94 27"
+              strokeWidth="1.1"
+              opacity="0.65"
+            />
+            <circle cx="90" cy="17" r="2.3" fill="currentColor" stroke="none" opacity="0.9" />
+          </>
+        ) : ornament === 'sunrise' ? (
+          <>
+            <path d="M8 21 H58 M122 21 H172" strokeWidth="1" opacity="0.5" />
+            <path
+              d="M74 21 A16 16 0 0 1 106 21 Z"
+              fill="currentColor"
+              stroke="none"
+              opacity="0.82"
+            />
+            <path
+              d="M90 2 V7 M70 8 L74 12 M110 8 L106 12 M63 15 H68 M117 15 H112"
+              strokeWidth="1.5"
+              opacity="0.7"
+            />
+            <path d="M66 21 H114" strokeWidth="1.1" opacity="0.55" />
+            <circle cx="60" cy="15" r="1" fill="currentColor" stroke="none" opacity="0.55" />
+            <circle cx="120" cy="15" r="1" fill="currentColor" stroke="none" opacity="0.55" />
           </>
         ) : (
           <>

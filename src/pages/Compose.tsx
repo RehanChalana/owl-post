@@ -4,7 +4,6 @@ import type {
   EnvelopeId,
   HandwritingId,
   MusicId,
-  OrnamentId,
   OwlId,
   SealId,
   ThemeId,
@@ -15,14 +14,13 @@ import {
   LIMITS,
   MUSIC_IDS,
   NOTE_DEFAULTS,
-  ORNAMENT_IDS,
   OWL_IDS,
   SEAL_IDS,
   THEME_IDS,
 } from '../../shared/constants'
 import Envelope from '../components/Envelope'
 import Letter from '../components/Letter'
-import { CornerFlourish, LetterCrest, OwlPostmark, QuillInkwell } from '../components/Ornaments'
+import { CornerFlourish, OwlPostmark, QuillInkwell } from '../components/Ornaments'
 import Owl from '../components/Owl'
 import StepDots from '../components/StepDots'
 import type { WizardStep } from '../components/StepDots'
@@ -41,14 +39,12 @@ import {
   ENVELOPES,
   HANDWRITINGS,
   MUSICS,
-  ORNAMENTS,
   OWLS,
   SEALS,
   THEMES,
   envelopeById,
   handwritingById,
   musicById,
-  ornamentById,
   owlById,
   sealById,
   themeById,
@@ -71,7 +67,6 @@ const SAMPLE_LETTERS: {
   theme: ThemeId
   handwriting: HandwritingId
   owl: OwlId
-  ornament: OrnamentId
   recipientName: string
   senderName: string
   message: string
@@ -80,7 +75,6 @@ const SAMPLE_LETTERS: {
     theme: 'midnight',
     handwriting: 'quill',
     owl: 'perched',
-    ornament: 'celestial',
     recipientName: 'Mira',
     senderName: 'Tobias',
     message: `The lamps along the Astronomy Tower are lit early tonight, and the sky has that deep indigo look that always makes me think of our late evenings on the stairs. I hope this finds you well, with a full teapot and a chair near the fire.
@@ -95,7 +89,6 @@ Yours, always,`,
     theme: 'hearth',
     handwriting: 'calligraphy',
     owl: 'happy',
-    ornament: 'ivy',
     recipientName: 'Clara',
     senderName: 'Nora',
     message: `A proper thank you belongs on good paper, so here is mine at last. The evening you hosted was the warmest thing about an otherwise cold week — the fire, the soup, and your patience with my terrible card tricks.
@@ -113,7 +106,6 @@ type Draft = {
   handwritingId: HandwritingId
   envelopeId: EnvelopeId
   musicId: MusicId
-  ornamentId: OrnamentId
   message: string
   senderName: string
   recipientName: string
@@ -135,7 +127,6 @@ function loadDraft(): Draft | null {
       handwritingId: pickEnum(parsed.handwritingId, HANDWRITING_IDS, NOTE_DEFAULTS.handwriting),
       envelopeId: pickEnum(parsed.envelopeId, ENVELOPE_IDS, NOTE_DEFAULTS.envelope),
       musicId: pickEnum(parsed.musicId, MUSIC_IDS, NOTE_DEFAULTS.music),
-      ornamentId: pickEnum(parsed.ornamentId, ORNAMENT_IDS, NOTE_DEFAULTS.ornament),
       message: typeof parsed.message === 'string' ? parsed.message : '',
       senderName: typeof parsed.senderName === 'string' ? parsed.senderName : '',
       recipientName: typeof parsed.recipientName === 'string' ? parsed.recipientName : '',
@@ -160,9 +151,6 @@ export default function Compose() {
     initialDraft?.envelopeId ?? NOTE_DEFAULTS.envelope,
   )
   const [musicId, setMusicId] = useState<MusicId>(initialDraft?.musicId ?? NOTE_DEFAULTS.music)
-  const [ornamentId, setOrnamentId] = useState<OrnamentId>(
-    initialDraft?.ornamentId ?? NOTE_DEFAULTS.ornament,
-  )
   const [message, setMessage] = useState(initialDraft?.message ?? '')
   const [senderName, setSenderName] = useState(initialDraft?.senderName ?? '')
   const [recipientName, setRecipientName] = useState(initialDraft?.recipientName ?? '')
@@ -182,7 +170,6 @@ export default function Compose() {
   const selectedOwl = owlById(owlId)
   const selectedEnvelope = envelopeById(envelopeId)
   const selectedSeal = sealById(sealId)
-  const selectedOrnament = ornamentById(ornamentId)
   const selectedHw = handwritingById(handwritingId)
   const selectedMusic = musicById(musicId)
   const trimmed = message.trim()
@@ -233,7 +220,6 @@ export default function Compose() {
               handwritingId,
               envelopeId,
               musicId,
-              ornamentId,
               message,
               senderName,
               recipientName,
@@ -254,7 +240,6 @@ export default function Compose() {
     handwritingId,
     envelopeId,
     musicId,
-    ornamentId,
     message,
     senderName,
     recipientName,
@@ -299,7 +284,6 @@ export default function Compose() {
         handwriting: handwritingId,
         envelope: envelopeId,
         music: musicId,
-        ornament: ornamentId,
       })
       if (musicId !== 'none') {
         playSealBreakSound()
@@ -350,7 +334,6 @@ export default function Compose() {
     setHandwritingId(NOTE_DEFAULTS.handwriting)
     setEnvelopeId(NOTE_DEFAULTS.envelope)
     setMusicId(NOTE_DEFAULTS.music)
-    setOrnamentId(NOTE_DEFAULTS.ornament)
     setMessage('')
     setSenderName('')
     setRecipientName('')
@@ -399,7 +382,6 @@ export default function Compose() {
             senderName="R"
             theme={themeId}
             handwriting={previewHasHandwriting ? handwritingId : null}
-            ornament={ornamentId}
             compact
           />
         </div>
@@ -407,7 +389,6 @@ export default function Compose() {
       <p className="hint mt-4">
         <strong className="font-semibold text-[color:var(--bg-ink)]">{selectedOwl.name}</strong>
         {previewHasPaper ? ` · ${theme.name}` : ''}
-        {previewHasPaper ? ` · ${selectedOrnament.name}` : ''}
         {previewHasEnvelope ? ` · ${selectedEnvelope.name}` : ''}
         {previewHasSeal ? ` · ${selectedSeal.name} seal` : ''}
         {previewHasHandwriting ? ` · ${selectedHw.name}` : ''}
@@ -558,7 +539,6 @@ export default function Compose() {
                       senderName={sample.senderName}
                       theme={sample.theme}
                       handwriting={sample.handwriting}
-                      ornament={sample.ornament}
                     />
                   </figure>
                 ))}
@@ -658,41 +638,6 @@ export default function Compose() {
                         </span>
                         <span className="theme-desc">{option.description}</span>
                       </span>
-                    </button>
-                  ))}
-                </div>
-
-                <h2 className="section-title">Page ornament</h2>
-                <p className="hint mb-3">
-                  Choose the crest and corner flourishes printed on the page border.
-                </p>
-                <div className="grid grid-cols-2 gap-3">
-                  {ORNAMENTS.map((option) => (
-                    <button
-                      key={option.id}
-                      type="button"
-                      aria-pressed={option.id === ornamentId}
-                      onClick={() => setOrnamentId(option.id)}
-                      className="ornament-choice"
-                    >
-                      <span className="ornament-choice-art" aria-hidden="true">
-                        <LetterCrest
-                          ornament={option.id}
-                          className="ornament-choice-crest"
-                        />
-                        <CornerFlourish
-                          position="tl"
-                          ornament={option.id}
-                          className="ornament-choice-corner is-tl"
-                        />
-                        <CornerFlourish
-                          position="br"
-                          ornament={option.id}
-                          className="ornament-choice-corner is-br"
-                        />
-                      </span>
-                      <strong>{option.name}</strong>
-                      <span>{option.description}</span>
                     </button>
                   ))}
                 </div>
@@ -933,7 +878,6 @@ export default function Compose() {
                   senderName={senderName.trim() || null}
                   theme={themeId}
                   handwriting={handwritingId}
-                  ornament={ornamentId}
                   compact
                 />
               </div>
@@ -1049,7 +993,6 @@ export default function Compose() {
                   senderName={senderName.trim() || null}
                   theme={themeId}
                   handwriting={handwritingId}
-                  ornament={ornamentId}
                 />
               </div>
 

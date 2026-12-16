@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react'
-import type { HandwritingId, OrnamentId, ThemeId } from '../../shared/constants'
+import type { HandwritingId, ThemeId } from '../../shared/constants'
 import { handwritingById, themeById, themeStyle } from '../lib/themes'
 import { CornerFlourish, LetterCrest, OwlPostmark } from './Ornaments'
 
@@ -9,7 +9,6 @@ type Props = {
   recipientName?: string | null
   theme: ThemeId
   handwriting?: HandwritingId | null
-  ornament?: OrnamentId
   compact?: boolean
 }
 
@@ -19,9 +18,10 @@ export default function Letter({
   recipientName,
   theme,
   handwriting = 'quill',
-  ornament = 'winged',
   compact,
 }: Props) {
+  const themeMeta = themeById(theme)
+  const ornament = themeMeta.ornament
   const hw = handwriting ? handwritingById(handwriting) : null
   const bodyStyle: CSSProperties = hw
     ? {
@@ -40,7 +40,7 @@ export default function Letter({
     <article
       className={`letter ${compact ? 'letter-compact' : ''}`}
       data-paper={theme}
-      style={themeStyle(themeById(theme))}
+      style={themeStyle(themeMeta)}
     >
       <div className="letter-frame" aria-hidden="true">
         <CornerFlourish position="tl" ornament={ornament} className="letter-corner is-tl" />

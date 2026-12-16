@@ -56,7 +56,38 @@ export default function Envelope({
         </div>
         <div className="envelope-pocket" />
         {envelope === 'royal' || envelope === 'gift' ? <div className="envelope-ribbon" /> : null}
-        {envelope === 'gift' ? <div className="envelope-bow" /> : null}
+        {envelope === 'gift' ? (
+          <svg
+            className="envelope-bow"
+            viewBox="0 0 72 38"
+            aria-hidden="true"
+            focusable="false"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <g fill="none" stroke="#8a621f" strokeWidth="1.4" strokeLinejoin="round">
+              <path d="M36 18 C24 4 6 4 7 16 C8 24 24 24 36 18 Z" fill="#e6c265" />
+              <path d="M36 18 C48 4 66 4 65 16 C64 24 48 24 36 18 Z" fill="#e6c265" />
+              <path
+                d="M36 18 C28 26 24 32 20 35 C25 32 31 28 35 24 Z"
+                fill="#d4a83f"
+              />
+              <path
+                d="M36 18 C44 26 48 32 52 35 C47 32 41 28 37 24 Z"
+                fill="#d4a83f"
+              />
+              <path
+                d="M36 13 C40 13 43 16 43 19 C43 22 40 25 36 25 C32 25 29 22 29 19 C29 16 32 13 36 13 Z"
+                fill="#f3d783"
+              />
+              <path
+                d="M16 11 C22 9 28 12 32 17 M56 11 C50 9 44 12 40 17"
+                stroke="#f7e5aa"
+                strokeWidth="1.1"
+                opacity="0.7"
+              />
+            </g>
+          </svg>
+        ) : null}
         {envelope === 'kraft' ? <div className="envelope-twine" /> : null}
         <div className="envelope-face">
           <OwlPostmark

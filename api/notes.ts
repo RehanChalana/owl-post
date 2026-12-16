@@ -49,7 +49,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
     }
 
     const expiresAt = expiryFrom()
-    const { message, senderName, recipientName, theme, owl, seal, handwriting, envelope, music, ornament } =
+    const { message, senderName, recipientName, theme, owl, seal, handwriting, envelope, music } =
       parsed.value
 
     for (let attempt = 0; attempt < 3; attempt++) {
@@ -58,7 +58,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
         await db()`
           INSERT INTO notes (
             id, message, sender_name, recipient_name, theme, owl,
-            seal, handwriting, envelope, music, ornament, expires_at
+            seal, handwriting, envelope, music, expires_at
           )
           VALUES (
             ${id}, ${message}, ${senderName ?? null}, ${recipientName ?? null},
@@ -67,7 +67,6 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
             ${handwriting ?? NOTE_DEFAULTS.handwriting},
             ${envelope ?? NOTE_DEFAULTS.envelope},
             ${music ?? NOTE_DEFAULTS.music},
-            ${ornament ?? NOTE_DEFAULTS.ornament},
             ${expiresAt.toISOString()}
           )
         `

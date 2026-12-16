@@ -4,7 +4,6 @@ import {
   LIMITS,
   MUSIC_IDS,
   NOTE_DEFAULTS,
-  ORNAMENT_IDS,
   OWL_IDS,
   SEAL_IDS,
   THEME_IDS,
@@ -80,11 +79,6 @@ export function validateNote(input: unknown): Result {
     return { ok: false, error: 'Pick an ambience track.' }
   }
 
-  const ornament = parseOptionalEnum(raw.ornament, ORNAMENT_IDS, NOTE_DEFAULTS.ornament)
-  if (!ornament) {
-    return { ok: false, error: 'Pick a page ornament.' }
-  }
-
   const senderName = cleanName(raw.senderName)
   if (senderName === null) {
     return { ok: false, error: 'That sender name is too long.' }
@@ -107,7 +101,6 @@ export function validateNote(input: unknown): Result {
       handwriting,
       envelope,
       music,
-      ornament,
     },
   }
 }

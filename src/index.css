@@ -893,81 +893,6 @@ textarea {
   text-align: left;
 }
 
-.ornament-choice {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.25rem;
-  border: 1px solid color-mix(in srgb, var(--bg-ink, #f6ecd8) 18%, transparent);
-  border-radius: 14px;
-  background: color-mix(in srgb, var(--bg-2, #121a38) 55%, transparent);
-  padding: 0.75rem;
-  color: inherit;
-  text-align: left;
-  cursor: pointer;
-  transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
-}
-
-.ornament-choice:hover {
-  transform: translateY(-2px);
-}
-
-.ornament-choice[aria-pressed='true'] {
-  border-color: var(--accent, #d4a838);
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent, #d4a838) 58%, transparent);
-}
-
-.ornament-choice-art {
-  position: relative;
-  display: flex;
-  width: 100%;
-  height: 4.4rem;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 0.35rem;
-  overflow: hidden;
-  border: 1px solid color-mix(in srgb, var(--bg-ink, #f6ecd8) 14%, transparent);
-  border-radius: 10px;
-  background: color-mix(in srgb, var(--bg, #080d22) 55%, transparent);
-  color: var(--accent, #d4a838);
-}
-
-.ornament-choice-crest {
-  width: 74%;
-  height: auto;
-}
-
-.ornament-choice-corner {
-  position: absolute;
-  width: 1.25rem;
-  height: 1.25rem;
-  opacity: 0.88;
-}
-
-.ornament-choice-corner.is-tl {
-  top: 0.2rem;
-  left: 0.2rem;
-}
-
-.ornament-choice-corner.is-br {
-  right: 0.2rem;
-  bottom: 0.2rem;
-}
-
-.ornament-choice strong {
-  font-family: var(--font-display, 'Cinzel', Georgia, serif);
-  font-size: 0.82rem;
-  font-weight: 700;
-}
-
-.ornament-choice > span:last-child {
-  font-size: 0.7rem;
-  line-height: 1.35;
-  color: var(--bg-muted, #b2a891);
-}
-
 .font-choice-sample {
   display: block;
   margin-bottom: 0.25rem;
@@ -1279,8 +1204,12 @@ textarea {
   --envelope-lining: #540f0f;
 }
 
+.envelope-howler .envelope-body {
+  border-color: #c28a2e;
+}
+
 .envelope-howler .envelope-flap {
-  clip-path: polygon(0 0, 100% 0, 62% 52%, 50% 65%, 38% 52%);
+  background: linear-gradient(to bottom, #b9471f, #7f1616);
 }
 
 .envelope-howler .envelope-postmark {
@@ -1335,6 +1264,37 @@ textarea {
   --envelope-lining: #6c1317;
 }
 
+.envelope-gift .envelope-body {
+  border-color: #d6ad4f;
+  background:
+    radial-gradient(circle at 25% 60%, rgba(244, 216, 143, 0.28) 1.2px, transparent 1.8px),
+    radial-gradient(circle at 75% 25%, rgba(244, 216, 143, 0.22) 1px, transparent 1.6px),
+    var(--envelope, #9f2428);
+  background-size: 26px 26px, 19px 19px;
+}
+
+.envelope-gift .envelope-flap {
+  background: linear-gradient(to bottom, #b02a2f, #7c171c);
+}
+
+.envelope-gift .envelope-ribbon::before,
+.envelope-gift .envelope-ribbon::after {
+  background: linear-gradient(90deg, #b5892f, #ecc86d 45%, #c99b3f 55%, #a17422);
+  box-shadow: 0 0 0 1px rgba(244, 216, 143, 0.6);
+}
+
+.envelope-bow {
+  position: absolute;
+  z-index: 6;
+  left: 50%;
+  top: 2%;
+  width: 64px;
+  height: auto;
+  transform: translateX(-50%);
+  pointer-events: none;
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.3));
+}
+
 .envelope-gift .envelope-postmark {
   color: #f4d88f;
 }
@@ -1344,53 +1304,6 @@ textarea {
     radial-gradient(circle at 50% 50%, rgba(244, 216, 143, 0.55) 0 1.4px, transparent 2px),
     var(--envelope-lining, #6c1317);
   background-size: 26px 26px;
-}
-
-.envelope-gift .envelope-ribbon::before,
-.envelope-gift .envelope-ribbon::after {
-  background: linear-gradient(
-    90deg,
-    #b5892f,
-    #ecc86d 45%,
-    #c99b3f 55%,
-    #a17422
-  );
-  box-shadow: 0 0 0 1px rgba(244, 216, 143, 0.6);
-}
-
-.envelope-bow {
-  position: absolute;
-  z-index: 6;
-  left: 50%;
-  top: 4%;
-  width: 58px;
-  height: 30px;
-  transform: translateX(-50%);
-  pointer-events: none;
-  background: radial-gradient(circle at 50% 45%, #f3d27a 0 4.5px, #a97d28 5.5px 6.5px, transparent 7px);
-}
-
-.envelope-bow::before,
-.envelope-bow::after {
-  content: '';
-  position: absolute;
-  top: 1px;
-  width: 25px;
-  height: 25px;
-  border: 3px solid #c69a3e;
-  border-radius: 55% 55% 45% 45% / 62% 62% 38% 38%;
-  background: color-mix(in srgb, #d4a838 35%, transparent);
-  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.16);
-}
-
-.envelope-bow::before {
-  left: -1px;
-  transform: rotate(-18deg);
-}
-
-.envelope-bow::after {
-  right: -1px;
-  transform: rotate(18deg);
 }
 
 .envelope-lilac {

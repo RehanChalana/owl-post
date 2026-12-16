@@ -14,6 +14,7 @@ export type Theme = {
   name: string
   subtitle: string
   description: string
+  ornament: OrnamentId
   vars: Record<string, string>
 }
 
@@ -58,34 +59,7 @@ export type MusicMeta = {
   description: string
 }
 
-export type OrnamentMeta = {
-  id: OrnamentId
-  name: string
-  description: string
-}
 
-export const ORNAMENTS: OrnamentMeta[] = [
-  {
-    id: 'winged',
-    name: 'Winged Crest',
-    description: 'Wings, star, and sweeping corner arcs',
-  },
-  {
-    id: 'celestial',
-    name: 'Celestial Orbit',
-    description: 'Crescent moons and constellations',
-  },
-  {
-    id: 'ivy',
-    name: 'Ivy & Quill',
-    description: 'Climbing vines with curling leaves',
-  },
-  {
-    id: 'gothic',
-    name: 'Gothic Arch',
-    description: 'Pointed arches and diamond finials',
-  },
-]
 
 export const THEMES: Theme[] = [
   {
@@ -93,6 +67,7 @@ export const THEMES: Theme[] = [
     name: 'Astronomy Tower',
     subtitle: 'Midnight Post',
     description: 'Starry indigo skies, burnished brass, and warm vellum.',
+    ornament: 'celestial',
     vars: {
       '--bg': '#080d22',
       '--bg-2': '#121a38',
@@ -125,6 +100,7 @@ export const THEMES: Theme[] = [
     name: 'Ancient Parchment',
     subtitle: 'Emerald Ink',
     description: 'Aged vellum, emerald-green ink, and a scholar’s desk.',
+    ornament: 'ivy',
     vars: {
       '--bg': '#e4d3b3',
       '--bg-2': '#efe3ca',
@@ -157,6 +133,7 @@ export const THEMES: Theme[] = [
     name: 'Hogsmeade Snow',
     subtitle: 'Winter Owlery',
     description: 'Frosted twilight blue, crisp snow paper, and silver light.',
+    ornament: 'frost',
     vars: {
       '--bg': '#d7e3f0',
       '--bg-2': '#eaf1f8',
@@ -189,6 +166,7 @@ export const THEMES: Theme[] = [
     name: 'Common Room Hearth',
     subtitle: 'Scarlet & Gold',
     description: 'Crackling firelight, mahogany wood, and warm amber.',
+    ornament: 'winged',
     vars: {
       '--bg': '#221210',
       '--bg-2': '#351d19',
@@ -220,7 +198,8 @@ export const THEMES: Theme[] = [
     id: 'archive',
     name: 'Restricted Archive',
     subtitle: 'Moss Vellum',
-    description: 'Deep forest shelving, bronze light, and ruled moss vellum.',
+    description: 'Deep forest shelving, bronze light, and aged moss vellum.',
+    ornament: 'gothic',
     vars: {
       '--bg': '#0f1a14',
       '--bg-2': '#1b2b21',
@@ -253,6 +232,7 @@ export const THEMES: Theme[] = [
     name: 'Dawn Owlery',
     subtitle: 'Rose Gold',
     description: 'Dusky plum skies, blush deckled paper, and first light.',
+    ornament: 'sunrise',
     vars: {
       '--bg': '#2b1930',
       '--bg-2': '#3c2440',
@@ -569,10 +549,6 @@ export function envelopeById(id: EnvelopeId): EnvelopeMeta {
 
 export function musicById(id: MusicId): MusicMeta {
   return MUSICS.find((m) => m.id === id) ?? MUSICS[0]
-}
-
-export function ornamentById(id: OrnamentId): OrnamentMeta {
-  return ORNAMENTS.find((o) => o.id === id) ?? ORNAMENTS[0]
 }
 
 export function themeStyle(theme: Theme, sealId?: SealId): CSSProperties {

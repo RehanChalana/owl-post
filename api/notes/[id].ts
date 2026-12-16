@@ -13,7 +13,6 @@ type Row = {
   handwriting: string | null
   envelope: string | null
   music: string | null
-  ornament: string | null
   created_at: string | Date
   expires_at: string | Date
 }
@@ -37,7 +36,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
 
     const rows = (await db()`
       SELECT id, message, sender_name, recipient_name, theme, owl,
-             seal, handwriting, envelope, music, ornament, created_at, expires_at
+             seal, handwriting, envelope, music, created_at, expires_at
       FROM notes
       WHERE id = ${id} AND expires_at > now()
     `) as unknown as Row[]
@@ -61,7 +60,6 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
       handwriting: row.handwriting ?? NOTE_DEFAULTS.handwriting,
       envelope: row.envelope ?? NOTE_DEFAULTS.envelope,
       music: row.music ?? NOTE_DEFAULTS.music,
-      ornament: row.ornament ?? NOTE_DEFAULTS.ornament,
       createdAt: new Date(row.created_at).toISOString(),
       expiresAt: new Date(row.expires_at).toISOString(),
     })

@@ -42,7 +42,7 @@ export const ENVELOPE_IDS = [
   'lilac',
 ] as const
 export const MUSIC_IDS = ['celesta', 'hearth', 'owlery', 'feast', 'overture', 'lullaby', 'none'] as const
-export const ORNAMENT_IDS = ['winged', 'celestial', 'ivy', 'gothic'] as const
+export type OrnamentId = 'winged' | 'celestial' | 'ivy' | 'gothic' | 'frost' | 'sunrise'
 
 export type ThemeId = (typeof THEME_IDS)[number]
 export type OwlId = (typeof OWL_IDS)[number]
@@ -50,14 +50,12 @@ export type SealId = (typeof SEAL_IDS)[number]
 export type HandwritingId = (typeof HANDWRITING_IDS)[number]
 export type EnvelopeId = (typeof ENVELOPE_IDS)[number]
 export type MusicId = (typeof MUSIC_IDS)[number]
-export type OrnamentId = (typeof ORNAMENT_IDS)[number]
 
 export const NOTE_DEFAULTS = {
-  theme: 'midnight' as ThemeId,
+  theme: 'dawn' as ThemeId,
   owl: 'perched' as OwlId,
   seal: 'crest' as SealId,
   handwriting: 'quill' as HandwritingId,
   envelope: 'parchment' as EnvelopeId,
   music: 'celesta' as MusicId,
-  ornament: 'winged' as OrnamentId,
 }

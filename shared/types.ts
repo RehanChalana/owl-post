@@ -2,7 +2,6 @@ import type {
   EnvelopeId,
   HandwritingId,
   MusicId,
-  OrnamentId,
   OwlId,
   SealId,
   ThemeId,
@@ -18,7 +17,6 @@ export type NoteInput = {
   handwriting?: HandwritingId
   envelope?: EnvelopeId
   music?: MusicId
-  ornament?: OrnamentId
 }
 
 export type Note = NoteInput & {
@@ -29,7 +27,6 @@ export type Note = NoteInput & {
   handwriting: HandwritingId
   envelope: EnvelopeId
   music: MusicId
-  ornament: OrnamentId
   createdAt: string
   expiresAt: string
 }
