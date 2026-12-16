@@ -11,6 +11,7 @@ type Props = {
   seal?: SealId | null
   envelope?: EnvelopeId
   recipientName?: string | null
+  quote?: string | null
   className?: string
   onOpen?: () => void
   compact?: boolean
@@ -22,6 +23,7 @@ export default function Envelope({
   seal = 'crest',
   envelope = 'parchment',
   recipientName,
+  quote,
   className = '',
   onOpen,
   compact = false,
@@ -35,8 +37,10 @@ export default function Envelope({
       onClick={onOpen}
     >
       <div className="envelope-owl">
-        <Owl pose={phase === 'opening' ? 'flying' : owl} />
+        <Owl pose={owl} />
       </div>
+
+      {quote ? <p className="envelope-quote">{quote}</p> : null}
 
       {!compact && (
         <div className="envelope-sparkles">

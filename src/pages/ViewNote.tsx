@@ -208,6 +208,7 @@ export default function ViewNote() {
                 envelope={note.envelope ?? NOTE_DEFAULTS.envelope}
                 phase={phase}
                 recipientName={note.recipientName}
+                quote={courier.quote}
                 onOpen={phase === 'closed' ? openLetter : undefined}
               />
               <h1 className="title page-enter mt-10 text-2xl sm:text-3xl">

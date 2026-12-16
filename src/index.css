@@ -1569,6 +1569,52 @@ textarea {
   filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.28));
 }
 
+.envelope-quote {
+  position: absolute;
+  z-index: 9;
+  top: -48%;
+  right: 27%;
+  max-width: 62%;
+  margin: 0;
+  border: 2px solid var(--ink, #261d15);
+  border-radius: 12px 12px 4px 12px;
+  background: var(--paper, #f7edd6);
+  padding: 0.35rem 0.7rem;
+  color: var(--ink, #261d15);
+  font-family: var(--font-sign, 'Caveat', cursive);
+  font-size: clamp(0.95rem, 2.8vw, 1.12rem);
+  font-weight: 700;
+  line-height: 1.08;
+  text-align: center;
+  box-shadow: 2px 3px 0 rgba(0, 0, 0, 0.25);
+  transform: rotate(-3deg);
+  pointer-events: none;
+}
+
+.envelope-quote::after,
+.envelope-quote::before {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.envelope-quote::after {
+  right: -12px;
+  bottom: 2px;
+  border-top: 6px solid transparent;
+  border-bottom: 8px solid transparent;
+  border-left: 11px solid var(--ink, #261d15);
+}
+
+.envelope-quote::before {
+  right: -8px;
+  bottom: 4px;
+  border-top: 4px solid transparent;
+  border-bottom: 6px solid transparent;
+  border-left: 8px solid var(--paper, #f7edd6);
+}
+
 .envelope-sparkles {
   position: absolute;
   inset: -24% -10% 0;

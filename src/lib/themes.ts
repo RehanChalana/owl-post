@@ -24,6 +24,7 @@ export type OwlMeta = {
   species: string
   tagline: string
   dispatchedLine: string
+  quote: string
 }
 
 export type SealMeta = {
@@ -269,6 +270,7 @@ export const OWLS: OwlMeta[] = [
     species: 'Warm baritone hoot',
     tagline: 'Cozy satchel & oak twig',
     dispatchedLine: 'Barnaby buckled his leather satchel, gave a gentle hoot, and soared into the dusk.',
+    quote: 'Hoo-hoo, right this way!',
   },
   {
     id: 'flying',
@@ -276,6 +278,7 @@ export const OWLS: OwlMeta[] = [
     species: 'Bright snowy trill',
     tagline: 'Scarlet scarf in mid-flight',
     dispatchedLine: 'Pip caught the night wind in her snowy wings, your letter tucked safely in her claws.',
+    quote: "I'm getting late!",
   },
   {
     id: 'sleepy',
@@ -283,6 +286,7 @@ export const OWLS: OwlMeta[] = [
     species: 'Sleepy sighing hoot',
     tagline: 'Starry nightcap & spectacles',
     dispatchedLine: 'Bramble blinked awake behind his spectacles, yawned a soft hoot, and drifted skyward.',
+    quote: "I'm sleepy...",
   },
   {
     id: 'happy',
@@ -290,6 +294,7 @@ export const OWLS: OwlMeta[] = [
     species: 'Bubbly double chirp',
     tagline: 'Crooked hat & golden quill',
     dispatchedLine: 'Pippin gave a cheerful chirp-hoot under his crooked hat and vanished into the stars.',
+    quote: 'Oh! A letter for you!',
   },
 ]
 
