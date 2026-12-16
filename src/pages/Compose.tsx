@@ -374,31 +374,16 @@ export default function Compose() {
         <Owl pose={owlId} className="preview-owl" />
       )}
       {previewHasPaper ? (
-        <div
-          className="sample-letter mt-6"
-          data-paper={theme.id}
-          style={{
-            ...themeStyle(theme, sealId),
-            fontFamily: previewHasHandwriting
-              ? selectedHw.fontFamily
-              : theme.vars['--font-letter'],
-          }}
-        >
-          <p className="sample-to">Dear friend,</p>
-          <p
-            style={{
-              ...(previewHasHandwriting && selectedHw.fontStyle
-                ? { fontStyle: selectedHw.fontStyle }
-                : {}),
-              ...(previewHasHandwriting && selectedHw.inkColor
-                ? { color: selectedHw.inkColor }
-                : {}),
-            }}
-          >
-            Meet me by the clocktower when the moon rises. I saved you a treacle tart and a warm
-            seat by the fire.
-          </p>
-          <p className="sample-from">— R</p>
+        <div className="mt-6">
+          <Letter
+            message={
+              'Dear friend,\n\nMeet me by the clocktower when the moon rises. I saved you a treacle tart and a warm seat by the fire.'
+            }
+            senderName="R"
+            theme={themeId}
+            handwriting={previewHasHandwriting ? handwritingId : null}
+            compact
+          />
         </div>
       ) : null}
       <p className="hint mt-4">

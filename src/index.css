@@ -1934,8 +1934,9 @@ textarea {
 }
 
 .letter[data-paper='snowfall'] .letter-frame {
-  border: 4px double color-mix(in srgb, #5b86b5 55%, transparent);
+  border: 3px double color-mix(in srgb, #5b86b5 58%, transparent);
   border-radius: 2px;
+  box-shadow: inset 0 0 0 4px color-mix(in srgb, var(--paper, #eef6fd) 88%, transparent);
 }
 
 .letter[data-paper='hearth'],
@@ -1994,11 +1995,11 @@ textarea {
 }
 
 .letter[data-paper='archive'] .letter-frame {
-  border: 2px solid color-mix(in srgb, #9d8340 72%, transparent);
+  border: 3px double color-mix(in srgb, #8a7537 72%, transparent);
   border-radius: 2px;
   box-shadow:
-    inset 0 0 0 3px var(--paper, #e8ebd0),
-    inset 0 0 0 4px color-mix(in srgb, #9d8340 45%, transparent);
+    inset 0 0 0 4px var(--paper, #dfe5c4),
+    inset 0 0 0 5px color-mix(in srgb, #8a7537 42%, transparent);
 }
 
 .letter[data-paper='dawn'],

@@ -136,6 +136,94 @@ function playBell(
   osc2.stop(now + duration + 0.05)
 }
 
+// Operatic soprano-like voice: saw/triangle through vowel formants with a slow cry-bend and vibrato
+function playVoice(state: EngineState, freq: number, duration = 2.7, volume = 0.11) {
+  const { ctx, master, delayL, delayR } = state
+  const now = ctx.currentTime
+  const peak = volume * 2.8
+
+  const osc = ctx.createOscillator()
+  osc.type = 'sawtooth'
+  osc.frequency.setValueAtTime(freq * 0.985, now)
+  osc.frequency.exponentialRampToValueAtTime(freq, now + 0.2)
+
+  const osc2 = ctx.createOscillator()
+  osc2.type = 'triangle'
+  osc2.frequency.setValueAtTime(freq * 0.985, now)
+  osc2.frequency.exponentialRampToValueAtTime(freq, now + 0.2)
+
+  const lfo = ctx.createOscillator()
+  lfo.frequency.setValueAtTime(5.3, now)
+  const lfoGain = ctx.createGain()
+  lfoGain.gain.setValueAtTime(0, now)
+  lfoGain.gain.linearRampToValueAtTime(freq * 0.014, now + 0.35)
+  lfo.connect(lfoGain)
+  lfoGain.connect(osc.frequency)
+  lfoGain.connect(osc2.frequency)
+
+  const formant1 = ctx.createBiquadFilter()
+  formant1.type = 'bandpass'
+  formant1.frequency.setValueAtTime(760, now)
+  formant1.Q.setValueAtTime(1.4, now)
+  const formant2 = ctx.createBiquadFilter()
+  formant2.type = 'bandpass'
+  formant2.frequency.setValueAtTime(1450, now)
+  formant2.Q.setValueAtTime(2.2, now)
+  const formant3 = ctx.createBiquadFilter()
+  formant3.type = 'bandpass'
+  formant3.frequency.setValueAtTime(2850, now)
+  formant3.Q.setValueAtTime(2.6, now)
+
+  const env = ctx.createGain()
+  env.gain.setValueAtTime(0.0001, now)
+  env.gain.linearRampToValueAtTime(peak * 0.55, now + duration * 0.16)
+  env.gain.linearRampToValueAtTime(peak, now + duration * 0.42)
+  env.gain.setValueAtTime(peak * 0.82, now + duration * 0.72)
+  env.gain.exponentialRampToValueAtTime(0.0001, now + duration)
+
+  osc.connect(formant1)
+  osc.connect(formant2)
+  osc2.connect(formant1)
+  osc2.connect(formant2)
+  osc2.connect(formant3)
+  formant1.connect(env)
+  formant2.connect(env)
+  formant3.connect(env)
+  env.connect(master)
+  env.connect(delayL)
+  env.connect(delayR)
+
+  osc.start(now)
+  osc2.start(now)
+  lfo.start(now)
+  osc.stop(now + duration + 0.08)
+  osc2.stop(now + duration + 0.08)
+  lfo.stop(now + duration + 0.08)
+}
+
+function playSleighBells(state: EngineState, volume = 0.03) {
+  const { ctx, master } = state
+  const now = ctx.currentTime
+  const buf = createNoiseBuffer(ctx, 0.07, false)
+  const src = ctx.createBufferSource()
+  src.buffer = buf
+  const hp = ctx.createBiquadFilter()
+  hp.type = 'highpass'
+  hp.frequency.setValueAtTime(4200, now)
+  const bp = ctx.createBiquadFilter()
+  bp.type = 'bandpass'
+  bp.frequency.setValueAtTime(6200, now)
+  bp.Q.setValueAtTime(1.2, now)
+  const g = ctx.createGain()
+  g.gain.setValueAtTime(volume, now)
+  g.gain.exponentialRampToValueAtTime(0.0001, now + 0.065)
+  src.connect(hp)
+  hp.connect(bp)
+  bp.connect(g)
+  g.connect(master)
+  src.start(now)
+}
+
 function playOwlHoot(state: EngineState) {
   const { ctx, master, delayL, delayR } = state
   const now = ctx.currentTime
@@ -197,27 +285,23 @@ const HEARTH_ARP = [
 
 const OWLERY_CHIMES = [587.33, 659.25, 880.0, 987.77, 1174.66, 1318.51]
 
-// Owlery Overture: original E-minor lilting 3/8 celesta waltz (misterioso, dotted lilt)
-const OVERTURE_MELODY = [
-  659.25, 493.88, 587.33,
-  493.88, 440.0, 493.88,
-  523.25, 440.0, 392.0,
-  369.99, 392.0, 493.88,
-  659.25, 587.33, 493.88,
-  523.25, 587.33, 659.25,
-  783.99, 739.99, 659.25,
-  587.33, 493.88, 587.33,
+// Owlery Christmas: original cheerful C-major carol with sleigh bells
+const CHRISTMAS_MELODY = [
+  523.25, 659.25, 783.99, 659.25, 783.99, 880.0,
+  987.77, 880.0, 783.99, 698.46, 659.25, 783.99,
+  880.0, 783.99, 698.46, 659.25, 587.33, 523.25,
+  587.33, 659.25, 587.33, 523.25, 493.88, 523.25,
 ]
-const OVERTURE_ROOTS = [164.81, 146.83, 130.81, 123.47, 164.81, 146.83, 130.81, 123.47]
+const CHRISTMAS_ROOTS = [130.81, 174.61, 196.0, 174.61, 130.81, 196.0, 196.0, 130.81]
 
-// Hearth Lullaby: original slow F-minor music-box lullaby with sparse held notes
-const LULLABY_MELODY = [
+// Mother's Lament: original slow F-minor operatic lament for a mourning mother
+const LAMENT_MELODY = [
   523.25, 0, 0, 466.16, 0, 0,
   415.3, 0, 0, 392.0, 0, 0,
-  349.23, 0, 0, 415.3, 0, 0,
-  466.16, 0, 0, 523.25, 0, 0,
+  349.23, 0, 0, 311.13, 0, 0,
+  277.18, 0, 0, 349.23, 0, 0,
 ]
-const LULLABY_BASS = [174.61, 138.59, 103.83, 155.56]
+const LAMENT_BASS = [174.61, 138.59, 116.54, 103.83]
 
 function setupAmbientBed(state: EngineState) {
   const { ctx, master, track } = state
@@ -248,7 +332,7 @@ function setupAmbientBed(state: EngineState) {
         : track === 'feast'
           ? [130.81, 196.0]
           : track === 'overture'
-            ? [82.41, 123.47]
+            ? [130.81, 196.0]
             : [87.31, 130.81]
     for (const f of freqs) {
       const osc = ctx.createOscillator()
@@ -309,20 +393,20 @@ function tick(state: EngineState) {
     }
     state.step++
   } else if (state.track === 'overture') {
-    const idx = state.step % OVERTURE_MELODY.length
-    playBell(state, OVERTURE_MELODY[idx], 1.25, 0.12, 'celesta')
+    const idx = state.step % CHRISTMAS_MELODY.length
+    playBell(state, CHRISTMAS_MELODY[idx], 1.35, 0.115, 'celesta')
     const beat = state.step % 3
-    const root = OVERTURE_ROOTS[Math.floor(state.step / 3) % OVERTURE_ROOTS.length]
-    if (beat === 0) playBell(state, root, 1.9, 0.07, 'harp')
-    else if (beat === 1) playBell(state, root * 1.5, 1.0, 0.026, 'harp')
+    const root = CHRISTMAS_ROOTS[Math.floor(state.step / 3) % CHRISTMAS_ROOTS.length]
+    if (beat === 0) playBell(state, root, 1.9, 0.075, 'harp')
+    playSleighBells(state, beat === 0 ? 0.05 : beat === 1 ? 0.03 : 0.04)
     state.step++
   } else if (state.track === 'lullaby') {
-    const idx = state.step % LULLABY_MELODY.length
-    const freq = LULLABY_MELODY[idx]
-    if (freq) playBell(state, freq, 2.9, 0.115, 'celesta')
+    const idx = state.step % LAMENT_MELODY.length
+    const freq = LAMENT_MELODY[idx]
+    if (freq) playVoice(state, freq, 2.9, 0.115)
     if (state.step % 6 === 0) {
-      const root = LULLABY_BASS[Math.floor(state.step / 6) % LULLABY_BASS.length]
-      playBell(state, root, 4.2, 0.07, 'harp')
+      const root = LAMENT_BASS[Math.floor(state.step / 6) % LAMENT_BASS.length]
+      playBell(state, root, 4.6, 0.075, 'harp')
     }
     state.step++
   }
@@ -376,8 +460,8 @@ export function startMusic(track: MusicId) {
       feast: 380,
       hearth: 360,
       owlery: 620,
-      overture: 340,
-      lullaby: 500,
+      overture: 360,
+      lullaby: 540,
     }
     const intervalMs = INTERVALS[track] ?? 500
 

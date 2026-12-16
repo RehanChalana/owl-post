@@ -8,7 +8,7 @@ type Props = {
   senderName?: string | null
   recipientName?: string | null
   theme: ThemeId
-  handwriting?: HandwritingId
+  handwriting?: HandwritingId | null
   compact?: boolean
 }
 
@@ -20,17 +20,19 @@ export default function Letter({
   handwriting = 'quill',
   compact,
 }: Props) {
-  const hw = handwritingById(handwriting)
-  const bodyStyle: CSSProperties = {
-    fontFamily: hw.fontFamily,
-    ...(hw.fontStyle ? { fontStyle: hw.fontStyle } : {}),
-    ...(hw.inkColor ? { color: hw.inkColor } : {}),
-    ...(hw.sizeScale
-      ? {
-          fontSize: `calc(clamp(1.06rem, 2.4vw, 1.24rem) * ${hw.sizeScale})`,
-        }
-      : {}),
-  }
+  const hw = handwriting ? handwritingById(handwriting) : null
+  const bodyStyle: CSSProperties = hw
+    ? {
+        fontFamily: hw.fontFamily,
+        ...(hw.fontStyle ? { fontStyle: hw.fontStyle } : {}),
+        ...(hw.inkColor ? { color: hw.inkColor } : {}),
+        ...(hw.sizeScale
+          ? {
+              fontSize: `calc(clamp(1.06rem, 2.4vw, 1.24rem) * ${hw.sizeScale})`,
+            }
+          : {}),
+      }
+    : {}
 
   return (
     <article
