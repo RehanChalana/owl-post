@@ -302,26 +302,56 @@ export default function Compose() {
 
   async function copyLink() {
     if (!created) return
+    const url = created.url
+    let copiedOk = false
     try {
-      await navigator.clipboard.writeText(created.url)
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(url)
+        copiedOk = true
+      }
+    } catch {
+      // Clipboard API unavailable or denied; fall back below.
+    }
+    if (!copiedOk) {
+      try {
+        const field = document.createElement('textarea')
+        field.value = url
+        field.setAttribute('readonly', '')
+        field.style.position = 'fixed'
+        field.style.left = '-9999px'
+        document.body.appendChild(field)
+        field.select()
+        copiedOk = document.execCommand('copy')
+        field.remove()
+      } catch {
+        copiedOk = false
+      }
+    }
+    if (copiedOk) {
+      setError('')
       setCopied(true)
       window.setTimeout(() => setCopied(false), 2000)
-    } catch {
+    } else {
       setError('Copy failed. Select the link and copy it manually.')
     }
   }
 
   async function shareLink() {
     if (!created) return
-    if (!navigator.share) {
-      await copyLink()
-      return
+    const shareData = { title: 'An owl post for you', url: created.url }
+    if (typeof navigator.share === 'function') {
+      try {
+        if (typeof navigator.canShare === 'function' && !navigator.canShare(shareData)) {
+          throw new Error('Sharing is unavailable.')
+        }
+        await navigator.share(shareData)
+        return
+      } catch (err) {
+        if ((err as Error).name === 'AbortError') return
+        // Desktop browsers often expose share() but cannot open a share target; fall back to copying.
+      }
     }
-    try {
-      await navigator.share({ title: 'An owl post for you', url: created.url })
-    } catch {
-      // The share sheet was dismissed.
-    }
+    await copyLink()
   }
 
   function startOver() {

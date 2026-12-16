@@ -69,8 +69,10 @@ export function buildPdfFromJpeg(
 export async function downloadLetterPdf(input: LetterPdfInput) {
   if (document.fonts?.ready) await document.fonts.ready
 
+  const elementWidth = Math.max(input.element.offsetWidth, 1)
+  const pixelRatio = Math.min(6, Math.max(3, 2480 / elementWidth))
   const capture = await toCanvas(input.element, {
-    pixelRatio: 2.5,
+    pixelRatio,
     cacheBust: true,
     style: {
       margin: '0',
@@ -86,6 +88,8 @@ export async function downloadLetterPdf(input: LetterPdfInput) {
   page.height = capture.height
   const ctx = page.getContext('2d')
   if (!ctx) throw new Error('Canvas is unavailable.')
+  ctx.imageSmoothingEnabled = true
+  ctx.imageSmoothingQuality = 'high'
   ctx.fillStyle = input.paper
   ctx.fillRect(0, 0, page.width, page.height)
   ctx.drawImage(capture, 0, 0, page.width, page.height)
@@ -100,7 +104,7 @@ export async function downloadLetterPdf(input: LetterPdfInput) {
           .catch(reject)
       },
       'image/jpeg',
-      0.98,
+      1,
     )
   })
 
