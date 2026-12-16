@@ -140,13 +140,7 @@ export default function Compose() {
   const [initialDraft] = useState(loadDraft)
   const [step, setStep] = useState<Step>(0)
   const [furthestStep, setFurthestStep] = useState<Step>(0)
-  const [sealChosen, setSealChosen] = useState(
-    Boolean(
-      initialDraft?.message.trim() ||
-        initialDraft?.senderName.trim() ||
-        initialDraft?.recipientName.trim(),
-    ),
-  )
+  const [sealChosen, setSealChosen] = useState(false)
   const [themeId, setThemeId] = useState<ThemeId>(initialDraft?.themeId ?? NOTE_DEFAULTS.theme)
   const [owlId, setOwlId] = useState<OwlId>(initialDraft?.owlId ?? NOTE_DEFAULTS.owl)
   const [sealId, setSealId] = useState<SealId>(initialDraft?.sealId ?? NOTE_DEFAULTS.seal)
