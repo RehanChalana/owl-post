@@ -199,14 +199,14 @@ const OWLERY_CHIMES = [587.33, 659.25, 880.0, 987.77, 1174.66, 1318.51]
 
 // Owlery Overture: original E-minor lilting 3/8 celesta waltz (misterioso, dotted lilt)
 const OVERTURE_MELODY = [
-  659.25, 0, 493.88,
-  587.33, 0, 493.88,
-  440.0, 0, 392.0,
-  369.99, 0, 0,
-  659.25, 0, 587.33,
-  523.25, 0, 493.88,
-  440.0, 0, 493.88,
-  493.88, 369.99, 0,
+  659.25, 493.88, 587.33,
+  493.88, 440.0, 493.88,
+  523.25, 440.0, 392.0,
+  369.99, 392.0, 493.88,
+  659.25, 587.33, 493.88,
+  523.25, 587.33, 659.25,
+  783.99, 739.99, 659.25,
+  587.33, 493.88, 587.33,
 ]
 const OVERTURE_ROOTS = [164.81, 146.83, 130.81, 123.47, 164.81, 146.83, 130.81, 123.47]
 
@@ -310,12 +310,11 @@ function tick(state: EngineState) {
     state.step++
   } else if (state.track === 'overture') {
     const idx = state.step % OVERTURE_MELODY.length
-    const freq = OVERTURE_MELODY[idx]
-    if (freq) playBell(state, freq, 1.15, 0.125, 'celesta')
+    playBell(state, OVERTURE_MELODY[idx], 1.25, 0.12, 'celesta')
     const beat = state.step % 3
     const root = OVERTURE_ROOTS[Math.floor(state.step / 3) % OVERTURE_ROOTS.length]
-    if (beat === 0) playBell(state, root, 1.8, 0.075, 'harp')
-    else if (beat === 1) playBell(state, root * 1.5, 1.5, 0.035, 'harp')
+    if (beat === 0) playBell(state, root, 1.9, 0.07, 'harp')
+    else if (beat === 1) playBell(state, root * 1.5, 1.0, 0.026, 'harp')
     state.step++
   } else if (state.track === 'lullaby') {
     const idx = state.step % LULLABY_MELODY.length
@@ -377,7 +376,7 @@ export function startMusic(track: MusicId) {
       feast: 380,
       hearth: 360,
       owlery: 620,
-      overture: 320,
+      overture: 340,
       lullaby: 500,
     }
     const intervalMs = INTERVALS[track] ?? 500

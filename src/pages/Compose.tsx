@@ -140,6 +140,13 @@ export default function Compose() {
   const [initialDraft] = useState(loadDraft)
   const [step, setStep] = useState<Step>(0)
   const [furthestStep, setFurthestStep] = useState<Step>(0)
+  const [sealChosen, setSealChosen] = useState(
+    Boolean(
+      initialDraft?.message.trim() ||
+        initialDraft?.senderName.trim() ||
+        initialDraft?.recipientName.trim(),
+    ),
+  )
   const [themeId, setThemeId] = useState<ThemeId>(initialDraft?.themeId ?? NOTE_DEFAULTS.theme)
   const [owlId, setOwlId] = useState<OwlId>(initialDraft?.owlId ?? NOTE_DEFAULTS.owl)
   const [sealId, setSealId] = useState<SealId>(initialDraft?.sealId ?? NOTE_DEFAULTS.seal)
@@ -264,10 +271,8 @@ export default function Compose() {
 
   function handleSelectMusic(id: MusicId) {
     setMusicId(id)
-    if (id === 'none') {
+    if (id === 'none' || (playingTrack && playingTrack !== id)) {
       stopMusic()
-    } else if (playingTrack) {
-      toggleMusic(id)
     }
   }
 
@@ -343,6 +348,7 @@ export default function Compose() {
     setCreated(null)
     setCopied(false)
     setShowRestored(false)
+    setSealChosen(false)
     try {
       window.localStorage.removeItem(DRAFT_KEY)
     } catch {
@@ -352,7 +358,7 @@ export default function Compose() {
 
   const previewHasPaper = furthestStep >= 2
   const previewHasEnvelope = furthestStep >= 3
-  const previewHasSeal = furthestStep >= 4
+  const previewHasSeal = sealChosen
   const previewHasHandwriting = furthestStep >= 5
 
   const previewAside = (
@@ -730,7 +736,10 @@ export default function Compose() {
                     key={option.id}
                     type="button"
                     aria-pressed={option.id === sealId}
-                    onClick={() => setSealId(option.id)}
+                    onClick={() => {
+                      setSealId(option.id)
+                      setSealChosen(true)
+                    }}
                     className="seal-choice"
                   >
                     <WaxSeal seal={option.id} size="md" />
@@ -746,7 +755,14 @@ export default function Compose() {
               <button type="button" className="btn btn-ghost" onClick={() => goTo(3)}>
                 Back to envelope
               </button>
-              <button type="button" className="btn btn-primary" onClick={() => goTo(5)}>
+              <button
+                type="button"
+                className="btn btn-primary"
+                onClick={() => {
+                  setSealChosen(true)
+                  goTo(5)
+                }}
+              >
                 Next: Handwriting
               </button>
             </div>
