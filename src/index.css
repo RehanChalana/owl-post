@@ -893,6 +893,81 @@ textarea {
   text-align: left;
 }
 
+.ornament-choice {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+  border: 1px solid color-mix(in srgb, var(--bg-ink, #f6ecd8) 18%, transparent);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--bg-2, #121a38) 55%, transparent);
+  padding: 0.75rem;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.ornament-choice:hover {
+  transform: translateY(-2px);
+}
+
+.ornament-choice[aria-pressed='true'] {
+  border-color: var(--accent, #d4a838);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent, #d4a838) 58%, transparent);
+}
+
+.ornament-choice-art {
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 4.4rem;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.35rem;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--bg-ink, #f6ecd8) 14%, transparent);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--bg, #080d22) 55%, transparent);
+  color: var(--accent, #d4a838);
+}
+
+.ornament-choice-crest {
+  width: 74%;
+  height: auto;
+}
+
+.ornament-choice-corner {
+  position: absolute;
+  width: 1.25rem;
+  height: 1.25rem;
+  opacity: 0.88;
+}
+
+.ornament-choice-corner.is-tl {
+  top: 0.2rem;
+  left: 0.2rem;
+}
+
+.ornament-choice-corner.is-br {
+  right: 0.2rem;
+  bottom: 0.2rem;
+}
+
+.ornament-choice strong {
+  font-family: var(--font-display, 'Cinzel', Georgia, serif);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.ornament-choice > span:last-child {
+  font-size: 0.7rem;
+  line-height: 1.35;
+  color: var(--bg-muted, #b2a891);
+}
+
 .font-choice-sample {
   display: block;
   margin-bottom: 0.25rem;

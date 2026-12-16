@@ -3,6 +3,7 @@ import type {
   EnvelopeId,
   HandwritingId,
   MusicId,
+  OrnamentId,
   OwlId,
   SealId,
   ThemeId,
@@ -56,6 +57,35 @@ export type MusicMeta = {
   name: string
   description: string
 }
+
+export type OrnamentMeta = {
+  id: OrnamentId
+  name: string
+  description: string
+}
+
+export const ORNAMENTS: OrnamentMeta[] = [
+  {
+    id: 'winged',
+    name: 'Winged Crest',
+    description: 'Wings, star, and sweeping corner arcs',
+  },
+  {
+    id: 'celestial',
+    name: 'Celestial Orbit',
+    description: 'Crescent moons and constellations',
+  },
+  {
+    id: 'ivy',
+    name: 'Ivy & Quill',
+    description: 'Climbing vines with curling leaves',
+  },
+  {
+    id: 'gothic',
+    name: 'Gothic Arch',
+    description: 'Pointed arches and diamond finials',
+  },
+]
 
 export const THEMES: Theme[] = [
   {
@@ -539,6 +569,10 @@ export function envelopeById(id: EnvelopeId): EnvelopeMeta {
 
 export function musicById(id: MusicId): MusicMeta {
   return MUSICS.find((m) => m.id === id) ?? MUSICS[0]
+}
+
+export function ornamentById(id: OrnamentId): OrnamentMeta {
+  return ORNAMENTS.find((o) => o.id === id) ?? ORNAMENTS[0]
 }
 
 export function themeStyle(theme: Theme, sealId?: SealId): CSSProperties {

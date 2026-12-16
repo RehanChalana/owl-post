@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react'
-import type { HandwritingId, ThemeId } from '../../shared/constants'
+import type { HandwritingId, OrnamentId, ThemeId } from '../../shared/constants'
 import { handwritingById, themeById, themeStyle } from '../lib/themes'
 import { CornerFlourish, LetterCrest, OwlPostmark } from './Ornaments'
 
@@ -9,6 +9,7 @@ type Props = {
   recipientName?: string | null
   theme: ThemeId
   handwriting?: HandwritingId | null
+  ornament?: OrnamentId
   compact?: boolean
 }
 
@@ -18,6 +19,7 @@ export default function Letter({
   recipientName,
   theme,
   handwriting = 'quill',
+  ornament = 'winged',
   compact,
 }: Props) {
   const hw = handwriting ? handwritingById(handwriting) : null
@@ -41,15 +43,15 @@ export default function Letter({
       style={themeStyle(themeById(theme))}
     >
       <div className="letter-frame" aria-hidden="true">
-        <CornerFlourish position="tl" className="letter-corner is-tl" />
-        <CornerFlourish position="tr" className="letter-corner is-tr" />
-        <CornerFlourish position="bl" className="letter-corner is-bl" />
-        <CornerFlourish position="br" className="letter-corner is-br" />
+        <CornerFlourish position="tl" ornament={ornament} className="letter-corner is-tl" />
+        <CornerFlourish position="tr" ornament={ornament} className="letter-corner is-tr" />
+        <CornerFlourish position="bl" ornament={ornament} className="letter-corner is-bl" />
+        <CornerFlourish position="br" ornament={ornament} className="letter-corner is-br" />
       </div>
 
       <div className="letter-inner">
         <div className="letter-ornament" aria-hidden="true">
-          <LetterCrest className="letter-crest" />
+          <LetterCrest ornament={ornament} className="letter-crest" />
         </div>
 
         {recipientName ? <p className="letter-to">To {recipientName},</p> : null}

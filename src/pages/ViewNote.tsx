@@ -256,6 +256,7 @@ export default function ViewNote() {
                   senderName={note.senderName}
                   theme={note.theme}
                   handwriting={note.handwriting ?? NOTE_DEFAULTS.handwriting}
+                  ornament={note.ornament ?? NOTE_DEFAULTS.ornament}
                 />
               </div>
               <p className="hint mt-5 text-center">

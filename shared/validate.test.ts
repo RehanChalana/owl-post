@@ -52,6 +52,7 @@ describe('validateNote', () => {
       expect(defaulted.value.handwriting).toBe('quill')
       expect(defaulted.value.envelope).toBe('parchment')
       expect(defaulted.value.music).toBe('celesta')
+      expect(defaulted.value.ornament).toBe('winged')
     }
 
     const customized = validateNote({
@@ -60,6 +61,7 @@ describe('validateNote', () => {
       handwriting: 'emerald',
       envelope: 'howler',
       music: 'hearth',
+      ornament: 'ivy',
     })
     expect(customized.ok).toBe(true)
     if (customized.ok) {
@@ -67,12 +69,14 @@ describe('validateNote', () => {
       expect(customized.value.handwriting).toBe('emerald')
       expect(customized.value.envelope).toBe('howler')
       expect(customized.value.music).toBe('hearth')
+      expect(customized.value.ornament).toBe('ivy')
     }
 
     expect(validateNote({ ...base, seal: 'unknown' }).ok).toBe(false)
     expect(validateNote({ ...base, handwriting: 'comic-sans' }).ok).toBe(false)
     expect(validateNote({ ...base, envelope: 'cardboard' }).ok).toBe(false)
     expect(validateNote({ ...base, music: 'techno' }).ok).toBe(false)
+    expect(validateNote({ ...base, ornament: 'lace' }).ok).toBe(false)
   })
 
   it('rejects names over 50 characters', () => {

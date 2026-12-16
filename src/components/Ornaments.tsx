@@ -1,10 +1,13 @@
 import { useId } from 'react'
+import type { OrnamentId } from '../../shared/constants'
 
 export function CornerFlourish({
   position,
+  ornament = 'winged',
   className = '',
 }: {
   position: 'tl' | 'tr' | 'bl' | 'br'
+  ornament?: OrnamentId
   className?: string
 }) {
   const transforms: Record<'tl' | 'tr' | 'bl' | 'br', string> = {
@@ -23,18 +26,119 @@ export function CornerFlourish({
       xmlns="http://www.w3.org/2000/svg"
     >
       <g transform={transforms[position]} fill="none" stroke="currentColor" strokeLinecap="round">
-        <path d="M4 28 V8 Q4 4 8 4 H28" strokeWidth="1.4" />
-        <path d="M8 21 V11 Q8 8 11 8 H21" strokeWidth="0.9" opacity="0.65" />
-        <path d="M4 16 Q10 16 12 10 Q16 10 16 4" strokeWidth="1.1" opacity="0.85" />
-        <circle cx="11" cy="11" r="1.4" fill="currentColor" stroke="none" />
-        <path d="M29 4 L31 2.2 L33 4 L31 5.8 Z" fill="currentColor" stroke="none" opacity="0.7" />
-        <path d="M4 29 L2.2 31 L4 33 L5.8 31 Z" fill="currentColor" stroke="none" opacity="0.7" />
+        {ornament === 'celestial' ? (
+          <>
+            <path d="M5 32 V7 Q5 5 7 5 H32" strokeWidth="1.2" opacity="0.6" />
+            <path d="M8 24 Q8 8 24 8" strokeWidth="1" strokeDasharray="1.5 3" opacity="0.7" />
+            <path
+              d="M14 13 A7.5 7.5 0 1 0 21 22 A5.8 5.8 0 1 1 14 13 Z"
+              fill="currentColor"
+              stroke="none"
+              opacity="0.88"
+            />
+            <path
+              d="M28 5 L29.4 9.1 L33.5 10.5 L29.4 11.9 L28 16 L26.6 11.9 L22.5 10.5 L26.6 9.1 Z"
+              fill="currentColor"
+              stroke="none"
+              opacity="0.82"
+            />
+            <circle cx="9" cy="9" r="1.2" fill="currentColor" stroke="none" opacity="0.7" />
+            <circle cx="30" cy="25" r="1" fill="currentColor" stroke="none" opacity="0.55" />
+            <circle cx="24" cy="30" r="1.4" fill="currentColor" stroke="none" opacity="0.65" />
+          </>
+        ) : ornament === 'ivy' ? (
+          <>
+            <path d="M5 32 V9 Q5 5 9 5 H32" strokeWidth="1.3" opacity="0.75" />
+            <path d="M9 22 C14 18 15 14 14 9" strokeWidth="1" opacity="0.8" />
+            <path d="M22 9 C18 14 14 15 9 14" strokeWidth="1" opacity="0.8" />
+            <path
+              d="M10 28 C14 24 19 25 21 28 C18 31 13 31 10 28 Z"
+              fill="currentColor"
+              stroke="none"
+              opacity="0.7"
+            />
+            <path
+              d="M28 10 C24 14 25 19 28 21 C31 18 31 13 28 10 Z"
+              fill="currentColor"
+              stroke="none"
+              opacity="0.7"
+            />
+            <path
+              d="M13 8 C16 3 22 2 26 4 C23 8 18 9 13 8 Z"
+              fill="currentColor"
+              stroke="none"
+              opacity="0.82"
+            />
+            <path
+              d="M8 15 C3 18 2 24 4 28 C8 25 9 20 8 15 Z"
+              fill="currentColor"
+              stroke="none"
+              opacity="0.82"
+            />
+            <circle cx="20" cy="22" r="1.4" fill="currentColor" stroke="none" opacity="0.65" />
+            <circle cx="16" cy="16" r="1" fill="currentColor" stroke="none" opacity="0.55" />
+          </>
+        ) : ornament === 'gothic' ? (
+          <>
+            <path d="M5 33 V12 L12 5 H33" strokeWidth="1.4" opacity="0.8" />
+            <path d="M9 24 V15 L15 9 H24" strokeWidth="1" opacity="0.7" />
+            <path
+              d="M12 5 L16.5 9.5 L12 14 L7.5 9.5 Z"
+              fill="currentColor"
+              stroke="none"
+              opacity="0.82"
+            />
+            <path
+              d="M24 5 L26.5 7.5 L24 10 L21.5 7.5 Z"
+              fill="currentColor"
+              stroke="none"
+              opacity="0.65"
+            />
+            <path
+              d="M5 24 L7.5 26.5 L5 29 L2.5 26.5 Z"
+              fill="currentColor"
+              stroke="none"
+              opacity="0.65"
+            />
+            <path
+              d="M30 18 L32 20 L30 22 L28 20 Z"
+              fill="currentColor"
+              stroke="none"
+              opacity="0.5"
+            />
+          </>
+        ) : (
+          <>
+            <path d="M4 28 V8 Q4 4 8 4 H28" strokeWidth="1.4" />
+            <path d="M8 21 V11 Q8 8 11 8 H21" strokeWidth="0.9" opacity="0.65" />
+            <path d="M4 16 Q10 16 12 10 Q16 10 16 4" strokeWidth="1.1" opacity="0.85" />
+            <circle cx="11" cy="11" r="1.4" fill="currentColor" stroke="none" />
+            <path
+              d="M29 4 L31 2.2 L33 4 L31 5.8 Z"
+              fill="currentColor"
+              stroke="none"
+              opacity="0.7"
+            />
+            <path
+              d="M4 29 L2.2 31 L4 33 L5.8 31 Z"
+              fill="currentColor"
+              stroke="none"
+              opacity="0.7"
+            />
+          </>
+        )}
       </g>
     </svg>
   )
 }
 
-export function LetterCrest({ className = '' }: { className?: string }) {
+export function LetterCrest({
+  ornament = 'winged',
+  className = '',
+}: {
+  ornament?: OrnamentId
+  className?: string
+}) {
   return (
     <svg
       viewBox="0 0 180 34"
@@ -44,23 +148,133 @@ export function LetterCrest({ className = '' }: { className?: string }) {
       xmlns="http://www.w3.org/2000/svg"
     >
       <g fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
-        {/* Left ornamental rule */}
-        <path d="M12 17 H64" strokeWidth="1" opacity="0.5" />
-        <path d="M52 17 Q58 11 64 17 Q58 23 52 17" strokeWidth="1" opacity="0.65" />
-        {/* Right ornamental rule */}
-        <path d="M116 17 H168" strokeWidth="1" opacity="0.5" />
-        <path d="M128 17 Q122 11 116 17 Q122 23 128 17" strokeWidth="1" opacity="0.65" />
-        {/* Winged star crest */}
-        <path d="M84 18 C77 15 71 11 68 6 C74 8 80 12 84 15 Z" fill="currentColor" opacity="0.82" />
-        <path d="M83 21 C77 20 72 17 70 13 C75 14 79 16 83 18 Z" fill="currentColor" opacity="0.65" />
-        <path d="M96 18 C103 15 109 11 112 6 C106 8 100 12 96 15 Z" fill="currentColor" opacity="0.82" />
-        <path d="M97 21 C103 20 108 17 110 13 C105 14 101 16 97 18 Z" fill="currentColor" opacity="0.65" />
-        {/* Center star */}
-        <path
-          d="M90 6 L92.3 14.2 L100 16.5 L92.3 18.8 L90 27 L87.7 18.8 L80 16.5 L87.7 14.2 Z"
-          fill="currentColor"
-          stroke="none"
-        />
+        {ornament === 'celestial' ? (
+          <>
+            <path d="M12 17 H64" strokeWidth="1" strokeDasharray="1 4" opacity="0.55" />
+            <path d="M116 17 H168" strokeWidth="1" strokeDasharray="1 4" opacity="0.55" />
+            <circle cx="70" cy="17" r="1.4" fill="currentColor" stroke="none" opacity="0.7" />
+            <circle cx="110" cy="17" r="1.4" fill="currentColor" stroke="none" opacity="0.7" />
+            <path
+              d="M91 4 A12.5 12.5 0 1 0 100 25 A10 10 0 1 1 91 4 Z"
+              fill="currentColor"
+              stroke="none"
+              opacity="0.86"
+            />
+            <path
+              d="M103 9 L104.7 13.3 L109 15 L104.7 16.7 L103 21 L101.3 16.7 L97 15 L101.3 13.3 Z"
+              fill="currentColor"
+              stroke="none"
+              opacity="0.86"
+            />
+            <circle cx="82" cy="26" r="1" fill="currentColor" stroke="none" opacity="0.6" />
+            <circle cx="75" cy="12" r="0.9" fill="currentColor" stroke="none" opacity="0.5" />
+          </>
+        ) : ornament === 'ivy' ? (
+          <>
+            <path d="M8 17 H58" strokeWidth="1" opacity="0.5" />
+            <path d="M122 17 H172" strokeWidth="1" opacity="0.5" />
+            <path
+              d="M62 17 C66 12 72 12 74 17 C72 22 66 22 62 17 Z"
+              fill="currentColor"
+              stroke="none"
+              opacity="0.65"
+            />
+            <path
+              d="M118 17 C114 12 108 12 106 17 C108 22 114 22 118 17 Z"
+              fill="currentColor"
+              stroke="none"
+              opacity="0.65"
+            />
+            <path
+              d="M90 2 C96 8 96 15 90 20 C84 15 84 8 90 2 Z"
+              fill="currentColor"
+              stroke="none"
+              opacity="0.85"
+            />
+            <path
+              d="M90 20 C81 13 71 14 66 19 C73 24 82 24 90 20 Z"
+              fill="currentColor"
+              stroke="none"
+              opacity="0.78"
+            />
+            <path
+              d="M90 20 C99 13 109 14 114 19 C107 24 98 24 90 20 Z"
+              fill="currentColor"
+              stroke="none"
+              opacity="0.78"
+            />
+            <path
+              d="M90 20 C85 25 80 28 79 32 C85 31 89 27 90 20 Z"
+              fill="currentColor"
+              stroke="none"
+              opacity="0.72"
+            />
+            <path
+              d="M90 20 C95 25 100 28 101 32 C95 31 91 27 90 20 Z"
+              fill="currentColor"
+              stroke="none"
+              opacity="0.72"
+            />
+            <circle cx="90" cy="20" r="2" fill="currentColor" stroke="none" opacity="0.9" />
+            <circle cx="80" cy="17" r="1" fill="currentColor" stroke="none" opacity="0.55" />
+            <circle cx="100" cy="17" r="1" fill="currentColor" stroke="none" opacity="0.55" />
+          </>
+        ) : ornament === 'gothic' ? (
+          <>
+            <path d="M8 17 H64 M116 17 H172" strokeWidth="1" opacity="0.5" />
+            <path
+              d="M55 14 L58 17 L55 20 L52 17 Z M125 14 L128 17 L125 20 L122 17 Z"
+              fill="currentColor"
+              stroke="none"
+              opacity="0.65"
+            />
+            <path
+              d="M90 3 L99 17 L90 31 L81 17 Z"
+              fill="currentColor"
+              stroke="none"
+              opacity="0.85"
+            />
+            <path d="M90 9 L95 17 L90 25 L85 17 Z" strokeWidth="1.1" opacity="0.8" />
+            <path d="M90 3 V31" strokeWidth="0.8" opacity="0.55" />
+            <path d="M70 17 H78 M102 17 H110" strokeWidth="1.3" opacity="0.65" />
+          </>
+        ) : (
+          <>
+            {/* Left ornamental rule */}
+            <path d="M12 17 H64" strokeWidth="1" opacity="0.5" />
+            <path d="M52 17 Q58 11 64 17 Q58 23 52 17" strokeWidth="1" opacity="0.65" />
+            {/* Right ornamental rule */}
+            <path d="M116 17 H168" strokeWidth="1" opacity="0.5" />
+            <path d="M128 17 Q122 11 116 17 Q122 23 128 17" strokeWidth="1" opacity="0.65" />
+            {/* Winged star crest */}
+            <path
+              d="M84 18 C77 15 71 11 68 6 C74 8 80 12 84 15 Z"
+              fill="currentColor"
+              opacity="0.82"
+            />
+            <path
+              d="M83 21 C77 20 72 17 70 13 C75 14 79 16 83 18 Z"
+              fill="currentColor"
+              opacity="0.65"
+            />
+            <path
+              d="M96 18 C103 15 109 11 112 6 C106 8 100 12 96 15 Z"
+              fill="currentColor"
+              opacity="0.82"
+            />
+            <path
+              d="M97 21 C103 20 108 17 110 13 C105 14 101 16 97 18 Z"
+              fill="currentColor"
+              opacity="0.65"
+            />
+            {/* Center star */}
+            <path
+              d="M90 6 L92.3 14.2 L100 16.5 L92.3 18.8 L90 27 L87.7 18.8 L80 16.5 L87.7 14.2 Z"
+              fill="currentColor"
+              stroke="none"
+            />
+          </>
+        )}
       </g>
     </svg>
   )
