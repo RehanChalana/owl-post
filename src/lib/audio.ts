@@ -197,33 +197,27 @@ const HEARTH_ARP = [
 
 const OWLERY_CHIMES = [587.33, 659.25, 880.0, 987.77, 1174.66, 1318.51]
 
-// Owlery Overture: original bright 3/4 celesta waltz with a soaring main-title air
+// Owlery Overture: original E-minor lilting 3/8 celesta waltz (misterioso, dotted lilt)
 const OVERTURE_MELODY = [
-  659.25, 493.88, 587.33, 493.88, 440.0, 493.88,
-  523.25, 440.0, 392.0, 369.99, 392.0, 493.88,
-  659.25, 587.33, 493.88, 523.25, 587.33, 659.25,
-  783.99, 739.99, 659.25, 587.33, 493.88, 587.33,
+  659.25, 0, 493.88,
+  587.33, 0, 493.88,
+  440.0, 0, 392.0,
+  369.99, 0, 0,
+  659.25, 0, 587.33,
+  523.25, 0, 493.88,
+  440.0, 0, 493.88,
+  493.88, 369.99, 0,
 ]
-const OVERTURE_BASS = [
-  164.81, 0, 246.94, 164.81, 0, 246.94,
-  146.83, 0, 220.0, 164.81, 0, 246.94,
-  130.81, 0, 196.0, 146.83, 0, 220.0,
-  164.81, 0, 246.94, 196.0, 0, 293.66,
-]
+const OVERTURE_ROOTS = [164.81, 146.83, 130.81, 123.47, 164.81, 146.83, 130.81, 123.47]
 
-// Hearth Lullaby: original slow music-box lullaby for quiet evenings
+// Hearth Lullaby: original slow F-minor music-box lullaby with sparse held notes
 const LULLABY_MELODY = [
-  440.0, 523.25, 659.25, 587.33, 523.25, 440.0,
-  392.0, 440.0, 523.25, 493.88, 440.0, 329.63,
-  349.23, 440.0, 523.25, 493.88, 440.0, 392.0,
-  349.23, 329.63, 293.66, 329.63, 392.0, 440.0,
+  523.25, 0, 0, 466.16, 0, 0,
+  415.3, 0, 0, 392.0, 0, 0,
+  349.23, 0, 0, 415.3, 0, 0,
+  466.16, 0, 0, 523.25, 0, 0,
 ]
-const LULLABY_BASS = [
-  220.0, 0, 0, 196.0, 0, 0,
-  174.61, 0, 0, 164.81, 0, 0,
-  220.0, 0, 0, 196.0, 0, 0,
-  174.61, 0, 0, 146.83, 0, 0,
-]
+const LULLABY_BASS = [174.61, 138.59, 103.83, 155.56]
 
 function setupAmbientBed(state: EngineState) {
   const { ctx, master, track } = state
@@ -254,8 +248,8 @@ function setupAmbientBed(state: EngineState) {
         : track === 'feast'
           ? [130.81, 196.0]
           : track === 'overture'
-            ? [164.81, 246.94]
-            : [110.0, 164.81]
+            ? [82.41, 123.47]
+            : [87.31, 130.81]
     for (const f of freqs) {
       const osc = ctx.createOscillator()
       osc.type = 'sine'
@@ -316,15 +310,21 @@ function tick(state: EngineState) {
     state.step++
   } else if (state.track === 'overture') {
     const idx = state.step % OVERTURE_MELODY.length
-    playBell(state, OVERTURE_MELODY[idx], 1.9, 0.13, 'celesta')
-    const bass = OVERTURE_BASS[idx]
-    if (bass) playBell(state, bass, 2.2, 0.07, 'harp')
+    const freq = OVERTURE_MELODY[idx]
+    if (freq) playBell(state, freq, 1.15, 0.125, 'celesta')
+    const beat = state.step % 3
+    const root = OVERTURE_ROOTS[Math.floor(state.step / 3) % OVERTURE_ROOTS.length]
+    if (beat === 0) playBell(state, root, 1.8, 0.075, 'harp')
+    else if (beat === 1) playBell(state, root * 1.5, 1.5, 0.035, 'harp')
     state.step++
   } else if (state.track === 'lullaby') {
     const idx = state.step % LULLABY_MELODY.length
-    playBell(state, LULLABY_MELODY[idx], 3.1, 0.11, 'celesta')
-    const bass = LULLABY_BASS[idx]
-    if (bass) playBell(state, bass, 3.6, 0.055, 'harp')
+    const freq = LULLABY_MELODY[idx]
+    if (freq) playBell(state, freq, 2.9, 0.115, 'celesta')
+    if (state.step % 6 === 0) {
+      const root = LULLABY_BASS[Math.floor(state.step / 6) % LULLABY_BASS.length]
+      playBell(state, root, 4.2, 0.07, 'harp')
+    }
     state.step++
   }
 }
@@ -377,8 +377,8 @@ export function startMusic(track: MusicId) {
       feast: 380,
       hearth: 360,
       owlery: 620,
-      overture: 460,
-      lullaby: 780,
+      overture: 320,
+      lullaby: 500,
     }
     const intervalMs = INTERVALS[track] ?? 500
 

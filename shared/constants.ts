@@ -25,11 +25,11 @@ export const HANDWRITING_IDS = [
   'quill',
   'emerald',
   'calligraphy',
-  'arcane',
-  'pinyon',
+  'cursive',
   'memo',
   'scholar',
   'scribble',
+  'abbey',
 ] as const
 export const ENVELOPE_IDS = [
   'parchment',
@@ -38,8 +38,8 @@ export const ENVELOPE_IDS = [
   'royal',
   'kraft',
   'forest',
-  'frost',
-  'rose',
+  'gift',
+  'lilac',
 ] as const
 export const MUSIC_IDS = ['celesta', 'hearth', 'owlery', 'feast', 'overture', 'lullaby', 'none'] as const
 

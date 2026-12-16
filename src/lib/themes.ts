@@ -394,20 +394,12 @@ export const HANDWRITINGS: HandwritingMeta[] = [
     sizeScale: 1.18,
   },
   {
-    id: 'arcane',
-    name: 'Ancient Tome',
-    description: 'Illuminated spellbook hand',
-    fontFamily: '"Uncial Antiqua", Georgia, serif',
+    id: 'cursive',
+    name: 'Vintage Cursive',
+    description: 'Old-fashioned looped hand',
+    fontFamily: '"Cedarville Cursive", cursive',
     sample: 'Dear friend, meet me at dusk…',
-    sizeScale: 0.9,
-  },
-  {
-    id: 'pinyon',
-    name: 'Pensieve Script',
-    description: 'Formal copperplate flourish',
-    fontFamily: '"Pinyon Script", cursive',
-    sample: 'Dear friend, meet me at dusk…',
-    sizeScale: 1.42,
+    sizeScale: 1.16,
   },
   {
     id: 'memo',
@@ -433,6 +425,14 @@ export const HANDWRITINGS: HandwritingMeta[] = [
     fontFamily: '"Homemade Apple", cursive',
     sample: 'Dear friend, meet me at dusk…',
     sizeScale: 0.86,
+  },
+  {
+    id: 'abbey',
+    name: 'Abbey Manuscript',
+    description: 'Ancient monastic book hand',
+    fontFamily: '"Almendra", Georgia, serif',
+    sample: 'Dear friend, meet me at dusk…',
+    sizeScale: 1.06,
   },
 ]
 
@@ -468,14 +468,14 @@ export const ENVELOPES: EnvelopeMeta[] = [
     description: 'Moss-green stock with bronze piping',
   },
   {
-    id: 'frost',
-    name: 'Frosted Gale',
-    description: 'Pale ice-blue paper with silver drift',
+    id: 'gift',
+    name: 'Yuletide Present',
+    description: 'Holly-red wrapper with gold ribbon & bow',
   },
   {
-    id: 'rose',
-    name: 'Rose Petal',
-    description: 'Blush-pink fold with a scalloped rim',
+    id: 'lilac',
+    name: 'Lilac Post',
+    description: 'Soft lavender stock with a plum lining',
   },
 ]
 

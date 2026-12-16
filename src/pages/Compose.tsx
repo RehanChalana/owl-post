@@ -42,6 +42,7 @@ import {
   OWLS,
   SEALS,
   THEMES,
+  envelopeById,
   handwritingById,
   musicById,
   owlById,
@@ -138,6 +139,7 @@ function loadDraft(): Draft | null {
 export default function Compose() {
   const [initialDraft] = useState(loadDraft)
   const [step, setStep] = useState<Step>(0)
+  const [furthestStep, setFurthestStep] = useState<Step>(0)
   const [themeId, setThemeId] = useState<ThemeId>(initialDraft?.themeId ?? NOTE_DEFAULTS.theme)
   const [owlId, setOwlId] = useState<OwlId>(initialDraft?.owlId ?? NOTE_DEFAULTS.owl)
   const [sealId, setSealId] = useState<SealId>(initialDraft?.sealId ?? NOTE_DEFAULTS.seal)
@@ -165,6 +167,7 @@ export default function Compose() {
 
   const theme = themeById(themeId)
   const selectedOwl = owlById(owlId)
+  const selectedEnvelope = envelopeById(envelopeId)
   const selectedSeal = sealById(sealId)
   const selectedHw = handwritingById(handwritingId)
   const selectedMusic = musicById(musicId)
@@ -241,6 +244,11 @@ export default function Compose() {
     recipientName,
     status,
   ])
+
+  function goTo(next: Step) {
+    setStep(next)
+    setFurthestStep((current) => (next > current ? next : current))
+  }
 
   function whisperPrompt() {
     if (!canWhisperPrompt) return
@@ -320,6 +328,7 @@ export default function Compose() {
   function startOver() {
     stopMusic()
     setStep(0)
+    setFurthestStep(0)
     setThemeId(NOTE_DEFAULTS.theme)
     setOwlId(NOTE_DEFAULTS.owl)
     setSealId(NOTE_DEFAULTS.seal)
@@ -341,41 +350,63 @@ export default function Compose() {
     }
   }
 
+  const previewHasPaper = furthestStep >= 2
+  const previewHasEnvelope = furthestStep >= 3
+  const previewHasSeal = furthestStep >= 4
+  const previewHasHandwriting = furthestStep >= 5
+
   const previewAside = (
     <aside className="panel panel-ornate p-5 lg:sticky lg:top-6">
       <CornerFlourish position="tl" className="panel-corner is-tl" />
       <CornerFlourish position="tr" className="panel-corner is-tr" />
-      <h2 className="section-title mt-0">Your stationery so far</h2>
-      <Envelope
-        owl={owlId}
-        seal={sealId}
-        envelope={envelopeId}
-        phase="closed"
-        recipientName={recipientName}
-        className="envelope-sm mx-auto mt-6"
-        compact
-      />
-      <div
-        className="sample-letter mt-6"
-        data-paper={theme.id}
-        style={themeStyle(theme, sealId)}
-      >
-        <p className="sample-to">Dear friend,</p>
-        <p
+      <h2 className="section-title mt-0">Your choices so far</h2>
+      {previewHasEnvelope ? (
+        <Envelope
+          owl={owlId}
+          seal={previewHasSeal ? sealId : null}
+          envelope={envelopeId}
+          phase="closed"
+          recipientName={recipientName}
+          className="envelope-sm mx-auto mt-6"
+          compact
+        />
+      ) : (
+        <Owl pose={owlId} className="preview-owl" />
+      )}
+      {previewHasPaper ? (
+        <div
+          className="sample-letter mt-6"
+          data-paper={theme.id}
           style={{
-            fontFamily: selectedHw.fontFamily,
-            ...(selectedHw.fontStyle ? { fontStyle: selectedHw.fontStyle } : {}),
-            ...(selectedHw.inkColor ? { color: selectedHw.inkColor } : {}),
+            ...themeStyle(theme, sealId),
+            fontFamily: previewHasHandwriting
+              ? selectedHw.fontFamily
+              : theme.vars['--font-letter'],
           }}
         >
-          Meet me by the clocktower when the moon rises. I saved you a treacle tart and a warm seat
-          by the fire.
-        </p>
-        <p className="sample-from">— R</p>
-      </div>
+          <p className="sample-to">Dear friend,</p>
+          <p
+            style={{
+              ...(previewHasHandwriting && selectedHw.fontStyle
+                ? { fontStyle: selectedHw.fontStyle }
+                : {}),
+              ...(previewHasHandwriting && selectedHw.inkColor
+                ? { color: selectedHw.inkColor }
+                : {}),
+            }}
+          >
+            Meet me by the clocktower when the moon rises. I saved you a treacle tart and a warm
+            seat by the fire.
+          </p>
+          <p className="sample-from">— R</p>
+        </div>
+      ) : null}
       <p className="hint mt-4">
-        <strong className="font-semibold text-[color:var(--bg-ink)]">{selectedOwl.name}</strong> ·{' '}
-        {selectedSeal.name} seal · {theme.name}
+        <strong className="font-semibold text-[color:var(--bg-ink)]">{selectedOwl.name}</strong>
+        {previewHasPaper ? ` · ${theme.name}` : ''}
+        {previewHasEnvelope ? ` · ${selectedEnvelope.name}` : ''}
+        {previewHasSeal ? ` · ${selectedSeal.name} seal` : ''}
+        {previewHasHandwriting ? ` · ${selectedHw.name}` : ''}
       </p>
     </aside>
   )
@@ -392,7 +423,7 @@ export default function Compose() {
 
       <main className="mx-auto w-full max-w-5xl px-5 py-8 sm:py-12">
         <header className="mb-8 flex flex-wrap items-center justify-between gap-4">
-          <Link to="/" className="brand" onClick={() => setStep(0)}>
+          <Link to="/" className="brand" onClick={() => goTo(0)}>
             <Owl pose={owlId} className="brand-owl" />
             <span>
               <strong>Owl Post</strong>
@@ -425,7 +456,7 @@ export default function Compose() {
         {step !== 0 && (
           <StepDots
             step={step}
-            onJump={created ? undefined : (next) => setStep(next)}
+            onJump={created ? undefined : (next) => goTo(next)}
           />
         )}
 
@@ -451,7 +482,7 @@ export default function Compose() {
                   secret link — it vanishes after {LIMITS.ttlDays} days. No account, no feed.
                 </p>
                 <div className="mt-6 flex flex-wrap gap-3">
-                  <button type="button" className="btn btn-primary" onClick={() => setStep(1)}>
+                  <button type="button" className="btn btn-primary" onClick={() => goTo(1)}>
                     Send a letter by owl
                   </button>
                   <a className="btn btn-ghost" href="#examples">
@@ -528,7 +559,7 @@ export default function Compose() {
                 ))}
               </div>
               <div className="mt-10 text-center">
-                <button type="button" className="btn btn-primary" onClick={() => setStep(1)}>
+                <button type="button" className="btn btn-primary" onClick={() => goTo(1)}>
                   Send a letter by owl
                 </button>
               </div>
@@ -571,10 +602,10 @@ export default function Compose() {
             </div>
 
             <div className="wizard-nav">
-              <button type="button" className="btn btn-ghost" onClick={() => setStep(0)}>
+              <button type="button" className="btn btn-ghost" onClick={() => goTo(0)}>
                 Back to home
               </button>
-              <button type="button" className="btn btn-primary" onClick={() => setStep(2)}>
+              <button type="button" className="btn btn-primary" onClick={() => goTo(2)}>
                 Next: Atmosphere &amp; paper
               </button>
             </div>
@@ -630,10 +661,10 @@ export default function Compose() {
             </div>
 
             <div className="wizard-nav">
-              <button type="button" className="btn btn-ghost" onClick={() => setStep(1)}>
+              <button type="button" className="btn btn-ghost" onClick={() => goTo(1)}>
                 Back to owl
               </button>
-              <button type="button" className="btn btn-primary" onClick={() => setStep(3)}>
+              <button type="button" className="btn btn-primary" onClick={() => goTo(3)}>
                 Next: Envelope
               </button>
             </div>
@@ -672,10 +703,10 @@ export default function Compose() {
             </div>
 
             <div className="wizard-nav">
-              <button type="button" className="btn btn-ghost" onClick={() => setStep(2)}>
+              <button type="button" className="btn btn-ghost" onClick={() => goTo(2)}>
                 Back to paper
               </button>
-              <button type="button" className="btn btn-primary" onClick={() => setStep(4)}>
+              <button type="button" className="btn btn-primary" onClick={() => goTo(4)}>
                 Next: Wax seal
               </button>
             </div>
@@ -712,10 +743,10 @@ export default function Compose() {
             </div>
 
             <div className="wizard-nav">
-              <button type="button" className="btn btn-ghost" onClick={() => setStep(3)}>
+              <button type="button" className="btn btn-ghost" onClick={() => goTo(3)}>
                 Back to envelope
               </button>
-              <button type="button" className="btn btn-primary" onClick={() => setStep(5)}>
+              <button type="button" className="btn btn-primary" onClick={() => goTo(5)}>
                 Next: Handwriting
               </button>
             </div>
@@ -761,10 +792,10 @@ export default function Compose() {
             </div>
 
             <div className="wizard-nav">
-              <button type="button" className="btn btn-ghost" onClick={() => setStep(4)}>
+              <button type="button" className="btn btn-ghost" onClick={() => goTo(4)}>
                 Back to wax seal
               </button>
-              <button type="button" className="btn btn-primary" onClick={() => setStep(6)}>
+              <button type="button" className="btn btn-primary" onClick={() => goTo(6)}>
                 Next: Write your letter
               </button>
             </div>
@@ -858,7 +889,7 @@ export default function Compose() {
             </div>
 
             <div className="wizard-nav">
-              <button type="button" className="btn btn-ghost" onClick={() => setStep(5)}>
+              <button type="button" className="btn btn-ghost" onClick={() => goTo(5)}>
                 Back to handwriting
               </button>
               {!trimmed ? <span className="hint">Write a few words to seal your letter</span> : <span />}
@@ -866,7 +897,7 @@ export default function Compose() {
                 type="button"
                 className="btn btn-primary"
                 disabled={!trimmed}
-                onClick={() => setStep(7)}
+                onClick={() => goTo(7)}
               >
                 Next: Soundtrack
               </button>
@@ -923,10 +954,10 @@ export default function Compose() {
             </div>
 
             <div className="wizard-nav">
-              <button type="button" className="btn btn-ghost" onClick={() => setStep(6)}>
+              <button type="button" className="btn btn-ghost" onClick={() => goTo(6)}>
                 Back to writing
               </button>
-              <button type="button" className="btn btn-primary" onClick={() => setStep(8)}>
+              <button type="button" className="btn btn-primary" onClick={() => goTo(8)}>
                 Next: Inspect &amp; seal
               </button>
             </div>
@@ -1001,7 +1032,7 @@ export default function Compose() {
                     <button
                       type="button"
                       className="btn btn-ghost mt-3 w-full"
-                      onClick={() => setStep(6)}
+                      onClick={() => goTo(6)}
                     >
                       Back to writing
                     </button>

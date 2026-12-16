@@ -8,7 +8,7 @@ export type EnvelopePhase = 'closed' | 'opening' | 'open'
 type Props = {
   owl: OwlId
   phase: EnvelopePhase
-  seal?: SealId
+  seal?: SealId | null
   envelope?: EnvelopeId
   recipientName?: string | null
   className?: string
@@ -55,7 +55,8 @@ export default function Envelope({
           <span className="envelope-letter-line" />
         </div>
         <div className="envelope-pocket" />
-        {envelope === 'royal' ? <div className="envelope-ribbon" /> : null}
+        {envelope === 'royal' || envelope === 'gift' ? <div className="envelope-ribbon" /> : null}
+        {envelope === 'gift' ? <div className="envelope-bow" /> : null}
         {envelope === 'kraft' ? <div className="envelope-twine" /> : null}
         <div className="envelope-face">
           <OwlPostmark
@@ -71,9 +72,11 @@ export default function Envelope({
           </p>
         </div>
         <div className="envelope-flap" />
-        <div className="envelope-seal">
-          <WaxSeal seal={seal} size={compact ? 'sm' : 'md'} />
-        </div>
+        {seal ? (
+          <div className="envelope-seal">
+            <WaxSeal seal={seal} size={compact ? 'sm' : 'md'} />
+          </div>
+        ) : null}
       </div>
     </div>
   )

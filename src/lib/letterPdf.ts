@@ -77,6 +77,7 @@ export async function downloadLetterPdf(input: LetterPdfInput) {
       maxWidth: 'none',
       borderRadius: '0',
       boxShadow: 'none',
+      filter: 'none',
     },
   })
 
