@@ -3,23 +3,9 @@ import { toCanvas } from 'html-to-image'
 type LetterPdfInput = {
   element: HTMLElement
   paper: string
-  paperEdge: string
 }
 
 const PAGE_W = 595.28
-
-function rgba(hex: string, alpha: number): string {
-  const value = hex.replace('#', '')
-  const full =
-    value.length === 3
-      ? value
-          .split('')
-          .map((char) => char + char)
-          .join('')
-      : value
-  const num = Number.parseInt(full, 16)
-  return `rgba(${(num >> 16) & 255}, ${(num >> 8) & 255}, ${num & 255}, ${alpha})`
-}
 
 function encode(text: string): Uint8Array {
   return new TextEncoder().encode(text)
@@ -83,12 +69,6 @@ export function buildPdfFromJpeg(
 export async function downloadLetterPdf(input: LetterPdfInput) {
   if (document.fonts?.ready) await document.fonts.ready
 
-  const background = [
-    `radial-gradient(125% 95% at 50% 0%, ${rgba(input.paperEdge, 0.5)}, transparent 58%)`,
-    `radial-gradient(100% 100% at 50% 100%, ${rgba(input.paperEdge, 0.65)}, transparent 48%)`,
-    input.paper,
-  ].join(', ')
-
   const capture = await toCanvas(input.element, {
     pixelRatio: 2.5,
     cacheBust: true,
@@ -97,8 +77,6 @@ export async function downloadLetterPdf(input: LetterPdfInput) {
       maxWidth: 'none',
       borderRadius: '0',
       boxShadow: 'none',
-      background,
-      backgroundBlendMode: 'normal',
     },
   })
 

@@ -87,7 +87,6 @@ export default function ViewNote() {
       await downloadLetterPdf({
         element: letter,
         paper: theme.vars['--paper'] ?? '#f7edd6',
-        paperEdge: theme.vars['--paper-edge'] ?? '#ead8b1',
       })
       setPdfState('idle')
     } catch {

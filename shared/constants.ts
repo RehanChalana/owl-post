@@ -8,7 +8,7 @@ export const LIMITS = {
 export const NOTE_ID_LENGTH = 8
 export const NOTE_ID_PATTERN = /^[0-9A-Za-z]{8}$/
 
-export const THEME_IDS = ['midnight', 'parchment', 'snowfall', 'hearth'] as const
+export const THEME_IDS = ['midnight', 'parchment', 'snowfall', 'hearth', 'archive', 'dawn'] as const
 export const OWL_IDS = ['perched', 'flying', 'sleepy', 'happy'] as const
 export const SEAL_IDS = ['crest', 'snitch', 'stag', 'phoenix', 'hallows'] as const
 export const HANDWRITING_IDS = ['quill', 'emerald', 'calligraphy', 'arcane'] as const

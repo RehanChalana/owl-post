@@ -1,49 +1,79 @@
-const LABELS = ['Dress the Owl', 'Ink & Parchment', 'Seal & Dispatch'] as const
+export type WizardStep = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8
+
+const GROUPS = [
+  {
+    label: 'Decorate',
+    steps: [
+      { n: 1, label: 'Owl' },
+      { n: 2, label: 'Paper' },
+      { n: 3, label: 'Envelope' },
+      { n: 4, label: 'Seal' },
+    ],
+  },
+  {
+    label: 'Write',
+    steps: [
+      { n: 5, label: 'Handwriting' },
+      { n: 6, label: 'Letter' },
+      { n: 7, label: 'Soundtrack' },
+    ],
+  },
+  {
+    label: 'Send',
+    steps: [{ n: 8, label: 'Seal & send' }],
+  },
+] as const
 
 type Props = {
-  step: 1 | 2 | 3
-  onJump?: (step: 1 | 2 | 3) => void
+  step: WizardStep
+  onJump?: (step: WizardStep) => void
 }
 
 export default function StepDots({ step, onJump }: Props) {
   return (
-    <ol className="step-dots" aria-label="Progress">
-      {LABELS.map((label, index) => {
-        const number = (index + 1) as 1 | 2 | 3
-        const done = number < step
-        const current = number === step
-        const content = (
-          <>
-            <span
-              className={`step-number ${current ? 'is-current' : ''} ${done ? 'is-done' : ''}`}
-              aria-hidden="true"
-            >
-              {done ? '✦' : number}
-            </span>
-            <span className={`step-label ${current ? 'is-current' : ''} ${done ? 'is-done' : ''}`}>
-              {label}
-              {done ? <span className="sr-only"> (completed)</span> : null}
-            </span>
-          </>
-        )
+    <nav className="step-dots" aria-label="Progress">
+      {GROUPS.map((group) => (
+        <div className="step-group" key={group.label}>
+          <span className="step-group-label">{group.label}</span>
+          <ol className="step-group-list">
+            {group.steps.map((item) => {
+              const done = item.n < step
+              const current = item.n === step
+              const content = (
+                <>
+                  <span
+                    className={`step-number ${current ? 'is-current' : ''} ${done ? 'is-done' : ''}`}
+                    aria-hidden="true"
+                  >
+                    {done ? '✦' : item.n}
+                  </span>
+                  <span className={`step-label ${current ? 'is-current' : ''} ${done ? 'is-done' : ''}`}>
+                    {item.label}
+                    {done ? <span className="sr-only"> (completed)</span> : null}
+                  </span>
+                </>
+              )
 
-        return (
-          <li key={label} aria-current={current ? 'step' : undefined}>
-            {done && onJump ? (
-              <button
-                type="button"
-                className="step-dot-btn"
-                onClick={() => onJump(number)}
-                aria-label={`Go back to ${label}`}
-              >
-                {content}
-              </button>
-            ) : (
-              <span className="step-dot-static">{content}</span>
-            )}
-          </li>
-        )
-      })}
-    </ol>
+              return (
+                <li key={item.n} aria-current={current ? 'step' : undefined}>
+                  {done && onJump ? (
+                    <button
+                      type="button"
+                      className="step-dot-btn"
+                      onClick={() => onJump(item.n)}
+                      aria-label={`Go back to ${item.label}`}
+                    >
+                      {content}
+                    </button>
+                  ) : (
+                    <span className="step-dot-static">{content}</span>
+                  )}
+                </li>
+              )
+            })}
+          </ol>
+        </div>
+      ))}
+    </nav>
   )
 }

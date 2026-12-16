@@ -23,6 +23,7 @@ import Letter from '../components/Letter'
 import { CornerFlourish, OwlPostmark, QuillInkwell } from '../components/Ornaments'
 import Owl from '../components/Owl'
 import StepDots from '../components/StepDots'
+import type { WizardStep } from '../components/StepDots'
 import WaxSeal from '../components/WaxSeal'
 import { createNote } from '../lib/api'
 import type { CreatedNote } from '../lib/api'
@@ -49,7 +50,7 @@ import {
   themeStyle,
 } from '../lib/themes'
 
-type Step = 1 | 2 | 3
+type Step = 0 | WizardStep
 type Status = 'idle' | 'sending' | 'sent'
 
 const DRAFT_KEY = 'owl-post-draft-v2'
@@ -59,6 +60,42 @@ const STARTER_PROMPTS = [
   'A small charm for your week ahead: may your tea stay warm, your pockets stay full of good surprises, and your evenings stay unhurried.',
   'Meet me at dusk where the lantern light meets the cobbles. I have a story that could not wait until morning.',
   'Thank you for being the sort of friend who makes even an ordinary Tuesday feel like a little bit of magic.',
+]
+
+const SAMPLE_LETTERS: {
+  theme: ThemeId
+  handwriting: HandwritingId
+  owl: OwlId
+  recipientName: string
+  senderName: string
+  message: string
+}[] = [
+  {
+    theme: 'midnight',
+    handwriting: 'quill',
+    owl: 'perched',
+    recipientName: 'Mira',
+    senderName: 'Tobias',
+    message: `The lamps along the Astronomy Tower are lit early tonight, and the sky has that deep indigo look that always makes me think of our late evenings on the stairs. I hope this finds you well, with a full teapot and a chair near the fire.
+
+I found your old Charms notes tucked inside a book last week. I laughed at the doodle of the very cross cat in the margin, and then I missed you rather a lot. Come by when the term is done — I will save you the window seat and a slice of whatever has been baked that morning.
+
+Until then, keep warm and write back when you can.
+
+Yours, always,`,
+  },
+  {
+    theme: 'hearth',
+    handwriting: 'calligraphy',
+    owl: 'happy',
+    recipientName: 'Clara',
+    senderName: 'Nora',
+    message: `A proper thank you belongs on good paper, so here is mine at last. The evening you hosted was the warmest thing about an otherwise cold week — the fire, the soup, and your patience with my terrible card tricks.
+
+I have sent a small jar of honey from the market by the orchard, and I promise it is better than my card tricks. I hope it finds a happy place beside your morning toast.
+
+With much affection and a small bow,`,
+  },
 ]
 
 type Draft = {
@@ -100,7 +137,7 @@ function loadDraft(): Draft | null {
 
 export default function Compose() {
   const [initialDraft] = useState(loadDraft)
-  const [step, setStep] = useState<Step>(1)
+  const [step, setStep] = useState<Step>(0)
   const [themeId, setThemeId] = useState<ThemeId>(initialDraft?.themeId ?? NOTE_DEFAULTS.theme)
   const [owlId, setOwlId] = useState<OwlId>(initialDraft?.owlId ?? NOTE_DEFAULTS.owl)
   const [sealId, setSealId] = useState<SealId>(initialDraft?.sealId ?? NOTE_DEFAULTS.seal)
@@ -282,7 +319,7 @@ export default function Compose() {
 
   function startOver() {
     stopMusic()
-    setStep(1)
+    setStep(0)
     setThemeId(NOTE_DEFAULTS.theme)
     setOwlId(NOTE_DEFAULTS.owl)
     setSealId(NOTE_DEFAULTS.seal)
@@ -304,6 +341,44 @@ export default function Compose() {
     }
   }
 
+  const previewAside = (
+    <aside className="panel panel-ornate p-5 lg:sticky lg:top-6">
+      <CornerFlourish position="tl" className="panel-corner is-tl" />
+      <CornerFlourish position="tr" className="panel-corner is-tr" />
+      <h2 className="section-title mt-0">Your stationery so far</h2>
+      <Envelope
+        owl={owlId}
+        seal={sealId}
+        envelope={envelopeId}
+        phase="closed"
+        recipientName={recipientName}
+        className="envelope-sm mx-auto mt-6"
+        compact
+      />
+      <div
+        className="sample-letter mt-6"
+        data-paper={theme.id}
+        style={themeStyle(theme, sealId)}
+      >
+        <p className="sample-to">Dear friend,</p>
+        <p
+          style={{
+            fontFamily: selectedHw.fontFamily,
+            ...(selectedHw.emeraldInk ? { color: 'var(--ink-emerald, #1c5d41)' } : {}),
+          }}
+        >
+          Meet me by the clocktower when the moon rises. I saved you a treacle tart and a warm seat
+          by the fire.
+        </p>
+        <p className="sample-from">— R</p>
+      </div>
+      <p className="hint mt-4">
+        <strong className="font-semibold text-[color:var(--bg-ink)]">{selectedOwl.name}</strong> ·{' '}
+        {selectedSeal.name} seal · {theme.name}
+      </p>
+    </aside>
+  )
+
   return (
     <div className="app-shell" style={themeStyle(theme, sealId)}>
       <div className="ambient-motes" aria-hidden="true">
@@ -316,7 +391,7 @@ export default function Compose() {
 
       <main className="mx-auto w-full max-w-5xl px-5 py-8 sm:py-12">
         <header className="mb-8 flex flex-wrap items-center justify-between gap-4">
-          <Link to="/" className="brand">
+          <Link to="/" className="brand" onClick={() => setStep(0)}>
             <Owl pose={owlId} className="brand-owl" />
             <span>
               <strong>Owl Post</strong>
@@ -346,9 +421,14 @@ export default function Compose() {
           </div>
         </header>
 
-        <StepDots step={step} onJump={created ? undefined : (next) => setStep(next)} />
+        {step !== 0 && (
+          <StepDots
+            step={step}
+            onJump={created ? undefined : (next) => setStep(next)}
+          />
+        )}
 
-        {showRestored && step !== 3 && (
+        {showRestored && step > 0 && step !== 8 && (
           <div className="panel mt-5 flex flex-wrap items-center justify-between gap-3 px-4 py-3" role="status">
             <p className="hint">Your unfinished parchment was kept safe on this desk.</p>
             <button type="button" className="btn btn-ghost btn-sm" onClick={() => setShowRestored(false)}>
@@ -357,21 +437,161 @@ export default function Compose() {
           </div>
         )}
 
+        {step === 0 && (
+          <section className="page-enter mt-8" aria-labelledby="home-title">
+            <div className="home-hero">
+              <div className="home-hero-copy">
+                <p className="home-kicker">Private letters, delivered by owl</p>
+                <h1 id="home-title" className="title" ref={headingRef} tabIndex={-1}>
+                  Write a private letter, sealed in wax and carried by owl.
+                </h1>
+                <p className="subtitle">
+                  Choose an owl courier, a paper, and a wax seal. Write a short letter, then share one
+                  secret link — it vanishes after {LIMITS.ttlDays} days. No account, no feed.
+                </p>
+                <div className="mt-6 flex flex-wrap gap-3">
+                  <button type="button" className="btn btn-primary" onClick={() => setStep(1)}>
+                    Send a letter by owl
+                  </button>
+                  <a className="btn btn-ghost" href="#examples">
+                    Read example letters
+                  </a>
+                </div>
+              </div>
+              <div className="home-hero-art" aria-hidden="true">
+                <Envelope
+                  owl={owlId}
+                  seal={sealId}
+                  envelope={envelopeId}
+                  phase="closed"
+                  className="envelope-sm mx-auto"
+                  compact
+                />
+              </div>
+            </div>
+
+            <ol className="home-steps mt-12">
+              <li>
+                <span className="home-step-number" aria-hidden="true">
+                  1
+                </span>
+                <h2 className="section-title mt-0">Choose your courier</h2>
+                <p className="hint">
+                  Pick an owl, stationery, envelope, and wax seal. The preview updates as you choose.
+                </p>
+              </li>
+              <li>
+                <span className="home-step-number" aria-hidden="true">
+                  2
+                </span>
+                <h2 className="section-title mt-0">Write your letter</h2>
+                <p className="hint">
+                  Up to 1,000 characters in a hand of your choosing, with an optional soundtrack for
+                  when the seal breaks.
+                </p>
+              </li>
+              <li>
+                <span className="home-step-number" aria-hidden="true">
+                  3
+                </span>
+                <h2 className="section-title mt-0">Seal &amp; share</h2>
+                <p className="hint">
+                  Press the wax seal to receive one unlisted link. Your recipient opens the envelope
+                  to read it.
+                </p>
+              </li>
+            </ol>
+
+            <section id="examples" className="mt-12" aria-labelledby="examples-title">
+              <h2 id="examples-title" className="section-title mt-0">
+                Letters from the Owlery
+              </h2>
+              <p className="subtitle">
+                Two finished letters, shown with the paper, handwriting, and courier that carried them.
+              </p>
+              <div className="mt-6 grid gap-8 lg:grid-cols-2">
+                {SAMPLE_LETTERS.map((sample) => (
+                  <figure className="sample-showcase" key={sample.senderName}>
+                    <figcaption className="sample-caption">
+                      {themeById(sample.theme).name} · {handwritingById(sample.handwriting).name} ·
+                      carried by {owlById(sample.owl).name}
+                    </figcaption>
+                    <Letter
+                      message={sample.message}
+                      recipientName={sample.recipientName}
+                      senderName={sample.senderName}
+                      theme={sample.theme}
+                      handwriting={sample.handwriting}
+                    />
+                  </figure>
+                ))}
+              </div>
+              <div className="mt-10 text-center">
+                <button type="button" className="btn btn-primary" onClick={() => setStep(1)}>
+                  Send a letter by owl
+                </button>
+              </div>
+            </section>
+          </section>
+        )}
+
         {step === 1 && (
           <section className="page-enter mt-8" aria-labelledby="step-1-title">
             <h1 id="step-1-title" className="title" ref={headingRef} tabIndex={-1}>
-              Dress your owl, envelope &amp; wax seal
+              Choose your owl courier
             </h1>
             <p className="subtitle">
-              Pick the atmosphere, your owl courier, the envelope fold, and the wax crest that seals it.
-            </p>
-            <p className="hint mt-2">
-              You will receive a secret unlisted link to send anywhere — no sign-in required.
+              Every owl carries your letter in their own way. Pick the companion whose hoot and style
+              you like — they ride along on the envelope and deliver the line when your letter is sent.
             </p>
 
             <div className="mt-6 grid items-start gap-6 lg:grid-cols-[1fr_345px]">
               <div>
-                <h2 className="section-title mt-0">1. Atmosphere &amp; paper</h2>
+                <p className="hint mb-3">Tap an owl to hear their hoot and pick your companion.</p>
+                <div className="grid grid-cols-2 gap-4">
+                  {OWLS.map((option) => (
+                    <button
+                      key={option.id}
+                      type="button"
+                      aria-pressed={option.id === owlId}
+                      onClick={() => handleSelectOwl(option.id)}
+                      className="owl-choice"
+                      style={themeStyle(theme, sealId)}
+                    >
+                      <Owl pose={option.id} className="owl-choice-art" />
+                      <strong className="owl-choice-name">{option.name}</strong>
+                      <span className="owl-choice-pose">{option.species}</span>
+                      <span className="owl-choice-tag">{option.tagline}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+              {previewAside}
+            </div>
+
+            <div className="wizard-nav">
+              <button type="button" className="btn btn-ghost" onClick={() => setStep(0)}>
+                Back to home
+              </button>
+              <button type="button" className="btn btn-primary" onClick={() => setStep(2)}>
+                Next: Atmosphere &amp; paper
+              </button>
+            </div>
+          </section>
+        )}
+
+        {step === 2 && (
+          <section className="page-enter mt-8" aria-labelledby="step-2-title">
+            <h1 id="step-2-title" className="title" ref={headingRef} tabIndex={-1}>
+              Set the atmosphere &amp; paper
+            </h1>
+            <p className="subtitle">
+              Each stationery set styles the room behind your letter and the paper itself — its colour,
+              ink, rules, and frame. Your recipient sees it when the wax seal breaks.
+            </p>
+
+            <div className="mt-6 grid items-start gap-6 lg:grid-cols-[1fr_345px]">
+              <div>
                 <div className="grid gap-4 sm:grid-cols-2">
                   {THEMES.map((option) => (
                     <button
@@ -385,7 +605,7 @@ export default function Compose() {
                       <span className="theme-swatch" aria-hidden="true">
                         <span className="swatch-star swatch-star-1">✦</span>
                         <span className="swatch-star swatch-star-2">✦</span>
-                        <span className="swatch-paper">
+                        <span className="swatch-paper" data-paper={option.id}>
                           <span className="swatch-paper-crest">✦</span>
                           <span className="swatch-line" />
                           <span className="swatch-line is-mid" />
@@ -404,143 +624,164 @@ export default function Compose() {
                     </button>
                   ))}
                 </div>
-
-                <h2 className="section-title">2. Choose your owl courier</h2>
-                <p className="hint mb-3">Tap an owl to hear their hoot and pick your companion.</p>
-                <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-                  {OWLS.map((option) => (
-                    <button
-                      key={option.id}
-                      type="button"
-                      aria-pressed={option.id === owlId}
-                      onClick={() => handleSelectOwl(option.id)}
-                      className="owl-choice"
-                      style={themeStyle(theme, sealId)}
-                    >
-                      <Owl pose={option.id} className="owl-choice-art" />
-                      <strong className="owl-choice-name">{option.name}</strong>
-                      <span className="owl-choice-pose">{option.species}</span>
-                      <span className="owl-choice-tag">{option.tagline}</span>
-                    </button>
-                  ))}
-                </div>
-
-                <h2 className="section-title">3. Envelope style</h2>
-                <div className="grid gap-3 sm:grid-cols-2">
-                  {ENVELOPES.map((option) => (
-                    <button
-                      key={option.id}
-                      type="button"
-                      aria-pressed={option.id === envelopeId}
-                      onClick={() => setEnvelopeId(option.id)}
-                      className="custom-choice"
-                    >
-                      <span className={`mini-env mini-env-${option.id}`} aria-hidden="true" />
-                      <span className="custom-choice-copy">
-                        <strong>{option.name}</strong>
-                        <span>{option.description}</span>
-                      </span>
-                    </button>
-                  ))}
-                </div>
-
-                <h2 className="section-title">4. Wax seal crest</h2>
-                <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
-                  {SEALS.map((option) => (
-                    <button
-                      key={option.id}
-                      type="button"
-                      aria-pressed={option.id === sealId}
-                      onClick={() => setSealId(option.id)}
-                      className="seal-choice"
-                    >
-                      <WaxSeal seal={option.id} size="md" />
-                      <strong>{option.name}</strong>
-                      <span>{option.description}</span>
-                    </button>
-                  ))}
-                </div>
               </div>
-
-              <aside className="panel panel-ornate p-5 lg:sticky lg:top-6">
-                <CornerFlourish position="tl" className="panel-corner is-tl" />
-                <CornerFlourish position="tr" className="panel-corner is-tr" />
-                <h2 className="section-title mt-0">Ready at the Owlery</h2>
-                <Envelope
-                  owl={owlId}
-                  seal={sealId}
-                  envelope={envelopeId}
-                  phase="closed"
-                  recipientName={recipientName}
-                  className="envelope-sm mx-auto mt-6"
-                  compact
-                />
-                <div className="sample-letter mt-6" style={themeStyle(theme, sealId)}>
-                  <p className="sample-to">Dear friend,</p>
-                  <p
-                    style={{
-                      fontFamily: selectedHw.fontFamily,
-                      ...(selectedHw.emeraldInk ? { color: 'var(--ink-emerald, #1c5d41)' } : {}),
-                    }}
-                  >
-                    Meet me by the clocktower when the moon rises. I saved you a treacle tart and a warm
-                    seat by the fire.
-                  </p>
-                  <p className="sample-from">— R</p>
-                </div>
-                <p className="hint mt-4">
-                  <strong className="font-semibold text-[color:var(--bg-ink)]">{selectedOwl.name}</strong> ·{' '}
-                  {selectedSeal.name} seal · {theme.name}
-                </p>
-              </aside>
+              {previewAside}
             </div>
 
             <div className="wizard-nav">
-              <span />
-              <button type="button" className="btn btn-primary" onClick={() => setStep(2)}>
-                Take up your quill
+              <button type="button" className="btn btn-ghost" onClick={() => setStep(1)}>
+                Back to owl
+              </button>
+              <button type="button" className="btn btn-primary" onClick={() => setStep(3)}>
+                Next: Envelope
               </button>
             </div>
           </section>
         )}
 
-        {step === 2 && (
-          <section className="page-enter mt-8" aria-labelledby="step-2-title">
+        {step === 3 && (
+          <section className="page-enter mt-8" aria-labelledby="step-3-title">
+            <h1 id="step-3-title" className="title" ref={headingRef} tabIndex={-1}>
+              Choose the envelope fold
+            </h1>
+            <p className="subtitle">
+              The envelope is the first thing your recipient sees. Each fold brings its own paper, lining,
+              and finishing touch — from Ministry cream to a scarlet Howler.
+            </p>
+
+            <div className="mt-6 grid items-start gap-6 lg:grid-cols-[1fr_345px]">
+              <div className="grid gap-3 sm:grid-cols-2">
+                {ENVELOPES.map((option) => (
+                  <button
+                    key={option.id}
+                    type="button"
+                    aria-pressed={option.id === envelopeId}
+                    onClick={() => setEnvelopeId(option.id)}
+                    className="custom-choice"
+                  >
+                    <span className={`mini-env mini-env-${option.id}`} aria-hidden="true" />
+                    <span className="custom-choice-copy">
+                      <strong>{option.name}</strong>
+                      <span>{option.description}</span>
+                    </span>
+                  </button>
+                ))}
+              </div>
+              {previewAside}
+            </div>
+
+            <div className="wizard-nav">
+              <button type="button" className="btn btn-ghost" onClick={() => setStep(2)}>
+                Back to paper
+              </button>
+              <button type="button" className="btn btn-primary" onClick={() => setStep(4)}>
+                Next: Wax seal
+              </button>
+            </div>
+          </section>
+        )}
+
+        {step === 4 && (
+          <section className="page-enter mt-8" aria-labelledby="step-4-title">
+            <h1 id="step-4-title" className="title" ref={headingRef} tabIndex={-1}>
+              Choose the wax seal crest
+            </h1>
+            <p className="subtitle">
+              A dab of coloured wax and a crest pressed into it. This is the mark your recipient breaks
+              to open the letter — and the splash of colour on the flap.
+            </p>
+
+            <div className="mt-6 grid items-start gap-6 lg:grid-cols-[1fr_345px]">
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+                {SEALS.map((option) => (
+                  <button
+                    key={option.id}
+                    type="button"
+                    aria-pressed={option.id === sealId}
+                    onClick={() => setSealId(option.id)}
+                    className="seal-choice"
+                  >
+                    <WaxSeal seal={option.id} size="md" />
+                    <strong>{option.name}</strong>
+                    <span>{option.description}</span>
+                  </button>
+                ))}
+              </div>
+              {previewAside}
+            </div>
+
+            <div className="wizard-nav">
+              <button type="button" className="btn btn-ghost" onClick={() => setStep(3)}>
+                Back to envelope
+              </button>
+              <button type="button" className="btn btn-primary" onClick={() => setStep(5)}>
+                Next: Handwriting
+              </button>
+            </div>
+          </section>
+        )}
+
+        {step === 5 && (
+          <section className="page-enter mt-8" aria-labelledby="step-5-title">
+            <h1 id="step-5-title" className="title" ref={headingRef} tabIndex={-1}>
+              Choose your quill hand
+            </h1>
+            <p className="subtitle">
+              This sets the lettering on the page itself — a bookish serif, a warm pen, a swirling script,
+              or an illuminated hand. It applies to your whole letter and its signature.
+            </p>
+
+            <div className="mt-6 grid items-start gap-6 lg:grid-cols-[1fr_345px]">
+              <div className="grid gap-3 sm:grid-cols-2">
+                {HANDWRITINGS.map((option) => (
+                  <button
+                    key={option.id}
+                    type="button"
+                    aria-pressed={option.id === handwritingId}
+                    onClick={() => setHandwritingId(option.id)}
+                    className="font-choice"
+                  >
+                    <span
+                      className="font-choice-sample"
+                      style={{
+                        fontFamily: option.fontFamily,
+                        color: option.emeraldInk ? '#4dc48c' : undefined,
+                      }}
+                    >
+                      {option.sample}
+                    </span>
+                    <strong>{option.name}</strong>
+                    <span>{option.description}</span>
+                  </button>
+                ))}
+              </div>
+              {previewAside}
+            </div>
+
+            <div className="wizard-nav">
+              <button type="button" className="btn btn-ghost" onClick={() => setStep(4)}>
+                Back to wax seal
+              </button>
+              <button type="button" className="btn btn-primary" onClick={() => setStep(6)}>
+                Next: Write your letter
+              </button>
+            </div>
+          </section>
+        )}
+
+        {step === 6 && (
+          <section className="page-enter mt-8" aria-labelledby="step-6-title">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div>
-                <h1 id="step-2-title" className="title" ref={headingRef} tabIndex={-1}>
-                  Ink, Handwriting &amp; Soundtrack
+                <h1 id="step-6-title" className="title" ref={headingRef} tabIndex={-1}>
+                  Write your letter
                 </h1>
                 <p className="subtitle">
-                  Choose your quill hand, compose your letter, and set the mood for when the seal breaks.
+                  Set your words in {selectedHw.name} on {theme.name} paper. Line breaks and spacing are
+                  faithfully kept.
                 </p>
               </div>
               <QuillInkwell className="hidden h-20 w-20 sm:block" />
-            </div>
-
-            <h2 className="section-title">Handwriting style</h2>
-            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-              {HANDWRITINGS.map((option) => (
-                <button
-                  key={option.id}
-                  type="button"
-                  aria-pressed={option.id === handwritingId}
-                  onClick={() => setHandwritingId(option.id)}
-                  className="font-choice"
-                >
-                  <span
-                    className="font-choice-sample"
-                    style={{
-                      fontFamily: option.fontFamily,
-                      color: option.emeraldInk ? '#4dc48c' : undefined,
-                    }}
-                  >
-                    {option.sample}
-                  </span>
-                  <strong>{option.name}</strong>
-                  <span>{option.description}</span>
-                </button>
-              ))}
             </div>
 
             <div className="mt-6 grid items-start gap-6 lg:grid-cols-[1.1fr_0.9fr]">
@@ -614,11 +855,34 @@ export default function Compose() {
               </div>
             </div>
 
-            <h2 className="section-title">Enchanted music &amp; ambience</h2>
-            <p className="hint mb-3">
-              Plays automatically when your recipient breaks the wax seal. Tap Listen to preview.
+            <div className="wizard-nav">
+              <button type="button" className="btn btn-ghost" onClick={() => setStep(5)}>
+                Back to handwriting
+              </button>
+              {!trimmed ? <span className="hint">Write a few words to seal your letter</span> : <span />}
+              <button
+                type="button"
+                className="btn btn-primary"
+                disabled={!trimmed}
+                onClick={() => setStep(7)}
+              >
+                Next: Soundtrack
+              </button>
+            </div>
+          </section>
+        )}
+
+        {step === 7 && (
+          <section className="page-enter mt-8" aria-labelledby="step-7-title">
+            <h1 id="step-7-title" className="title" ref={headingRef} tabIndex={-1}>
+              Choose the soundtrack &amp; ambience
+            </h1>
+            <p className="subtitle">
+              Music plays automatically when your recipient breaks the wax seal. Tap Listen to preview —
+              you can stop any preview from the header, and choose Silent Parchment for no sound.
             </p>
-            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+
+            <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {MUSICS.map((option) => {
                 const isSelected = option.id === musicId
                 const isPlaying = playingTrack === option.id
@@ -657,25 +921,19 @@ export default function Compose() {
             </div>
 
             <div className="wizard-nav">
-              <button type="button" className="btn btn-ghost" onClick={() => setStep(1)}>
-                Back to Owlery
+              <button type="button" className="btn btn-ghost" onClick={() => setStep(6)}>
+                Back to writing
               </button>
-              {!trimmed ? <span className="hint">Write a few words to seal your letter</span> : <span />}
-              <button
-                type="button"
-                className="btn btn-primary"
-                disabled={!trimmed}
-                onClick={() => setStep(3)}
-              >
-                Inspect &amp; Seal
+              <button type="button" className="btn btn-primary" onClick={() => setStep(8)}>
+                Next: Inspect &amp; seal
               </button>
             </div>
           </section>
         )}
 
-        {step === 3 && (
-          <section className="page-enter mt-8" aria-labelledby="step-3-title">
-            <h1 id="step-3-title" className="title" ref={headingRef} tabIndex={-1}>
+        {step === 8 && (
+          <section className="page-enter mt-8" aria-labelledby="step-8-title">
+            <h1 id="step-8-title" className="title" ref={headingRef} tabIndex={-1}>
               {created ? 'Wax sealed & dispatched' : 'One last look before sealing'}
             </h1>
             <p className="subtitle">
@@ -741,7 +999,7 @@ export default function Compose() {
                     <button
                       type="button"
                       className="btn btn-ghost mt-3 w-full"
-                      onClick={() => setStep(2)}
+                      onClick={() => setStep(6)}
                     >
                       Back to writing
                     </button>
@@ -795,6 +1053,15 @@ export default function Compose() {
 
         <footer className="site-footer">
           Private Owlery · Unlisted links · No account · Letters vanish after {LIMITS.ttlDays} days.
+          {' '}·{' '}
+          <a
+            className="footer-credit"
+            href="https://github.com/RehanChalana"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Mischief, magic &amp; love by Rehan
+          </a>
         </footer>
       </main>
     </div>

@@ -34,6 +34,7 @@ export default function Letter({
   return (
     <article
       className={`letter ${compact ? 'letter-compact' : ''}`}
+      data-paper={theme}
       style={themeStyle(themeById(theme))}
     >
       <div className="letter-frame" aria-hidden="true">
