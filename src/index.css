@@ -1876,32 +1876,17 @@ textarea {
   background-blend-mode: normal, normal, normal, multiply, normal;
 }
 
-.letter[data-paper='parchment'],
-.sample-letter[data-paper='parchment'] {
-  clip-path: polygon(
-    0 9px,
-    9px 0,
-    calc(100% - 14px) 0,
-    100% 14px,
-    100% 100%,
-    0 100%
-  );
-}
-
-.swatch-paper[data-paper='parchment'] {
-  clip-path: polygon(0 4px, 4px 0, calc(100% - 5px) 0, 100% 5px, 100% 100%, 0 100%);
-}
-
 .letter[data-paper='parchment'] {
-  filter: drop-shadow(0 24px 34px rgba(0, 0, 0, 0.42));
   box-shadow:
+    0 32px 64px -22px rgba(0, 0, 0, 0.58),
     inset 0 0 36px rgba(118, 74, 32, 0.36),
     inset 0 0 0 1px var(--paper-line, #d4be8e);
 }
 
 .sample-letter[data-paper='parchment'] {
-  filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.22));
-  box-shadow: inset 0 0 18px rgba(118, 74, 32, 0.32);
+  box-shadow:
+    0 12px 26px rgba(0, 0, 0, 0.24),
+    inset 0 0 18px rgba(118, 74, 32, 0.32);
 }
 
 .letter[data-paper='parchment'] .letter-frame {
@@ -1935,38 +1920,21 @@ textarea {
   background-blend-mode: normal, normal, normal, normal, normal;
 }
 
-.letter[data-paper='snowfall'],
-.sample-letter[data-paper='snowfall'] {
-  clip-path: polygon(
-    0 0,
-    calc(100% - 15px) 0,
-    100% 15px,
-    100% 100%,
-    15px 100%,
-    0 calc(100% - 15px)
-  );
-}
-
-.swatch-paper[data-paper='snowfall'] {
-  clip-path: polygon(0 0, calc(100% - 5px) 0, 100% 5px, 100% 100%, 5px 100%, 0 calc(100% - 5px));
-}
-
 .letter[data-paper='snowfall'] {
-  border-radius: 0;
-  filter: drop-shadow(0 24px 34px rgba(0, 0, 0, 0.4));
   box-shadow:
+    0 32px 64px -22px rgba(0, 0, 0, 0.58),
     inset 0 0 30px rgba(147, 187, 223, 0.44),
     inset 0 0 0 1px var(--paper-line, #c5d6e6);
 }
 
 .sample-letter[data-paper='snowfall'] {
-  border-radius: 0;
-  filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.2));
-  box-shadow: inset 0 0 16px rgba(147, 187, 223, 0.4);
+  box-shadow:
+    0 12px 26px rgba(0, 0, 0, 0.24),
+    inset 0 0 16px rgba(147, 187, 223, 0.4);
 }
 
 .letter[data-paper='snowfall'] .letter-frame {
-  border: 1px solid color-mix(in srgb, #5b86b5 55%, transparent);
+  border: 4px double color-mix(in srgb, #5b86b5 55%, transparent);
   border-radius: 2px;
 }
 
@@ -2012,45 +1980,17 @@ textarea {
   background-blend-mode: normal, normal, normal, multiply, normal;
 }
 
-.letter[data-paper='archive'],
-.sample-letter[data-paper='archive'] {
-  clip-path: polygon(
-    13px 0,
-    calc(100% - 13px) 0,
-    100% 13px,
-    100% calc(100% - 13px),
-    calc(100% - 13px) 100%,
-    13px 100%,
-    0 calc(100% - 13px),
-    0 13px
-  );
-}
-
-.swatch-paper[data-paper='archive'] {
-  clip-path: polygon(
-    4px 0,
-    calc(100% - 4px) 0,
-    100% 4px,
-    100% calc(100% - 4px),
-    calc(100% - 4px) 100%,
-    4px 100%,
-    0 calc(100% - 4px),
-    0 4px
-  );
-}
-
 .letter[data-paper='archive'] {
-  border-radius: 0;
-  filter: drop-shadow(0 24px 34px rgba(0, 0, 0, 0.42));
   box-shadow:
+    0 32px 64px -22px rgba(0, 0, 0, 0.58),
     inset 0 0 34px rgba(59, 82, 50, 0.38),
     inset 0 0 0 1px var(--paper-line, #a6b182);
 }
 
 .sample-letter[data-paper='archive'] {
-  border-radius: 0;
-  filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.22));
-  box-shadow: inset 0 0 16px rgba(59, 82, 50, 0.34);
+  box-shadow:
+    0 12px 26px rgba(0, 0, 0, 0.24),
+    inset 0 0 16px rgba(59, 82, 50, 0.34);
 }
 
 .letter[data-paper='archive'] .letter-frame {
