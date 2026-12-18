@@ -9,8 +9,10 @@ import { CornerFlourish } from '../components/Ornaments'
 import Owl from '../components/Owl'
 import {
   getPlayingTrack,
+  playArrivalWind,
   playSealBreakSound,
   startMusic,
+  stopArrivalWind,
   stopMusic,
   subscribeAudio,
   toggleMusic,
@@ -70,15 +72,19 @@ export default function ViewNote() {
 
   useEffect(() => {
     if (phase !== 'arriving') return
-    const second = window.setTimeout(() => setArrivalCaption(1), 1100)
-    const third = window.setTimeout(() => setArrivalCaption(2), 2400)
-    const done = window.setTimeout(() => setPhase('closed'), 3500)
+    const track = note?.music ?? NOTE_DEFAULTS.music
+    if (track !== 'none') startMusic(track)
+    playArrivalWind(4600)
+    const second = window.setTimeout(() => setArrivalCaption(1), 2400)
+    const third = window.setTimeout(() => setArrivalCaption(2), 4800)
+    const done = window.setTimeout(() => setPhase('closed'), 7200)
     return () => {
       window.clearTimeout(second)
       window.clearTimeout(third)
       window.clearTimeout(done)
+      stopArrivalWind()
     }
-  }, [phase])
+  }, [phase, note])
 
   useEffect(() => {
     if (phase !== 'opening') return
@@ -151,7 +157,7 @@ export default function ViewNote() {
             </span>
           </Link>
           <div className="flex flex-wrap items-center gap-2">
-            {note && noteMusic !== 'none' && phase !== 'closed' && phase !== 'arriving' ? (
+            {note && noteMusic !== 'none' && phase !== 'arriving' ? (
               <button
                 type="button"
                 className="pill pill-interactive"

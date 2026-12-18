@@ -13,6 +13,23 @@ type EngineState = {
 
 let engine: EngineState | null = null
 const listeners = new Set<() => void>()
+const pendingAudio = new Set<AudioContext>()
+
+function unlockPendingAudio() {
+  for (const ctx of pendingAudio) {
+    if (ctx.state === 'suspended') {
+      void ctx.resume().catch(() => {})
+    } else if (ctx.state === 'closed') {
+      pendingAudio.delete(ctx)
+    }
+  }
+}
+
+if (typeof window !== 'undefined') {
+  window.addEventListener('pointerdown', unlockPendingAudio, { passive: true })
+  window.addEventListener('touchstart', unlockPendingAudio, { passive: true })
+  window.addEventListener('keydown', unlockPendingAudio)
+}
 
 function notify() {
   for (const listener of listeners) listener()
@@ -47,6 +64,10 @@ function createNoiseBuffer(ctx: AudioContext, seconds = 3, brown = true): AudioB
 function getOrCreateContext(track: MusicId): EngineState {
   const Ctx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext
   const ctx = new Ctx()
+  pendingAudio.add(ctx)
+  if (ctx.state === 'suspended') {
+    void ctx.resume().catch(() => {})
+  }
 
   const master = ctx.createGain()
   master.gain.setValueAtTime(0.0001, ctx.currentTime)
@@ -457,6 +478,7 @@ export function stopMusic() {
   if (!engine) return
   const current = engine
   engine = null
+  pendingAudio.delete(current.ctx)
   if (current.timer !== null) {
     window.clearInterval(current.timer)
   }
@@ -525,6 +547,89 @@ export function toggleMusic(track: MusicId) {
     stopMusic()
   } else {
     startMusic(track)
+  }
+}
+
+let windCleanup: (() => void) | null = null
+
+export function stopArrivalWind() {
+  windCleanup?.()
+  windCleanup = null
+}
+
+export function playArrivalWind(durationMs = 4600) {
+  stopArrivalWind()
+  try {
+    const Ctx =
+      window.AudioContext ||
+      (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext
+    const ctx = new Ctx()
+    pendingAudio.add(ctx)
+    if (ctx.state === 'suspended') {
+      void ctx.resume().catch(() => {})
+    }
+    const now = ctx.currentTime
+    const seconds = Math.max(durationMs / 1000, 0.5)
+
+    const src = ctx.createBufferSource()
+    src.buffer = createNoiseBuffer(ctx, seconds + 0.4, true)
+    src.loop = true
+
+    const band = ctx.createBiquadFilter()
+    band.type = 'bandpass'
+    band.frequency.setValueAtTime(420, now)
+    band.frequency.exponentialRampToValueAtTime(980, now + seconds * 0.45)
+    band.frequency.exponentialRampToValueAtTime(520, now + seconds)
+    band.Q.setValueAtTime(0.85, now)
+
+    const air = ctx.createBiquadFilter()
+    air.type = 'lowpass'
+    air.frequency.setValueAtTime(1500, now)
+
+    const gain = ctx.createGain()
+    gain.gain.setValueAtTime(0.0001, now)
+    gain.gain.linearRampToValueAtTime(0.1, now + seconds * 0.3)
+    gain.gain.setValueAtTime(0.115, now + seconds * 0.58)
+    gain.gain.linearRampToValueAtTime(0.08, now + seconds * 0.78)
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + seconds)
+
+    src.connect(band)
+    band.connect(air)
+    air.connect(gain)
+
+    if (typeof ctx.createStereoPanner === 'function') {
+      const panner = ctx.createStereoPanner()
+      panner.pan.setValueAtTime(-0.35, now)
+      panner.pan.linearRampToValueAtTime(0.35, now + seconds)
+      gain.connect(panner)
+      panner.connect(ctx.destination)
+    } else {
+      gain.connect(ctx.destination)
+    }
+
+    src.start(now)
+    src.stop(now + seconds + 0.05)
+
+    const close = () => {
+      if (windCleanup === cleanup) windCleanup = null
+      pendingAudio.delete(ctx)
+      void ctx.close().catch(() => {})
+    }
+    const closeTimer = window.setTimeout(close, durationMs + 250)
+    const cleanup = () => {
+      window.clearTimeout(closeTimer)
+      try {
+        src.stop()
+      } catch {
+        // Source already finished.
+      }
+      pendingAudio.delete(ctx)
+      void ctx.close().catch(() => {})
+      if (windCleanup === cleanup) windCleanup = null
+    }
+    windCleanup = cleanup
+  } catch {
+    // Audio unavailable or blocked.
   }
 }
 

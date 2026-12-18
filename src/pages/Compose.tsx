@@ -1070,7 +1070,7 @@ export default function Compose() {
               Choose the soundtrack &amp; ambience
             </h1>
             <p className="subtitle">
-              Music plays automatically when your recipient breaks the wax seal. Tap Listen to preview —
+              Music begins as your owl arrives and carries through the reveal. Tap Listen to preview —
               you can stop any preview from the header, and choose Silent Parchment for no sound.
             </p>
 
