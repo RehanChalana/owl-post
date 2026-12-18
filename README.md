@@ -7,6 +7,7 @@
 <p align="center">
   <em>A private letter, delivered by owl.</em><br />
   <a href="https://theowlpost.vercel.app">Try it live</a> ·
+  <a href="docs/owl-post-release.mp4">Release video</a> ·
   <a href="#contributing">Contributing</a> ·
   <a href="LICENSE">MIT License</a>
 </p>
