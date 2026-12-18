@@ -1,7 +1,7 @@
 # Owl Post
 
 <p align="center">
-  <img src="public/og.png" alt="Owl Post — an owl carrying a satchel sits beside a wax-sealed envelope under a starry night sky" width="100%" />
+  <img src="public/og.png" alt="Owl Post — an owl perched on a wax-sealed envelope under a starry night sky beside the words: someone wrote you a letter" width="100%" />
 </p>
 
 <p align="center">
