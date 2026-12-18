@@ -294,7 +294,7 @@ export default function Compose() {
     })
     const motionDone = new Promise<void>((resolve) => {
       if (reduced) resolve()
-      else window.setTimeout(resolve, 920)
+      else window.setTimeout(resolve, 1600)
     })
     try {
       const [note] = await Promise.all([notePromise, motionDone])

@@ -2293,7 +2293,7 @@ textarea {
     0 14px 24px -10px rgba(0, 0, 0, 0.5),
     inset 0 0 0 1px var(--paper-line, #d4be8e);
   transform-origin: 50% 100%;
-  animation: dispatch-letter-in 380ms cubic-bezier(0.22, 0.8, 0.2, 1) 40ms both;
+  animation: dispatch-letter-in 560ms cubic-bezier(0.22, 0.8, 0.2, 1) 80ms both;
 }
 
 .dispatch-sheet-text {
@@ -2313,7 +2313,7 @@ textarea {
   z-index: 2;
   width: 210px;
   transform: translateX(-50%);
-  animation: dispatch-carry 420ms cubic-bezier(0.3, 0.7, 0.2, 1) 460ms both;
+  animation: dispatch-carry 620ms cubic-bezier(0.3, 0.7, 0.2, 1) 860ms both;
 }
 
 .dispatch-envelope-wrap .dispatch-envelope {
@@ -2321,7 +2321,7 @@ textarea {
 }
 
 .dispatch-envelope .envelope-owl {
-  animation: dispatch-owl-hop 360ms cubic-bezier(0.22, 0.8, 0.2, 1) 340ms both;
+  animation: dispatch-owl-hop 460ms cubic-bezier(0.22, 0.8, 0.2, 1) 560ms both;
 }
 
 .dispatch-stamp {
@@ -2333,7 +2333,7 @@ textarea {
   place-items: center;
   opacity: 0;
   transform: translate(-50%, -50%);
-  animation: dispatch-stamp-down 240ms cubic-bezier(0.2, 1.35, 0.45, 1) 330ms both;
+  animation: dispatch-stamp-down 300ms cubic-bezier(0.2, 1.35, 0.45, 1) 560ms both;
 }
 
 .dispatch-stamp::after {
@@ -2343,13 +2343,13 @@ textarea {
   border: 1px solid var(--accent, #d4a838);
   border-radius: 50%;
   opacity: 0;
-  animation: dispatch-stamp-ring 480ms ease-out 480ms both;
+  animation: dispatch-stamp-ring 620ms ease-out 760ms both;
 }
 
 .dispatch-wait {
   margin-top: 1rem;
   opacity: 0;
-  animation: dispatch-wait-in 180ms ease 820ms both;
+  animation: dispatch-wait-in 200ms ease 1280ms both;
 }
 
 @keyframes dispatch-letter-in {
