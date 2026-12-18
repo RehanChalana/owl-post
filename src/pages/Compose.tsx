@@ -26,6 +26,7 @@ import PaperPreview from '../components/PaperPreview'
 import StepDots from '../components/StepDots'
 import type { WizardStep } from '../components/StepDots'
 import WaxSeal from '../components/WaxSeal'
+import { DEV_NOTES } from '../../shared/devNotes'
 import { createNote } from '../lib/api'
 import type { CreatedNote } from '../lib/api'
 import {
@@ -582,6 +583,25 @@ export default function Compose() {
                 />
               </div>
             </div>
+
+            {import.meta.env.DEV ? (
+              <section className="dev-notes panel panel-ornate mt-8 p-4" aria-labelledby="dev-notes-title">
+                <h2 id="dev-notes-title" className="section-title mt-0">
+                  Dev test letters
+                </h2>
+                <p className="hint">
+                  Six local letters, one per atmosphere — fresh every time <code>npm run dev</code> starts.
+                </p>
+                <div className="dev-notes-grid mt-3">
+                  {DEV_NOTES.map((note) => (
+                    <Link key={note.id} to={`/m/${note.id}`} className="dev-note-link">
+                      <strong>{themeById(note.theme).name}</strong>
+                      <span>/{note.id}</span>
+                    </Link>
+                  ))}
+                </div>
+              </section>
+            ) : null}
 
             <ol className="home-steps mt-12">
               <li>

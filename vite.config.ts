@@ -1,6 +1,7 @@
 import react from '@vitejs/plugin-react'
 import type { Plugin } from 'vite'
 import { defineConfig } from 'vitest/config'
+import { DEV_NOTES } from './shared/devNotes.ts'
 
 type MockNote = Record<string, unknown> & { id: string; expiresAt: string }
 
@@ -13,25 +14,23 @@ function mockId() {
 function devNotes(): Plugin {
   const expiry = () => new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString()
   const notes = new Map<string, MockNote>()
-  notes.set('demo1234', {
-    id: 'demo1234',
-    message:
-      'Dear friend,\n\nMeet me by the clocktower when the moon rises. I saved you a treacle tart and a warm seat by the fire.',
-    senderName: 'R',
-    recipientName: 'Luna',
-    theme: 'midnight',
-    owl: 'happy',
-    seal: 'crest',
-    handwriting: 'quill',
-    envelope: 'parchment',
-    music: 'celesta',
-    createdAt: new Date().toISOString(),
-    expiresAt: expiry(),
-  })
+  const createdAt = new Date().toISOString()
+  for (const note of DEV_NOTES) {
+    notes.set(note.id, { ...note, createdAt, expiresAt: expiry() })
+  }
 
   return {
     name: 'owl-post-dev-notes',
     configureServer(server) {
+      server.httpServer?.once('listening', () => {
+        const address = server.httpServer?.address()
+        const port = typeof address === 'object' && address ? address.port : 5173
+        const lines = DEV_NOTES.map((note) => `  /m/${note.id}  (${note.theme})`).join('\n')
+        server.config.logger.info(
+          `\n  Owl Post dev letters — one per theme:\n${lines}\n  http://localhost:${port}/m/${DEV_NOTES[0].id}\n`,
+        )
+      })
+
       server.middlewares.use((req, res, next) => {
         if (!req.url?.startsWith('/api/notes')) return next()
         const send = (status: number, body: unknown) => {
