@@ -192,6 +192,313 @@ function serverRenderer() {
   return serverRendererPromise
 }
 
+type PaperStop = { offset: string; color: string; opacity: number }
+type PaperOverlay =
+  | { type: 'linear'; x1: string; y1: string; x2: string; y2: string; stops: PaperStop[] }
+  | { type: 'radial'; cx: string; cy: string; r: string; stops: PaperStop[] }
+
+const PAPER_OVERLAYS: Record<ThemeId, PaperOverlay[]> = {
+  midnight: [
+    {
+      type: 'radial',
+      cx: '50%',
+      cy: '0%',
+      r: '78%',
+      stops: [
+        { offset: '0%', color: '#2a3c7a', opacity: 0.16 },
+        { offset: '72%', color: '#2a3c7a', opacity: 0 },
+      ],
+    },
+    {
+      type: 'radial',
+      cx: '50%',
+      cy: '100%',
+      r: '70%',
+      stops: [
+        { offset: '0%', color: '#18224e', opacity: 0.14 },
+        { offset: '68%', color: '#18224e', opacity: 0 },
+      ],
+    },
+    {
+      type: 'linear',
+      x1: '0%',
+      y1: '0%',
+      x2: '100%',
+      y2: '0%',
+      stops: [
+        { offset: '0%', color: '#d4be8e', opacity: 0.2 },
+        { offset: '5%', color: '#d4be8e', opacity: 0 },
+        { offset: '95%', color: '#d4be8e', opacity: 0 },
+        { offset: '100%', color: '#d4be8e', opacity: 0.2 },
+      ],
+    },
+  ],
+  parchment: [
+    {
+      type: 'linear',
+      x1: '0%',
+      y1: '0%',
+      x2: '100%',
+      y2: '0%',
+      stops: [
+        { offset: '0%', color: '#683e16', opacity: 0.34 },
+        { offset: '7%', color: '#92602a', opacity: 0.12 },
+        { offset: '17%', color: '#92602a', opacity: 0 },
+        { offset: '83%', color: '#92602a', opacity: 0 },
+        { offset: '93%', color: '#92602a', opacity: 0.12 },
+        { offset: '100%', color: '#683e16', opacity: 0.34 },
+      ],
+    },
+    {
+      type: 'linear',
+      x1: '0%',
+      y1: '0%',
+      x2: '0%',
+      y2: '100%',
+      stops: [
+        { offset: '0%', color: '#805222', opacity: 0.18 },
+        { offset: '13%', color: '#805222', opacity: 0 },
+        { offset: '87%', color: '#683e16', opacity: 0 },
+        { offset: '100%', color: '#683e16', opacity: 0.32 },
+      ],
+    },
+    {
+      type: 'radial',
+      cx: '50%',
+      cy: '0%',
+      r: '78%',
+      stops: [
+        { offset: '0%', color: '#be9655', opacity: 0.34 },
+        { offset: '72%', color: '#be9655', opacity: 0 },
+      ],
+    },
+    {
+      type: 'linear',
+      x1: '0%',
+      y1: '0%',
+      x2: '100%',
+      y2: '0%',
+      stops: [
+        { offset: '0%', color: '#764a20', opacity: 0.26 },
+        { offset: '6%', color: '#764a20', opacity: 0 },
+        { offset: '94%', color: '#764a20', opacity: 0 },
+        { offset: '100%', color: '#764a20', opacity: 0.26 },
+      ],
+    },
+    {
+      type: 'linear',
+      x1: '0%',
+      y1: '0%',
+      x2: '0%',
+      y2: '100%',
+      stops: [
+        { offset: '0%', color: '#764a20', opacity: 0.16 },
+        { offset: '7%', color: '#764a20', opacity: 0 },
+        { offset: '93%', color: '#764a20', opacity: 0 },
+        { offset: '100%', color: '#764a20', opacity: 0.24 },
+      ],
+    },
+  ],
+  snowfall: [
+    {
+      type: 'linear',
+      x1: '0%',
+      y1: '0%',
+      x2: '100%',
+      y2: '100%',
+      stops: [
+        { offset: '0%', color: '#ffffff', opacity: 0.95 },
+        { offset: '55%', color: '#ffffff', opacity: 0 },
+      ],
+    },
+    {
+      type: 'linear',
+      x1: '0%',
+      y1: '0%',
+      x2: '100%',
+      y2: '0%',
+      stops: [
+        { offset: '0%', color: '#8cb7dc', opacity: 0.38 },
+        { offset: '8%', color: '#b4d6f0', opacity: 0.14 },
+        { offset: '18%', color: '#b4d6f0', opacity: 0 },
+        { offset: '82%', color: '#b4d6f0', opacity: 0 },
+        { offset: '92%', color: '#b4d6f0', opacity: 0.14 },
+        { offset: '100%', color: '#8cb7dc', opacity: 0.38 },
+      ],
+    },
+    {
+      type: 'linear',
+      x1: '0%',
+      y1: '0%',
+      x2: '0%',
+      y2: '100%',
+      stops: [
+        { offset: '0%', color: '#9ec5e4', opacity: 0.2 },
+        { offset: '13%', color: '#9ec5e4', opacity: 0 },
+        { offset: '87%', color: '#8cb7dc', opacity: 0 },
+        { offset: '100%', color: '#8cb7dc', opacity: 0.34 },
+      ],
+    },
+    {
+      type: 'radial',
+      cx: '15%',
+      cy: '0%',
+      r: '72%',
+      stops: [
+        { offset: '0%', color: '#5892d0', opacity: 0.2 },
+        { offset: '76%', color: '#5892d0', opacity: 0 },
+      ],
+    },
+    {
+      type: 'linear',
+      x1: '0%',
+      y1: '0%',
+      x2: '100%',
+      y2: '0%',
+      stops: [
+        { offset: '0%', color: '#93bbdf', opacity: 0.24 },
+        { offset: '6%', color: '#93bbdf', opacity: 0 },
+        { offset: '94%', color: '#93bbdf', opacity: 0 },
+        { offset: '100%', color: '#93bbdf', opacity: 0.24 },
+      ],
+    },
+  ],
+  hearth: [
+    {
+      type: 'radial',
+      cx: '50%',
+      cy: '0%',
+      r: '76%',
+      stops: [
+        { offset: '0%', color: '#d68442', opacity: 0.22 },
+        { offset: '70%', color: '#d68442', opacity: 0 },
+      ],
+    },
+    {
+      type: 'radial',
+      cx: '50%',
+      cy: '100%',
+      r: '70%',
+      stops: [
+        { offset: '0%', color: '#a04c20', opacity: 0.2 },
+        { offset: '68%', color: '#a04c20', opacity: 0 },
+      ],
+    },
+    {
+      type: 'linear',
+      x1: '0%',
+      y1: '0%',
+      x2: '100%',
+      y2: '0%',
+      stops: [
+        { offset: '0%', color: '#d7b994', opacity: 0.2 },
+        { offset: '5%', color: '#d7b994', opacity: 0 },
+        { offset: '95%', color: '#d7b994', opacity: 0 },
+        { offset: '100%', color: '#d7b994', opacity: 0.2 },
+      ],
+    },
+  ],
+  archive: [
+    {
+      type: 'linear',
+      x1: '0%',
+      y1: '0%',
+      x2: '100%',
+      y2: '0%',
+      stops: [
+        { offset: '0%', color: '#27442b', opacity: 0.34 },
+        { offset: '8%', color: '#4a683e', opacity: 0.12 },
+        { offset: '18%', color: '#4a683e', opacity: 0 },
+        { offset: '82%', color: '#4a683e', opacity: 0 },
+        { offset: '92%', color: '#4a683e', opacity: 0.12 },
+        { offset: '100%', color: '#27442b', opacity: 0.34 },
+      ],
+    },
+    {
+      type: 'linear',
+      x1: '0%',
+      y1: '0%',
+      x2: '0%',
+      y2: '100%',
+      stops: [
+        { offset: '0%', color: '#345234', opacity: 0.18 },
+        { offset: '14%', color: '#345234', opacity: 0 },
+        { offset: '86%', color: '#27442b', opacity: 0 },
+        { offset: '100%', color: '#27442b', opacity: 0.3 },
+      ],
+    },
+    {
+      type: 'radial',
+      cx: '50%',
+      cy: '0%',
+      r: '74%',
+      stops: [
+        { offset: '0%', color: '#546e44', opacity: 0.2 },
+        { offset: '70%', color: '#546e44', opacity: 0 },
+      ],
+    },
+    {
+      type: 'linear',
+      x1: '0%',
+      y1: '0%',
+      x2: '100%',
+      y2: '0%',
+      stops: [
+        { offset: '0%', color: '#3b5232', opacity: 0.24 },
+        { offset: '6%', color: '#3b5232', opacity: 0 },
+        { offset: '94%', color: '#3b5232', opacity: 0 },
+        { offset: '100%', color: '#3b5232', opacity: 0.24 },
+      ],
+    },
+  ],
+  dawn: [
+    {
+      type: 'linear',
+      x1: '10%',
+      y1: '0%',
+      x2: '90%',
+      y2: '100%',
+      stops: [
+        { offset: '0%', color: '#ffd6c6', opacity: 0.55 },
+        { offset: '55%', color: '#ffd6c6', opacity: 0 },
+      ],
+    },
+    {
+      type: 'radial',
+      cx: '82%',
+      cy: '0%',
+      r: '72%',
+      stops: [
+        { offset: '0%', color: '#d696aa', opacity: 0.22 },
+        { offset: '74%', color: '#d696aa', opacity: 0 },
+      ],
+    },
+    {
+      type: 'radial',
+      cx: '10%',
+      cy: '100%',
+      r: '68%',
+      stops: [
+        { offset: '0%', color: '#e6aa82', opacity: 0.2 },
+        { offset: '68%', color: '#e6aa82', opacity: 0 },
+      ],
+    },
+    {
+      type: 'linear',
+      x1: '0%',
+      y1: '0%',
+      x2: '100%',
+      y2: '0%',
+      stops: [
+        { offset: '0%', color: '#d9a8a0', opacity: 0.22 },
+        { offset: '5%', color: '#d9a8a0', opacity: 0 },
+        { offset: '95%', color: '#d9a8a0', opacity: 0 },
+        { offset: '100%', color: '#d9a8a0', opacity: 0.22 },
+      ],
+    },
+  ],
+}
+
 const FRAME_STYLES: Record<
   ThemeId,
   { color: string; opacity: number; innerOpacity: number; radius: number }
@@ -234,7 +541,6 @@ export async function renderLetterToCanvas(
   const hw = handwritingById(options.handwriting)
   const vars = theme.vars
   const paper = vars['--paper'] ?? '#f7edd6'
-  const paperEdge = vars['--paper-edge'] ?? '#ead8b1'
   const ink = vars['--ink'] ?? '#261d15'
   const inkEmerald = vars['--ink-emerald'] ?? '#1c5d41'
   const accent = vars['--accent'] ?? '#d4a838'
@@ -312,22 +618,36 @@ export async function renderLetterToCanvas(
   const postmarkCenterX = left + POSTMARK_SIZE / 2
   const postmarkCenterY = footerTop + POSTMARK_SIZE / 2
 
+  const overlays = PAPER_OVERLAYS[theme.id] ?? []
+  const overlayDefs = overlays
+    .map((layer, index) => {
+      const stops = layer.stops
+        .map(
+          (stop) =>
+            `<stop offset="${stop.offset}" stop-color="${stop.color}" stop-opacity="${stop.opacity}"/>`,
+        )
+        .join('')
+      if (layer.type === 'linear') {
+        return `<linearGradient id="paperLayer${index}" x1="${layer.x1}" y1="${layer.y1}" x2="${layer.x2}" y2="${layer.y2}">${stops}</linearGradient>`
+      }
+      return `<radialGradient id="paperLayer${index}" cx="${layer.cx}" cy="${layer.cy}" r="${layer.r}">${stops}</radialGradient>`
+    })
+    .join('')
+  const overlayRects = overlays
+    .map(
+      (_, index) =>
+        `<rect width="${SHEET_W}" height="${sheetH}" fill="url(#paperLayer${index})"/>`,
+    )
+    .join('')
+
   const backgroundSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="${SHEET_W}" height="${sheetH}" viewBox="0 0 ${SHEET_W} ${sheetH}">
 <defs>
 <clipPath id="sheetClip"><rect width="${SHEET_W}" height="${sheetH}" rx="${sheetRadius}"/></clipPath>
-<radialGradient id="edgeTop" cx="50%" cy="0%" r="82%">
-<stop offset="0%" stop-color="${paperEdge}" stop-opacity="0.4"/>
-<stop offset="64%" stop-color="${paperEdge}" stop-opacity="0"/>
-</radialGradient>
-<radialGradient id="edgeBottom" cx="50%" cy="100%" r="78%">
-<stop offset="0%" stop-color="${paperEdge}" stop-opacity="0.34"/>
-<stop offset="58%" stop-color="${paperEdge}" stop-opacity="0"/>
-</radialGradient>
+${overlayDefs}
 </defs>
 <g clip-path="url(#sheetClip)">
 <rect width="${SHEET_W}" height="${sheetH}" fill="${paper}"/>
-<rect width="${SHEET_W}" height="${sheetH}" fill="url(#edgeTop)"/>
-<rect width="${SHEET_W}" height="${sheetH}" fill="url(#edgeBottom)"/>
+${overlayRects}
 <rect x="10" y="10" width="${SHEET_W - 20}" height="${sheetH - 20}" rx="${frame.radius}" fill="none" stroke="${frame.color}" stroke-opacity="${frame.opacity}" stroke-width="1.2"/>
 <rect x="14" y="14" width="${SHEET_W - 28}" height="${sheetH - 28}" rx="${Math.max(frame.radius - 1, 1)}" fill="none" stroke="${frame.color}" stroke-opacity="${frame.innerOpacity}" stroke-width="1"/>
 ${crestSvg}
