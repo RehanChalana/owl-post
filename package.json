@@ -1,7 +1,14 @@
 {
   "name": "owl-post",
+  "description": "A private letter, delivered by owl.",
   "private": true,
   "version": "0.0.0",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/RehanChalana/owl-post.git"
+  },
+  "homepage": "https://theowlpost.vercel.app",
   "type": "module",
   "scripts": {
     "dev": "vite",
