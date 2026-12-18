@@ -742,50 +742,70 @@ export default function Compose() {
                 Six finished letters, one in every atmosphere, shown with the paper, handwriting, and
                 courier that carried them.
               </p>
-              <div
-                ref={sampleGridRef}
-                className="sample-grid mt-6"
-                role="region"
-                aria-label="Example letters, scroll sideways to read more"
-                tabIndex={0}
-              >
-                {SAMPLE_LETTERS.map((sample) => (
-                  <figure className="sample-showcase" key={sample.senderName}>
-                    <figcaption className="sample-caption">
-                      {themeById(sample.theme).name} · {handwritingById(sample.handwriting).name} ·
-                      carried by {owlById(sample.owl).name}
-                    </figcaption>
-                    <Letter
-                      message={sample.message}
-                      recipientName={sample.recipientName}
-                      senderName={sample.senderName}
-                      theme={sample.theme}
-                      handwriting={sample.handwriting}
-                    />
-                  </figure>
-                ))}
-              </div>
-              <div className="sample-controls">
+              <div className="sample-carousel">
                 <button
                   type="button"
-                  className="sample-arrow"
+                  className="sample-arrow sample-arrow-prev"
                   onClick={() => scrollSamples(-1)}
                   disabled={!sampleCanPrev}
                   aria-label="Previous example letter"
                 >
-                  ‹
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path
+                      d="M14.5 5 L7.5 12 L14.5 19"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
                 </button>
-                <p className="sample-swipe-hint hint">Scroll sideways to read all six letters.</p>
+                <div
+                  ref={sampleGridRef}
+                  className="sample-grid"
+                  role="region"
+                  aria-label="Example letters, scroll sideways to read more"
+                  tabIndex={0}
+                >
+                  {SAMPLE_LETTERS.map((sample) => (
+                    <figure className="sample-showcase" key={sample.senderName}>
+                      <figcaption className="sample-caption">
+                        {themeById(sample.theme).name} · {handwritingById(sample.handwriting).name} ·
+                        carried by {owlById(sample.owl).name}
+                      </figcaption>
+                      <Letter
+                        message={sample.message}
+                        recipientName={sample.recipientName}
+                        senderName={sample.senderName}
+                        theme={sample.theme}
+                        handwriting={sample.handwriting}
+                      />
+                    </figure>
+                  ))}
+                </div>
                 <button
                   type="button"
-                  className="sample-arrow"
+                  className="sample-arrow sample-arrow-next"
                   onClick={() => scrollSamples(1)}
                   disabled={!sampleCanNext}
                   aria-label="Next example letter"
                 >
-                  ›
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path
+                      d="M9.5 5 L16.5 12 L9.5 19"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
                 </button>
               </div>
+              <p className="sample-swipe-hint hint mt-3 text-center">
+                Scroll sideways to read all six letters.
+              </p>
               <div className="home-cta mt-10 text-center">
                 <button type="button" className="btn btn-primary" onClick={() => goTo(1)}>
                   Send a letter by owl
