@@ -383,6 +383,8 @@ textarea {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
+  appearance: none;
+  -webkit-appearance: none;
   border: 1px solid transparent;
   border-radius: 999px;
   padding: 0.78rem 1.4rem;
@@ -393,12 +395,18 @@ textarea {
   transition: transform 150ms ease, opacity 150ms ease, background 150ms ease, box-shadow 150ms ease;
 }
 
+.app-shell button:not(:disabled),
+.app-shell a.btn {
+  cursor: pointer;
+}
+
 .btn-sm {
   padding: 0.45rem 0.95rem;
   font-size: 0.82rem;
 }
 
 .btn:hover {
+  cursor: pointer;
   transform: translateY(-1px);
 }
 
