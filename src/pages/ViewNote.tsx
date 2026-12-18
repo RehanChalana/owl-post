@@ -56,6 +56,8 @@ export default function ViewNote() {
         }
         if (!response.ok) throw new Error('Could not load the letter.')
         const data = (await response.json()) as Note
+        const track = data.music ?? NOTE_DEFAULTS.music
+        if (track !== 'none') startMusic(track)
         setNote(data)
         setState('ready')
         setArrivalCaption(0)
@@ -72,8 +74,6 @@ export default function ViewNote() {
 
   useEffect(() => {
     if (phase !== 'arriving') return
-    const track = note?.music ?? NOTE_DEFAULTS.music
-    if (track !== 'none') startMusic(track)
     playArrivalWind(4600)
     const second = window.setTimeout(() => setArrivalCaption(1), 2400)
     const third = window.setTimeout(() => setArrivalCaption(2), 4800)
@@ -84,7 +84,7 @@ export default function ViewNote() {
       window.clearTimeout(done)
       stopArrivalWind()
     }
-  }, [phase, note])
+  }, [phase])
 
   useEffect(() => {
     if (phase !== 'opening') return
