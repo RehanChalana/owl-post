@@ -1208,7 +1208,7 @@ textarea {
   width: 100%;
   place-items: center;
   align-content: center;
-  padding-top: 1.5rem;
+  padding-top: clamp(5rem, 12vw, 7rem);
 }
 
 .envelope {
@@ -1683,8 +1683,8 @@ textarea {
 .envelope-quote {
   position: absolute;
   z-index: 9;
-  top: -48%;
-  right: 27%;
+  top: -40%;
+  right: 25%;
   max-width: 62%;
   margin: 0;
   border: 2px solid var(--ink, #261d15);
