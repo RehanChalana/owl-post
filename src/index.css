@@ -1611,7 +1611,7 @@ textarea {
   top: -33%;
   right: 1%;
   width: 35%;
-  animation: owl-float 5s ease-in-out infinite;
+  animation: owl-float 2.8s ease-in-out infinite;
   filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.28));
 }
 
@@ -2544,7 +2544,7 @@ textarea {
 
   /* Home / landing on phones */
   .home-hero {
-    gap: 1.35rem;
+    gap: 1rem;
   }
 
   .home-kicker {
@@ -2554,6 +2554,7 @@ textarea {
 
   .home-hero-art {
     max-width: 16rem;
+    padding-top: 2.75rem;
   }
 
   .home-hero-art .envelope-sm {
