@@ -17,6 +17,7 @@ import {
   subscribeAudio,
   toggleMusic,
 } from '../lib/audio'
+import { downloadLetterSvg } from '../lib/letterExport'
 import { downloadLetterPdf } from '../lib/letterPdf'
 import {
   THEME_ARRIVALS,
@@ -38,9 +39,8 @@ export default function ViewNote() {
   const [arrivalCaption, setArrivalCaption] = useState(-1)
   const [attempt, setAttempt] = useState(0)
   const [playingTrack, setPlayingTrack] = useState<MusicId | null>(getPlayingTrack)
-  const [pdfState, setPdfState] = useState<'idle' | 'working' | 'error'>('idle')
+  const [exportState, setExportState] = useState<'idle' | 'pdf' | 'svg' | 'error'>('idle')
   const letterRef = useRef<HTMLDivElement | null>(null)
-  const letterCaptureRef = useRef<HTMLDivElement | null>(null)
 
   useEffect(() => {
     const unsub = subscribeAudio(() => setPlayingTrack(getPlayingTrack()))
@@ -111,18 +111,38 @@ export default function ViewNote() {
     setAttempt((value) => value + 1)
   }
 
+  function letterArtworkOptions() {
+    if (!note) return null
+    return {
+      message: note.message,
+      recipientName: note.recipientName,
+      senderName: note.senderName,
+      theme: note.theme,
+      handwriting: note.handwriting ?? NOTE_DEFAULTS.handwriting,
+    }
+  }
+
   async function downloadPdf() {
-    const letter = letterCaptureRef.current?.querySelector<HTMLElement>('.letter')
-    if (!note || !letter) return
-    setPdfState('working')
+    const options = letterArtworkOptions()
+    if (!options) return
+    setExportState('pdf')
     try {
-      await downloadLetterPdf({
-        element: letter,
-        paper: theme.vars['--paper'] ?? '#f7edd6',
-      })
-      setPdfState('idle')
+      await downloadLetterPdf(options)
+      setExportState('idle')
     } catch {
-      setPdfState('error')
+      setExportState('error')
+    }
+  }
+
+  async function downloadSvg() {
+    const options = letterArtworkOptions()
+    if (!options) return
+    setExportState('svg')
+    try {
+      await downloadLetterSvg(options)
+      setExportState('idle')
+    } catch {
+      setExportState('error')
     }
   }
 
@@ -335,15 +355,13 @@ export default function ViewNote() {
                   compact
                 />
               </div>
-              <div ref={letterCaptureRef}>
-                <Letter
-                  message={note.message}
-                  recipientName={note.recipientName}
-                  senderName={note.senderName}
-                  theme={note.theme}
-                  handwriting={note.handwriting ?? NOTE_DEFAULTS.handwriting}
-                />
-              </div>
+              <Letter
+                message={note.message}
+                recipientName={note.recipientName}
+                senderName={note.senderName}
+                theme={note.theme}
+                handwriting={note.handwriting ?? NOTE_DEFAULTS.handwriting}
+              />
               <p className="hint mt-5 text-center">
                 Delivered by {courier.name} · Vanishes into starlight on{' '}
                 {new Date(note.expiresAt).toLocaleDateString(undefined, {
@@ -353,19 +371,27 @@ export default function ViewNote() {
                 })}
                 .
               </p>
-              {pdfState === 'error' ? (
+              {exportState === 'error' ? (
                 <p className="error mx-auto mt-5 max-w-sm text-center" role="alert">
-                  Could not prepare the PDF. Try again.
+                  Could not prepare the letter file. Try again.
                 </p>
               ) : null}
               <div className="mt-8 flex flex-wrap justify-center gap-3">
                 <button
                   type="button"
                   className="btn btn-primary"
-                  disabled={pdfState === 'working'}
+                  disabled={exportState === 'pdf' || exportState === 'svg'}
                   onClick={downloadPdf}
                 >
-                  {pdfState === 'working' ? 'Preparing PDF…' : 'Download PDF'}
+                  {exportState === 'pdf' ? 'Preparing PDF…' : 'Download PDF'}
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-ghost"
+                  disabled={exportState === 'pdf' || exportState === 'svg'}
+                  onClick={downloadSvg}
+                >
+                  {exportState === 'svg' ? 'Preparing SVG…' : 'Download SVG'}
                 </button>
                 <Link to="/" className="btn btn-ghost">
                   Send an owl back

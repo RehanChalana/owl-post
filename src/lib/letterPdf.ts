@@ -1,9 +1,8 @@
-import { toCanvas } from 'html-to-image'
-
-type LetterPdfInput = {
-  element: HTMLElement
-  paper: string
-}
+import {
+  buildLetterArtwork,
+  renderLetterArtworkToCanvas,
+  type LetterArtworkOptions,
+} from './letterExport'
 
 const PAGE_W = 595.28
 
@@ -66,36 +65,12 @@ export function buildPdfFromJpeg(
   return output
 }
 
-export async function downloadLetterPdf(input: LetterPdfInput) {
-  if (document.fonts?.ready) await document.fonts.ready
-
-  const elementWidth = Math.max(input.element.offsetWidth, 1)
-  const pixelRatio = Math.min(6, Math.max(3, 2480 / elementWidth))
-  const capture = await toCanvas(input.element, {
-    pixelRatio,
-    cacheBust: true,
-    style: {
-      margin: '0',
-      maxWidth: 'none',
-      borderRadius: '0',
-      boxShadow: 'none',
-      filter: 'none',
-    },
-  })
-
-  const page = document.createElement('canvas')
-  page.width = capture.width
-  page.height = capture.height
-  const ctx = page.getContext('2d')
-  if (!ctx) throw new Error('Canvas is unavailable.')
-  ctx.imageSmoothingEnabled = true
-  ctx.imageSmoothingQuality = 'high'
-  ctx.fillStyle = input.paper
-  ctx.fillRect(0, 0, page.width, page.height)
-  ctx.drawImage(capture, 0, 0, page.width, page.height)
+export async function downloadLetterPdf(options: LetterArtworkOptions) {
+  const artwork = await buildLetterArtwork(options)
+  const canvas = await renderLetterArtworkToCanvas(artwork, 2480)
 
   const jpeg = await new Promise<Uint8Array>((resolve, reject) => {
-    page.toBlob(
+    canvas.toBlob(
       (blob) => {
         if (!blob) return reject(new Error('Could not prepare the PDF.'))
         blob
@@ -108,8 +83,8 @@ export async function downloadLetterPdf(input: LetterPdfInput) {
     )
   })
 
-  const pageHeight = Math.round((PAGE_W * capture.height * 100) / capture.width) / 100
-  const pdf = buildPdfFromJpeg(jpeg, capture.width, capture.height, PAGE_W, pageHeight)
+  const pageHeight = Math.round((PAGE_W * artwork.height * 100) / artwork.width) / 100
+  const pdf = buildPdfFromJpeg(jpeg, canvas.width, canvas.height, PAGE_W, pageHeight)
   const url = URL.createObjectURL(new Blob([new Uint8Array(pdf)], { type: 'application/pdf' }))
   const link = document.createElement('a')
   link.href = url
