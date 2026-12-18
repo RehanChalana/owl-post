@@ -26,9 +26,9 @@ function unlockPendingAudio() {
 }
 
 if (typeof window !== 'undefined') {
-  window.addEventListener('pointerdown', unlockPendingAudio, { passive: true })
-  window.addEventListener('touchstart', unlockPendingAudio, { passive: true })
-  window.addEventListener('keydown', unlockPendingAudio)
+  for (const event of ['pointerdown', 'touchstart', 'mousedown', 'click', 'keydown'] as const) {
+    window.addEventListener(event, unlockPendingAudio, { passive: true })
+  }
 }
 
 function notify() {
@@ -478,6 +478,7 @@ export function stopMusic() {
   if (!engine) return
   const current = engine
   engine = null
+  current.ctx.onstatechange = null
   pendingAudio.delete(current.ctx)
   if (current.timer !== null) {
     window.clearInterval(current.timer)
@@ -527,9 +528,18 @@ export function startMusic(track: MusicId) {
       lullaby: 700,
     }
     const intervalMs = INTERVALS[track] ?? 500
+    const startTicking = () => {
+      if (engine !== state || state.timer !== null || state.ctx.state !== 'running') return
+      tick(state)
+      state.timer = window.setInterval(() => tick(state), intervalMs)
+    }
 
-    tick(state)
-    state.timer = window.setInterval(() => tick(state), intervalMs)
+    if (state.ctx.state === 'running') {
+      startTicking()
+    } else {
+      state.ctx.onstatechange = startTicking
+      void state.ctx.resume().then(startTicking).catch(() => {})
+    }
     notify()
   } catch {
     // Web Audio unavailable or blocked
