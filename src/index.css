@@ -2561,10 +2561,13 @@ textarea {
 }
 
 .arrival-ink .arrival-caption {
-  font-family: var(--font-letter, Georgia, serif);
-  font-style: italic;
-  font-size: clamp(1.18rem, 2.4vw, 1.45rem);
-  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.25);
+  color: color-mix(in srgb, var(--bg-ink, #36281c) 88%, #000);
+  font-family: var(--font-display, 'Cinzel', Georgia, serif);
+  font-size: clamp(1.1rem, 2.2vw, 1.34rem);
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: 0.015em;
+  text-shadow: 0 1px 0 rgba(255, 250, 235, 0.35);
 }
 
 .arrival-snow .arrival-caption {
