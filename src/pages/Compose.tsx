@@ -176,6 +176,9 @@ export default function Compose() {
   const selectedMusic = musicById(musicId)
   const trimmed = message.trim()
   const canWhisperPrompt = !trimmed || STARTER_PROMPTS.includes(message)
+  const reducedMotion =
+    typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  const showingDispatch = status === 'sending' && !reducedMotion
   const [expiryLabel] = useState(() =>
     new Date(Date.now() + LIMITS.ttlDays * 24 * 60 * 60 * 1000).toLocaleDateString(undefined, {
       month: 'long',
@@ -274,20 +277,27 @@ export default function Compose() {
   }
 
   async function seal() {
+    if (status === 'sending') return
     setStatus('sending')
     setError('')
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const notePromise = createNote({
+      message,
+      senderName: senderName.trim() || undefined,
+      recipientName: recipientName.trim() || undefined,
+      theme: themeId,
+      owl: owlId,
+      seal: sealId,
+      handwriting: handwritingId,
+      envelope: envelopeId,
+      music: musicId,
+    })
+    const motionDone = new Promise<void>((resolve) => {
+      if (reduced) resolve()
+      else window.setTimeout(resolve, 920)
+    })
     try {
-      const note = await createNote({
-        message,
-        senderName: senderName.trim() || undefined,
-        recipientName: recipientName.trim() || undefined,
-        theme: themeId,
-        owl: owlId,
-        seal: sealId,
-        handwriting: handwritingId,
-        envelope: envelopeId,
-        music: musicId,
-      })
+      const [note] = await Promise.all([notePromise, motionDone])
       if (musicId !== 'none') {
         playSealBreakSound()
       }
@@ -1133,18 +1143,55 @@ export default function Compose() {
         {step === 8 && (
           <section className="page-enter mt-8" aria-labelledby="step-8-title">
             <h1 id="step-8-title" className="title" ref={headingRef} tabIndex={-1}>
-              {created ? 'Wax sealed & dispatched' : 'One last look before sealing'}
+              {created
+                ? 'Wax sealed & dispatched'
+                : showingDispatch
+                  ? 'Sealing your letter…'
+                  : 'One last look before sealing'}
             </h1>
             <p className="subtitle">
               {created
                 ? recipientName.trim()
                   ? `Pass this secret link to ${recipientName.trim()} so ${selectedOwl.name} can deliver it.`
                   : `Pass this secret link along so ${selectedOwl.name} can deliver it.`
-                : recipientName.trim()
-                  ? `Addressed to ${recipientName.trim()}, carried by ${selectedOwl.name}.`
-                  : `Carried by ${selectedOwl.name} in ${theme.name} stationery.`}
+                : showingDispatch
+                  ? `Folding your words into ${theme.name}, pressing your ${selectedSeal.name} seal, and calling ${selectedOwl.name}.`
+                  : recipientName.trim()
+                    ? `Addressed to ${recipientName.trim()}, carried by ${selectedOwl.name}.`
+                    : `Carried by ${selectedOwl.name} in ${theme.name} stationery.`}
             </p>
 
+            {showingDispatch ? (
+              <div className="dispatch-stage" role="status" aria-live="polite">
+                <div className="dispatch-scene" aria-hidden="true">
+                  <div
+                    className="letter dispatch-sheet"
+                    data-paper={themeId}
+                    style={themeStyle(theme, sealId)}
+                  >
+                    <p className="dispatch-sheet-text">
+                      {trimmed.slice(0, 120)}
+                      {trimmed.length > 120 ? '…' : ''}
+                    </p>
+                  </div>
+                  <div className="dispatch-envelope-wrap">
+                    <Envelope
+                      owl={owlId}
+                      seal={null}
+                      envelope={envelopeId}
+                      phase="closed"
+                      recipientName={recipientName.trim() || null}
+                      className="dispatch-envelope"
+                      compact
+                    />
+                    <div className="dispatch-stamp">
+                      <WaxSeal seal={sealId} size="md" />
+                    </div>
+                  </div>
+                </div>
+                <p className="dispatch-wait hint">Sealing your letter…</p>
+              </div>
+            ) : (
             <div className="mt-6 grid gap-6 lg:grid-cols-[1.15fr_0.85fr]">
               <div>
                 <div className="mb-8 mt-6 flex justify-center">
@@ -1247,6 +1294,7 @@ export default function Compose() {
                 )}
               </aside>
             </div>
+            )}
           </section>
         )}
 

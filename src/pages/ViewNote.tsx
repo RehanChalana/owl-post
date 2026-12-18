@@ -66,7 +66,7 @@ export default function ViewNote() {
 
   useEffect(() => {
     if (phase !== 'opening') return
-    const timer = window.setTimeout(() => setPhase('open'), 1050)
+    const timer = window.setTimeout(() => setPhase('open'), 720)
     return () => window.clearTimeout(timer)
   }, [phase])
 
@@ -245,7 +245,7 @@ export default function ViewNote() {
           )}
 
           {state === 'ready' && note && phase === 'open' && (
-            <div className="page-enter w-full outline-none" ref={letterRef} tabIndex={-1}>
+            <div className="letter-reveal w-full outline-none" ref={letterRef} tabIndex={-1}>
               <h2 className="sr-only">Your letter</h2>
               <p className="sr-only" aria-live="polite">
                 Letter opened

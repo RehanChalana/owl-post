@@ -28,6 +28,8 @@ export default function Envelope({
   onOpen,
   compact = false,
 }: Props) {
+  const sealSize = compact ? 'sm' : 'md'
+
   return (
     <div
       className={`envelope envelope-${envelope} ${phase !== 'closed' ? 'is-open' : ''} ${
@@ -47,6 +49,9 @@ export default function Envelope({
           <span className="sparkle sparkle-1">✦</span>
           <span className="sparkle sparkle-2">✦</span>
           <span className="sparkle sparkle-3">✦</span>
+          <span className="sparkle sparkle-4">✦</span>
+          <span className="sparkle sparkle-5">✦</span>
+          <span className="sparkle sparkle-6">✦</span>
         </div>
       )}
 
@@ -57,6 +62,7 @@ export default function Envelope({
           <span className="envelope-letter-line" />
           <span className="envelope-letter-line is-short" />
           <span className="envelope-letter-line" />
+          <span className="envelope-letter-sheen" />
         </div>
         <div className="envelope-pocket" />
         {envelope === 'royal' || envelope === 'gift' ? <div className="envelope-ribbon" /> : null}
@@ -109,7 +115,18 @@ export default function Envelope({
         <div className="envelope-flap" />
         {seal ? (
           <div className="envelope-seal">
-            <WaxSeal seal={seal} size={compact ? 'sm' : 'md'} />
+            {phase === 'opening' ? (
+              <>
+                <span className="seal-half is-left">
+                  <WaxSeal seal={seal} size={sealSize} />
+                </span>
+                <span className="seal-half is-right">
+                  <WaxSeal seal={seal} size={sealSize} />
+                </span>
+              </>
+            ) : (
+              <WaxSeal seal={seal} size={sealSize} />
+            )}
           </div>
         ) : null}
       </div>
