@@ -18,7 +18,14 @@ import {
   toggleMusic,
 } from '../lib/audio'
 import { downloadLetterPdf } from '../lib/letterPdf'
-import { THEME_ARRIVALS, musicById, owlById, themeById, themeStyle } from '../lib/themes'
+import {
+  THEME_ARRIVALS,
+  musicById,
+  owlById,
+  sealById,
+  themeById,
+  themeStyle,
+} from '../lib/themes'
 
 type LoadState = 'loading' | 'ready' | 'missing' | 'error'
 type Phase = 'arriving' | 'closed' | 'opening' | 'open'
@@ -28,7 +35,7 @@ export default function ViewNote() {
   const [state, setState] = useState<LoadState>(id ? 'loading' : 'missing')
   const [note, setNote] = useState<Note | null>(null)
   const [phase, setPhase] = useState<Phase>('closed')
-  const [arrivalCaption, setArrivalCaption] = useState(0)
+  const [arrivalCaption, setArrivalCaption] = useState(-1)
   const [attempt, setAttempt] = useState(0)
   const [playingTrack, setPlayingTrack] = useState<MusicId | null>(getPlayingTrack)
   const [pdfState, setPdfState] = useState<'idle' | 'working' | 'error'>('idle')
@@ -60,7 +67,7 @@ export default function ViewNote() {
         if (track !== 'none') startMusic(track)
         setNote(data)
         setState('ready')
-        setArrivalCaption(0)
+        setArrivalCaption(-1)
         const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
         setPhase(reduced ? 'closed' : 'arriving')
       })
@@ -74,11 +81,13 @@ export default function ViewNote() {
 
   useEffect(() => {
     if (phase !== 'arriving') return
-    playArrivalWind(4600)
-    const second = window.setTimeout(() => setArrivalCaption(1), 2400)
-    const third = window.setTimeout(() => setArrivalCaption(2), 4800)
-    const done = window.setTimeout(() => setPhase('closed'), 7200)
+    playArrivalWind(5600)
+    const first = window.setTimeout(() => setArrivalCaption(0), 500)
+    const second = window.setTimeout(() => setArrivalCaption(1), 3500)
+    const third = window.setTimeout(() => setArrivalCaption(2), 5700)
+    const done = window.setTimeout(() => setPhase('closed'), 7900)
     return () => {
+      window.clearTimeout(first)
       window.clearTimeout(second)
       window.clearTimeout(third)
       window.clearTimeout(done)
@@ -136,6 +145,7 @@ export default function ViewNote() {
   const noteMusic = note?.music ?? NOTE_DEFAULTS.music
   const musicMeta = musicById(noteMusic)
   const arrival = THEME_ARRIVALS[theme.id]
+  const seal = sealById(note?.seal ?? NOTE_DEFAULTS.seal)
 
   return (
     <div className="app-shell" style={themeStyle(theme, note?.seal ?? NOTE_DEFAULTS.seal)}>
@@ -244,7 +254,11 @@ export default function ViewNote() {
                 </div>
               </div>
               <p key={arrivalCaption} className="arrival-caption">
-                {arrival.captions[arrivalCaption].replace('{owl}', courier.name)}
+                {arrivalCaption >= 0
+                  ? arrival.captions[arrivalCaption]
+                      .replace('{owl}', courier.name)
+                      .replace('{wax}', seal.description.toLowerCase())
+                  : '\u00A0'}
               </p>
               <button
                 type="button"

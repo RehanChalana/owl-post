@@ -544,7 +544,7 @@ export const THEME_ARRIVALS: Record<ThemeId, ThemeArrival> = {
     variant: 'stars',
     captions: [
       'Far above the sleeping rooftops, someone wrote you a letter…',
-      'They sealed it in midnight wax and gave it to an owl.',
+      'They sealed it in {wax} and gave it to an owl.',
       "A star winks. Ah — here's {owl} now!",
     ],
   },
@@ -560,7 +560,7 @@ export const THEME_ARRIVALS: Record<ThemeId, ThemeArrival> = {
     variant: 'snow',
     captions: [
       'Beyond frost-laced windows, someone wrote you a letter…',
-      'They bundled it in wax and sent it out into the snow.',
+      'They sealed it in {wax} and sent it out into the snow.',
       "Snowflakes scatter — here's {owl} now!",
     ],
   },
@@ -568,7 +568,7 @@ export const THEME_ARRIVALS: Record<ThemeId, ThemeArrival> = {
     variant: 'embers',
     captions: [
       'Beside a crackling fire, someone wrote you a letter…',
-      'They sealed it warm and handed it to a waiting owl.',
+      'They sealed it in {wax} and handed it to a waiting owl.',
       "An ember pops — here's {owl} now!",
     ],
   },
@@ -584,7 +584,7 @@ export const THEME_ARRIVALS: Record<ThemeId, ThemeArrival> = {
     variant: 'dawn',
     captions: [
       'At first light, someone wrote you a letter…',
-      'They sealed it in rose-gold wax as the sky turned pink.',
+      'They sealed it in {wax} as the sky turned pink.',
       "The morning glows — here's {owl} now!",
     ],
   },
