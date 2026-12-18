@@ -22,6 +22,7 @@ import Envelope from '../components/Envelope'
 import Letter from '../components/Letter'
 import { CornerFlourish, OwlPostmark, QuillInkwell } from '../components/Ornaments'
 import Owl from '../components/Owl'
+import PaperPreview from '../components/PaperPreview'
 import StepDots from '../components/StepDots'
 import type { WizardStep } from '../components/StepDots'
 import WaxSeal from '../components/WaxSeal'
@@ -163,6 +164,7 @@ export default function Compose() {
   const [showRestored, setShowRestored] = useState(
     Boolean(initialDraft?.message.trim() || initialDraft?.senderName.trim()),
   )
+  const [mobilePreviewOpen, setMobilePreviewOpen] = useState(false)
   const headingRef = useRef<HTMLHeadingElement | null>(null)
   const mountedRef = useRef(false)
 
@@ -195,6 +197,7 @@ export default function Compose() {
       mountedRef.current = true
       return
     }
+    setMobilePreviewOpen(false)
     headingRef.current?.focus({ preventScroll: true })
     window.scrollTo({ top: 0 })
   }, [step])
@@ -385,11 +388,16 @@ export default function Compose() {
   const previewHasSeal = sealChosen
   const previewHasHandwriting = furthestStep >= 5
 
-  const previewAside = (
-    <aside className="panel panel-ornate p-5 lg:sticky lg:top-6">
-      <CornerFlourish position="tl" className="panel-corner is-tl" />
-      <CornerFlourish position="tr" className="panel-corner is-tr" />
-      <h2 className="section-title mt-0">Your choices so far</h2>
+  const previewParts = [
+    selectedOwl.name,
+    ...(previewHasPaper ? [theme.name] : []),
+    ...(previewHasEnvelope ? [selectedEnvelope.name] : []),
+    ...(previewHasSeal ? [`${selectedSeal.name} seal`] : []),
+    ...(previewHasHandwriting ? [selectedHw.name] : []),
+  ]
+
+  const renderPreviewDetails = () => (
+    <>
       {previewHasEnvelope ? (
         <Envelope
           owl={owlId}
@@ -397,14 +405,14 @@ export default function Compose() {
           envelope={envelopeId}
           phase="closed"
           recipientName={recipientName}
-          className="envelope-sm mx-auto mt-6"
+          className="envelope-sm mx-auto mt-5 sm:mt-6"
           compact
         />
       ) : (
         <Owl pose={owlId} className="preview-owl" />
       )}
       {previewHasPaper ? (
-        <div className="mt-6">
+        <div className="mt-5 sm:mt-6">
           <Letter
             message={
               'Dear friend,\n\nMeet me by the clocktower when the moon rises. I saved you a treacle tart and a warm seat by the fire.'
@@ -416,14 +424,60 @@ export default function Compose() {
           />
         </div>
       ) : null}
-      <p className="hint mt-4">
-        <strong className="font-semibold text-[color:var(--bg-ink)]">{selectedOwl.name}</strong>
-        {previewHasPaper ? ` · ${theme.name}` : ''}
-        {previewHasEnvelope ? ` · ${selectedEnvelope.name}` : ''}
-        {previewHasSeal ? ` · ${selectedSeal.name} seal` : ''}
-        {previewHasHandwriting ? ` · ${selectedHw.name}` : ''}
-      </p>
+    </>
+  )
+
+  const renderPreviewCaption = () => (
+    <p className="hint mt-4">
+      <strong className="font-semibold text-[color:var(--bg-ink)]">{previewParts[0]}</strong>
+      {previewParts.slice(1).map((part) => ` · ${part}`).join('')}
+    </p>
+  )
+
+  const previewAside = (
+    <aside className="panel panel-ornate hidden p-5 lg:sticky lg:top-6 lg:block">
+      <CornerFlourish position="tl" className="panel-corner is-tl" />
+      <CornerFlourish position="tr" className="panel-corner is-tr" />
+      <h2 className="section-title mt-0">Your choices so far</h2>
+      {renderPreviewDetails()}
+      {renderPreviewCaption()}
     </aside>
+  )
+
+  const mobilePreview = (
+    <div className={`mobile-preview ${mobilePreviewOpen ? 'is-open' : ''}`}>
+      <button
+        type="button"
+        className="mobile-preview-bar"
+        aria-expanded={mobilePreviewOpen}
+        aria-controls="mobile-preview-panel"
+        onClick={() => setMobilePreviewOpen((open) => !open)}
+      >
+        <span
+          className={`mobile-preview-thumb ${previewHasPaper ? '' : 'is-owl-only'}`}
+          aria-hidden="true"
+        >
+          {previewHasPaper ? (
+            <PaperPreview theme={theme} seal={previewHasSeal ? sealId : undefined} />
+          ) : null}
+          <Owl pose={owlId} className="mobile-preview-owl" />
+        </span>
+        <span className="mobile-preview-text">
+          <span className="mobile-preview-label">Live preview</span>
+          <span className="mobile-preview-summary">{previewParts.join(' · ')}</span>
+        </span>
+        <span className="mobile-preview-toggle" aria-hidden="true">
+          {mobilePreviewOpen ? 'Hide' : 'View'}
+        </span>
+      </button>
+      {mobilePreviewOpen ? (
+        <div id="mobile-preview-panel" className="mobile-preview-panel panel panel-ornate p-4">
+          <h2 className="section-title mt-0">Your stationery so far</h2>
+          {renderPreviewDetails()}
+          {renderPreviewCaption()}
+        </div>
+      ) : null}
+    </div>
   )
 
   return (
@@ -483,6 +537,8 @@ export default function Compose() {
             </button>
           </div>
         )}
+
+        {step >= 1 && step <= 5 ? mobilePreview : null}
 
         {step === 0 && (
           <section className="page-enter mt-8" aria-labelledby="home-title">
@@ -617,11 +673,23 @@ export default function Compose() {
             </div>
 
             <div className="wizard-nav">
-              <button type="button" className="btn btn-ghost" onClick={() => goTo(0)}>
-                Back to home
+              <button
+                type="button"
+                className="btn btn-ghost"
+                aria-label="Back to home"
+                onClick={() => goTo(0)}
+              >
+                <span className="sm:hidden">Back</span>
+                <span className="hidden sm:inline">Back to home</span>
               </button>
-              <button type="button" className="btn btn-primary" onClick={() => goTo(2)}>
-                Next: Atmosphere &amp; paper
+              <button
+                type="button"
+                className="btn btn-primary"
+                aria-label="Next: Atmosphere and paper"
+                onClick={() => goTo(2)}
+              >
+                <span className="sm:hidden">Next</span>
+                <span className="hidden sm:inline">Next: Atmosphere &amp; paper</span>
               </button>
             </div>
           </section>
@@ -639,7 +707,7 @@ export default function Compose() {
 
             <div className="mt-6 grid items-start gap-6 lg:grid-cols-[1fr_345px]">
               <div>
-                <div className="grid gap-4 sm:grid-cols-2">
+                <div className="grid grid-cols-2 gap-3 sm:gap-4">
                   {THEMES.map((option) => (
                     <button
                       key={option.id}
@@ -652,13 +720,7 @@ export default function Compose() {
                       <span className="theme-swatch" aria-hidden="true">
                         <span className="swatch-star swatch-star-1">✦</span>
                         <span className="swatch-star swatch-star-2">✦</span>
-                        <span className="swatch-paper" data-paper={option.id}>
-                          <span className="swatch-paper-crest">✦</span>
-                          <span className="swatch-line" />
-                          <span className="swatch-line is-mid" />
-                          <span className="swatch-line is-short" />
-                          <span className="swatch-wax" />
-                        </span>
+                        <PaperPreview theme={option} seal={sealId} />
                         <Owl pose={owlId} className="swatch-owl" />
                       </span>
                       <span className="theme-copy">
@@ -676,11 +738,23 @@ export default function Compose() {
             </div>
 
             <div className="wizard-nav">
-              <button type="button" className="btn btn-ghost" onClick={() => goTo(1)}>
-                Back to owl
+              <button
+                type="button"
+                className="btn btn-ghost"
+                aria-label="Back to owl"
+                onClick={() => goTo(1)}
+              >
+                <span className="sm:hidden">Back</span>
+                <span className="hidden sm:inline">Back to owl</span>
               </button>
-              <button type="button" className="btn btn-primary" onClick={() => goTo(3)}>
-                Next: Envelope
+              <button
+                type="button"
+                className="btn btn-primary"
+                aria-label="Next: Envelope"
+                onClick={() => goTo(3)}
+              >
+                <span className="sm:hidden">Next</span>
+                <span className="hidden sm:inline">Next: Envelope</span>
               </button>
             </div>
           </section>
@@ -697,7 +771,7 @@ export default function Compose() {
             </p>
 
             <div className="mt-6 grid items-start gap-6 lg:grid-cols-[1fr_345px]">
-              <div className="grid gap-3 sm:grid-cols-2">
+              <div className="grid grid-cols-2 gap-3">
                 {ENVELOPES.map((option) => (
                   <button
                     key={option.id}
@@ -718,11 +792,23 @@ export default function Compose() {
             </div>
 
             <div className="wizard-nav">
-              <button type="button" className="btn btn-ghost" onClick={() => goTo(2)}>
-                Back to paper
+              <button
+                type="button"
+                className="btn btn-ghost"
+                aria-label="Back to paper"
+                onClick={() => goTo(2)}
+              >
+                <span className="sm:hidden">Back</span>
+                <span className="hidden sm:inline">Back to paper</span>
               </button>
-              <button type="button" className="btn btn-primary" onClick={() => goTo(4)}>
-                Next: Wax seal
+              <button
+                type="button"
+                className="btn btn-primary"
+                aria-label="Next: Wax seal"
+                onClick={() => goTo(4)}
+              >
+                <span className="sm:hidden">Next</span>
+                <span className="hidden sm:inline">Next: Wax seal</span>
               </button>
             </div>
           </section>
@@ -739,7 +825,7 @@ export default function Compose() {
             </p>
 
             <div className="mt-6 grid items-start gap-6 lg:grid-cols-[1fr_345px]">
-              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+              <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3">
                 {SEALS.map((option) => (
                   <button
                     key={option.id}
@@ -761,18 +847,26 @@ export default function Compose() {
             </div>
 
             <div className="wizard-nav">
-              <button type="button" className="btn btn-ghost" onClick={() => goTo(3)}>
-                Back to envelope
+              <button
+                type="button"
+                className="btn btn-ghost"
+                aria-label="Back to envelope"
+                onClick={() => goTo(3)}
+              >
+                <span className="sm:hidden">Back</span>
+                <span className="hidden sm:inline">Back to envelope</span>
               </button>
               <button
                 type="button"
                 className="btn btn-primary"
+                aria-label="Next: Handwriting"
                 onClick={() => {
                   setSealChosen(true)
                   goTo(5)
                 }}
               >
-                Next: Handwriting
+                <span className="sm:hidden">Next</span>
+                <span className="hidden sm:inline">Next: Handwriting</span>
               </button>
             </div>
           </section>
@@ -789,7 +883,7 @@ export default function Compose() {
             </p>
 
             <div className="mt-6 grid items-start gap-6 lg:grid-cols-[1fr_345px]">
-              <div className="grid gap-3 sm:grid-cols-2">
+              <div className="grid grid-cols-2 gap-3">
                 {HANDWRITINGS.map((option) => (
                   <button
                     key={option.id}
@@ -817,11 +911,23 @@ export default function Compose() {
             </div>
 
             <div className="wizard-nav">
-              <button type="button" className="btn btn-ghost" onClick={() => goTo(4)}>
-                Back to wax seal
+              <button
+                type="button"
+                className="btn btn-ghost"
+                aria-label="Back to wax seal"
+                onClick={() => goTo(4)}
+              >
+                <span className="sm:hidden">Back</span>
+                <span className="hidden sm:inline">Back to wax seal</span>
               </button>
-              <button type="button" className="btn btn-primary" onClick={() => goTo(6)}>
-                Next: Write your letter
+              <button
+                type="button"
+                className="btn btn-primary"
+                aria-label="Next: Write your letter"
+                onClick={() => goTo(6)}
+              >
+                <span className="sm:hidden">Next</span>
+                <span className="hidden sm:inline">Next: Write your letter</span>
               </button>
             </div>
           </section>
@@ -913,18 +1019,33 @@ export default function Compose() {
               </div>
             </div>
 
+            {!trimmed ? (
+              <p className="hint mt-4 sm:hidden">Write a few words to seal your letter</p>
+            ) : null}
             <div className="wizard-nav">
-              <button type="button" className="btn btn-ghost" onClick={() => goTo(5)}>
-                Back to handwriting
+              <button
+                type="button"
+                className="btn btn-ghost"
+                aria-label="Back to handwriting"
+                onClick={() => goTo(5)}
+              >
+                <span className="sm:hidden">Back</span>
+                <span className="hidden sm:inline">Back to handwriting</span>
               </button>
-              {!trimmed ? <span className="hint">Write a few words to seal your letter</span> : <span />}
+              {!trimmed ? (
+                <span className="hint hidden sm:inline">Write a few words to seal your letter</span>
+              ) : (
+                <span className="hidden sm:block" />
+              )}
               <button
                 type="button"
                 className="btn btn-primary"
+                aria-label="Next: Soundtrack"
                 disabled={!trimmed}
                 onClick={() => goTo(7)}
               >
-                Next: Soundtrack
+                <span className="sm:hidden">Next</span>
+                <span className="hidden sm:inline">Next: Soundtrack</span>
               </button>
             </div>
           </section>
@@ -940,7 +1061,7 @@ export default function Compose() {
               you can stop any preview from the header, and choose Silent Parchment for no sound.
             </p>
 
-            <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-6 grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-3">
               {MUSICS.map((option) => {
                 const isSelected = option.id === musicId
                 const isPlaying = playingTrack === option.id
@@ -979,11 +1100,23 @@ export default function Compose() {
             </div>
 
             <div className="wizard-nav">
-              <button type="button" className="btn btn-ghost" onClick={() => goTo(6)}>
-                Back to writing
+              <button
+                type="button"
+                className="btn btn-ghost"
+                aria-label="Back to writing"
+                onClick={() => goTo(6)}
+              >
+                <span className="sm:hidden">Back</span>
+                <span className="hidden sm:inline">Back to writing</span>
               </button>
-              <button type="button" className="btn btn-primary" onClick={() => goTo(8)}>
-                Next: Inspect &amp; seal
+              <button
+                type="button"
+                className="btn btn-primary"
+                aria-label="Next: Inspect and seal"
+                onClick={() => goTo(8)}
+              >
+                <span className="sm:hidden">Next</span>
+                <span className="hidden sm:inline">Next: Inspect &amp; seal</span>
               </button>
             </div>
           </section>
