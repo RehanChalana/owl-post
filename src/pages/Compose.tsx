@@ -1070,30 +1070,35 @@ export default function Compose() {
                     key={option.id}
                     className={`music-card ${isSelected ? 'is-selected' : ''}`}
                   >
+                    <div className="music-card-top">
+                      <span className="music-icon" aria-hidden="true">
+                        {option.id === 'none' ? '◌' : '♫'}
+                      </span>
+                      {option.id !== 'none' ? (
+                        <button
+                          type="button"
+                          className={`music-preview-btn ${isPlaying ? 'is-playing' : ''}`}
+                          aria-label={
+                            isPlaying ? `Stop ${option.name} preview` : `Listen to ${option.name}`
+                          }
+                          onClick={() => {
+                            setMusicId(option.id)
+                            toggleMusic(option.id)
+                          }}
+                        >
+                          {isPlaying ? '■ Stop' : '▶ Listen'}
+                        </button>
+                      ) : null}
+                    </div>
                     <button
                       type="button"
                       aria-pressed={isSelected}
                       onClick={() => handleSelectMusic(option.id)}
                       className="music-select-btn"
                     >
-                      <span className="music-icon" aria-hidden="true">
-                        {option.id === 'none' ? '◌' : '♫'}
-                      </span>
                       <strong>{option.name}</strong>
                       <span>{option.description}</span>
                     </button>
-                    {option.id !== 'none' ? (
-                      <button
-                        type="button"
-                        className={`music-preview-btn ${isPlaying ? 'is-playing' : ''}`}
-                        onClick={() => {
-                          setMusicId(option.id)
-                          toggleMusic(option.id)
-                        }}
-                      >
-                        {isPlaying ? '■ Stop' : '▶ Listen'}
-                      </button>
-                    ) : null}
                   </div>
                 )
               })}
