@@ -1,8 +1,4 @@
-import {
-  buildLetterArtwork,
-  renderLetterArtworkToCanvas,
-  type LetterArtworkOptions,
-} from './letterExport'
+import { renderLetterToCanvas, type LetterExportOptions } from './letterExport'
 
 const PAGE_W = 595.28
 
@@ -65,9 +61,8 @@ export function buildPdfFromJpeg(
   return output
 }
 
-export async function downloadLetterPdf(options: LetterArtworkOptions) {
-  const artwork = await buildLetterArtwork(options)
-  const canvas = await renderLetterArtworkToCanvas(artwork, 2480)
+export async function downloadLetterPdf(options: LetterExportOptions) {
+  const canvas = await renderLetterToCanvas(options, 2480)
 
   const jpeg = await new Promise<Uint8Array>((resolve, reject) => {
     canvas.toBlob(
@@ -83,7 +78,7 @@ export async function downloadLetterPdf(options: LetterArtworkOptions) {
     )
   })
 
-  const pageHeight = Math.round((PAGE_W * artwork.height * 100) / artwork.width) / 100
+  const pageHeight = Math.round((PAGE_W * canvas.height * 100) / canvas.width) / 100
   const pdf = buildPdfFromJpeg(jpeg, canvas.width, canvas.height, PAGE_W, pageHeight)
   const url = URL.createObjectURL(new Blob([new Uint8Array(pdf)], { type: 'application/pdf' }))
   const link = document.createElement('a')

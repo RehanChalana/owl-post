@@ -17,7 +17,7 @@ import {
   subscribeAudio,
   toggleMusic,
 } from '../lib/audio'
-import { downloadLetterSvg } from '../lib/letterExport'
+import { downloadLetterPng } from '../lib/letterExport'
 import { downloadLetterPdf } from '../lib/letterPdf'
 import {
   THEME_ARRIVALS,
@@ -39,7 +39,7 @@ export default function ViewNote() {
   const [arrivalCaption, setArrivalCaption] = useState(-1)
   const [attempt, setAttempt] = useState(0)
   const [playingTrack, setPlayingTrack] = useState<MusicId | null>(getPlayingTrack)
-  const [exportState, setExportState] = useState<'idle' | 'pdf' | 'svg' | 'error'>('idle')
+  const [exportState, setExportState] = useState<'idle' | 'pdf' | 'png' | 'error'>('idle')
   const letterRef = useRef<HTMLDivElement | null>(null)
 
   useEffect(() => {
@@ -134,12 +134,12 @@ export default function ViewNote() {
     }
   }
 
-  async function downloadSvg() {
+  async function downloadPng() {
     const options = letterArtworkOptions()
     if (!options) return
-    setExportState('svg')
+    setExportState('png')
     try {
-      await downloadLetterSvg(options)
+      await downloadLetterPng(options)
       setExportState('idle')
     } catch {
       setExportState('error')
@@ -380,7 +380,7 @@ export default function ViewNote() {
                 <button
                   type="button"
                   className="btn btn-primary"
-                  disabled={exportState === 'pdf' || exportState === 'svg'}
+                  disabled={exportState === 'pdf' || exportState === 'png'}
                   onClick={downloadPdf}
                 >
                   {exportState === 'pdf' ? 'Preparing PDF…' : 'Download PDF'}
@@ -388,10 +388,10 @@ export default function ViewNote() {
                 <button
                   type="button"
                   className="btn btn-ghost"
-                  disabled={exportState === 'pdf' || exportState === 'svg'}
-                  onClick={downloadSvg}
+                  disabled={exportState === 'pdf' || exportState === 'png'}
+                  onClick={downloadPng}
                 >
-                  {exportState === 'svg' ? 'Preparing SVG…' : 'Download SVG'}
+                  {exportState === 'png' ? 'Preparing PNG…' : 'Download PNG'}
                 </button>
                 <Link to="/" className="btn btn-ghost">
                   Send an owl back

@@ -2,19 +2,12 @@ import type { HandwritingId, ThemeId } from '../../shared/constants'
 import { CornerFlourish, LetterCrest, OwlPostmark } from '../components/Ornaments'
 import { handwritingById, themeById } from './themes'
 
-export type LetterArtworkOptions = {
+export type LetterExportOptions = {
   message: string
   recipientName?: string | null
   senderName?: string | null
   theme: ThemeId
   handwriting: HandwritingId
-}
-
-export type LetterArtwork = {
-  svg: string
-  width: number
-  height: number
-  paper: string
 }
 
 const SHEET_W = 672
@@ -36,9 +29,6 @@ type FontFaceInfo = {
   weight: string
   url: string
 }
-
-const fontUrlCache = new Map<string, Promise<string>>()
-const fontCssCache = new Map<string, Promise<string>>()
 
 export function escapeXml(value: string): string {
   return value
@@ -160,47 +150,36 @@ async function loadFontFaces(faces: FontFaceInfo[]) {
   if (document.fonts.ready) await document.fonts.ready
 }
 
-function fetchFontDataUrl(url: string): Promise<string> {
-  const cached = fontUrlCache.get(url)
-  if (cached) return cached
-  const pending = (async () => {
-    const response = await fetch(url)
-    if (!response.ok) throw new Error('Could not load font for export.')
-    const bytes = new Uint8Array(await response.arrayBuffer())
-    let binary = ''
-    const chunk = 0x8000
-    for (let i = 0; i < bytes.length; i += chunk) {
-      binary += String.fromCharCode(...bytes.subarray(i, i + chunk))
-    }
-    const format = url.includes('.woff2') ? 'woff2' : 'woff'
-    return `data:font/${format};base64,${btoa(binary)}`
-  })()
-  fontUrlCache.set(url, pending)
-  return pending
-}
-
-async function buildFontCss(faces: FontFaceInfo[]): Promise<string> {
-  if (!faces.length) return ''
-  const key = faces.map((face) => `${face.family}|${face.style}|${face.weight}|${face.url}`).join('::')
-  const cached = fontCssCache.get(key)
-  if (cached) return cached
-  const pending = (async () => {
-    const rules = await Promise.all(
-      faces.map(async (face) => {
-        try {
-          const absolute = new URL(face.url, document.baseURI).href
-          const dataUrl = await fetchFontDataUrl(absolute)
-          const format = face.url.includes('.woff2') ? 'woff2' : 'woff'
-          return `@font-face{font-family:'${face.family.replace(/'/g, "\\'")}';font-style:${face.style};font-weight:${face.weight};src:url(${dataUrl}) format('${format}');}`
-        } catch {
-          return ''
-        }
-      }),
-    )
-    return rules.filter(Boolean).join('\n')
-  })()
-  fontCssCache.set(key, pending)
-  return pending
+function pickFontFace(
+  faces: FontFaceInfo[],
+  family: string,
+  style: string,
+  weight: number,
+): FontFaceInfo | null {
+  const familyFaces = faces.filter(
+    (face) => face.family.toLowerCase() === family.toLowerCase(),
+  )
+  if (!familyFaces.length) return null
+  const wantItalic = style === 'italic'
+  const styled = familyFaces.filter((face) => (face.style === 'italic') === wantItalic)
+  const candidates = styled.length ? styled : familyFaces
+  const withWeights = candidates
+    .map((face) => ({ face, weight: Number.parseFloat(face.weight) || 400 }))
+    .sort((a, b) => a.weight - b.weight)
+  const exact = withWeights.find((entry) => entry.weight === weight)
+  if (exact) return exact.face
+  if (weight === 400) {
+    const mid = withWeights.find((entry) => entry.weight === 500)
+    if (mid) return mid.face
+    const above = withWeights.find((entry) => entry.weight > 400)
+    if (above) return above.face
+    return withWeights[withWeights.length - 1]?.face ?? null
+  }
+  return (
+    withWeights.find((entry) => entry.weight > weight)?.face ??
+    withWeights[withWeights.length - 1]?.face ??
+    null
+  )
 }
 
 function addSvgRootAttrs(markup: string, attrs: string): string {
@@ -225,7 +204,32 @@ const FRAME_STYLES: Record<
   dawn: { color: '#c97f8f', opacity: 0.55, innerOpacity: 0.55, radius: 10 },
 }
 
-export async function buildLetterArtwork(options: LetterArtworkOptions): Promise<LetterArtwork> {
+async function loadSvgImage(svg: string): Promise<HTMLImageElement> {
+  const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml;charset=utf-8' }))
+  try {
+    const image = new Image()
+    await new Promise<void>((resolve, reject) => {
+      image.onload = () => resolve()
+      image.onerror = () => reject(new Error('Could not render the letter artwork.'))
+      image.src = url
+    })
+    if (typeof image.decode === 'function') {
+      try {
+        await image.decode()
+      } catch {
+        // Some browsers reject decode on SVG images after load.
+      }
+    }
+    return image
+  } finally {
+    URL.revokeObjectURL(url)
+  }
+}
+
+export async function renderLetterToCanvas(
+  options: LetterExportOptions,
+  targetWidth = 2480,
+): Promise<HTMLCanvasElement> {
   const theme = themeById(options.theme)
   const hw = handwritingById(options.handwriting)
   const vars = theme.vars
@@ -242,18 +246,20 @@ export async function buildLetterArtwork(options: LetterArtworkOptions): Promise
   const displayFamily = unquote(primaryFamily(fontDisplay))
   const signFamily = unquote(primaryFamily(fontSign))
   const bodyFamily = unquote(primaryFamily(hw.fontFamily))
-  const neededFamilies = new Set([displayFamily, signFamily, bodyFamily])
-  const faces = collectFontFaces(neededFamilies)
-  await loadFontFaces(faces)
-  const fontCss = await buildFontCss(faces)
+  const faces = collectFontFaces(new Set([displayFamily, signFamily, bodyFamily]))
+  const signFace = pickFontFace(faces, signFamily, 'normal', 600)
+  const bodyFace = pickFontFace(faces, bodyFamily, hw.fontStyle ?? 'normal', 400)
+  await loadFontFaces([signFace, bodyFace].filter((face): face is FontFaceInfo => Boolean(face)))
 
+  const signWeight = signFace ? Number.parseFloat(signFace.weight) || 600 : 600
+  const bodyWeight = bodyFace ? Number.parseFloat(bodyFace.weight) || 400 : 400
   const bodyFontSize = BODY_FONT_SIZE * (hw.sizeScale ?? 1)
   const bodyLineHeight = bodyFontSize * BODY_LINE_HEIGHT
+  const bodyFontSpec = `${hw.fontStyle ?? 'normal'} ${bodyWeight} ${bodyFontSize}px ${primaryFamily(hw.fontFamily)}`
+
   const measureCanvas = document.createElement('canvas')
   const measureCtx = measureCanvas.getContext('2d')
-  if (measureCtx) {
-    measureCtx.font = `${hw.fontStyle ?? 'normal'} 400 ${bodyFontSize}px ${primaryFamily(hw.fontFamily)}`
-  }
+  if (measureCtx) measureCtx.font = bodyFontSpec
   const measure = (text: string) =>
     measureCtx ? measureCtx.measureText(text).width : text.length * bodyFontSize * 0.5
   const lines = wrapTextLines(options.message.trim(), CONTENT_W, measure)
@@ -301,29 +307,12 @@ export async function buildLetterArtwork(options: LetterArtworkOptions): Promise
   )
 
   const frame = FRAME_STYLES[theme.id] ?? FRAME_STYLES.midnight
-  const textCommon = 'font-weight="400"'
-  const bodyFill = hw.inkColor ?? ink
-  const bodyFontFamily = escapeXml(hw.fontFamily)
-  const bodyText = lines
-    .map((line, index) => {
-      if (!line) return ''
-      const baseline =
-        bodyTop +
-        index * bodyLineHeight +
-        (bodyLineHeight - bodyFontSize) / 2 +
-        bodyFontSize * 0.78
-      return `<text x="${left}" y="${round(baseline)}" font-family="${bodyFontFamily}" font-size="${round(bodyFontSize)}" ${textCommon}${hw.fontStyle ? ` font-style="${hw.fontStyle}"` : ''} fill="${bodyFill}" xml:space="preserve">${escapeXml(line)}</text>`
-    })
-    .filter(Boolean)
-    .join('\n')
-
   const footerBottom = footerTop + footerH
   const signatureBaseline = footerBottom - 4
   const postmarkCenterX = left + POSTMARK_SIZE / 2
   const postmarkCenterY = footerTop + POSTMARK_SIZE / 2
 
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${SHEET_W}" height="${sheetH}" viewBox="0 0 ${SHEET_W} ${sheetH}" role="img">
-<title>Owl Post letter</title>
+  const backgroundSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="${SHEET_W}" height="${sheetH}" viewBox="0 0 ${SHEET_W} ${sheetH}">
 <defs>
 <clipPath id="sheetClip"><rect width="${SHEET_W}" height="${sheetH}" rx="${sheetRadius}"/></clipPath>
 <radialGradient id="edgeTop" cx="50%" cy="0%" r="82%">
@@ -334,9 +323,6 @@ export async function buildLetterArtwork(options: LetterArtworkOptions): Promise
 <stop offset="0%" stop-color="${paperEdge}" stop-opacity="0.34"/>
 <stop offset="58%" stop-color="${paperEdge}" stop-opacity="0"/>
 </radialGradient>
-<style><![CDATA[
-${fontCss}
-]]></style>
 </defs>
 <g clip-path="url(#sheetClip)">
 <rect width="${SHEET_W}" height="${sheetH}" fill="${paper}"/>
@@ -349,60 +335,65 @@ ${cornerSvg('tl', 12, 12)}
 ${cornerSvg('tr', SHEET_W - 12 - CORNER_SIZE, 12)}
 ${cornerSvg('bl', 12, sheetH - 12 - CORNER_SIZE)}
 ${cornerSvg('br', SHEET_W - 12 - CORNER_SIZE, sheetH - 12 - CORNER_SIZE)}
-${recipient ? `<text x="${left}" y="${round(recipientY)}" font-family="${escapeXml(fontSign)}" font-size="${RECIPIENT_FONT_SIZE}" font-weight="600" fill="${inkEmerald}">${escapeXml(`To ${recipient},`)}</text>` : ''}
-${bodyText}
 <g opacity="0.52" transform="rotate(-11 ${round(postmarkCenterX)} ${round(postmarkCenterY)})">${postmarkSvg}</g>
-${sender ? `<text x="${SHEET_W - left}" y="${round(signatureBaseline)}" font-family="${escapeXml(fontSign)}" font-size="${SIGNATURE_FONT_SIZE}" font-weight="600" text-anchor="end" fill="${inkEmerald}">${escapeXml(`— ${sender}`)}</text>` : ''}
 </g>
 </svg>`
 
-  return { svg, width: SHEET_W, height: sheetH, paper }
-}
+  const backgroundImage = await loadSvgImage(backgroundSvg)
+  const scale = targetWidth / SHEET_W
+  const canvas = document.createElement('canvas')
+  canvas.width = Math.round(SHEET_W * scale)
+  canvas.height = Math.round(sheetH * scale)
+  const ctx = canvas.getContext('2d')
+  if (!ctx) throw new Error('Canvas is unavailable.')
+  ctx.imageSmoothingEnabled = true
+  ctx.imageSmoothingQuality = 'high'
+  ctx.fillStyle = paper
+  ctx.fillRect(0, 0, canvas.width, canvas.height)
+  ctx.drawImage(backgroundImage, 0, 0, canvas.width, canvas.height)
 
-export async function renderLetterArtworkToCanvas(
-  artwork: LetterArtwork,
-  targetWidth = 2480,
-): Promise<HTMLCanvasElement> {
-  const url = URL.createObjectURL(new Blob([artwork.svg], { type: 'image/svg+xml;charset=utf-8' }))
-  try {
-    const image = new Image()
-    await new Promise<void>((resolve, reject) => {
-      image.onload = () => resolve()
-      image.onerror = () => reject(new Error('Could not render the letter SVG.'))
-      image.src = url
-    })
-    if (typeof image.decode === 'function') {
-      try {
-        await image.decode()
-      } catch {
-        // Some browsers reject decode on SVG images after load.
-      }
-    }
-    const scale = targetWidth / artwork.width
-    const canvas = document.createElement('canvas')
-    canvas.width = Math.round(artwork.width * scale)
-    canvas.height = Math.round(artwork.height * scale)
-    const ctx = canvas.getContext('2d')
-    if (!ctx) throw new Error('Canvas is unavailable.')
-    ctx.imageSmoothingEnabled = true
-    ctx.imageSmoothingQuality = 'high'
-    ctx.fillStyle = artwork.paper
-    ctx.fillRect(0, 0, canvas.width, canvas.height)
-    ctx.drawImage(image, 0, 0, canvas.width, canvas.height)
-    return canvas
-  } finally {
-    URL.revokeObjectURL(url)
+  ctx.save()
+  ctx.scale(scale, scale)
+  ctx.textBaseline = 'alphabetic'
+
+  if (recipient) {
+    ctx.font = `600 ${RECIPIENT_FONT_SIZE}px ${primaryFamily(fontSign)}`
+    ctx.fillStyle = inkEmerald
+    ctx.fillText(`To ${recipient},`, left, recipientY)
   }
+
+  ctx.font = bodyFontSpec
+  ctx.fillStyle = hw.inkColor ?? ink
+  lines.forEach((line, index) => {
+    if (!line) return
+    const baseline =
+      bodyTop +
+      index * bodyLineHeight +
+      (bodyLineHeight - bodyFontSize) / 2 +
+      bodyFontSize * 0.78
+    ctx.fillText(line, left, baseline)
+  })
+
+  if (sender) {
+    ctx.font = `${signWeight} ${SIGNATURE_FONT_SIZE}px ${primaryFamily(fontSign)}`
+    ctx.fillStyle = inkEmerald
+    ctx.textAlign = 'right'
+    ctx.fillText(`— ${sender}`, SHEET_W - left, signatureBaseline)
+    ctx.textAlign = 'left'
+  }
+
+  ctx.restore()
+  return canvas
 }
 
-export async function downloadLetterSvg(options: LetterArtworkOptions): Promise<void> {
-  const artwork = await buildLetterArtwork(options)
-  const url = URL.createObjectURL(
-    new Blob([artwork.svg], { type: 'image/svg+xml;charset=utf-8' }),
-  )
+export async function downloadLetterPng(options: LetterExportOptions): Promise<void> {
+  const canvas = await renderLetterToCanvas(options, 2480)
+  const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/png'))
+  if (!blob) throw new Error('Could not prepare the PNG.')
+  const url = URL.createObjectURL(blob)
   const link = document.createElement('a')
   link.href = url
-  link.download = 'owl-post-letter.svg'
+  link.download = 'owl-post-letter.png'
   document.body.appendChild(link)
   link.click()
   link.remove()
