@@ -88,6 +88,30 @@ Until then, keep warm and write back when you can.
 Yours, always,`,
   },
   {
+    theme: 'parchment',
+    handwriting: 'emerald',
+    owl: 'sleepy',
+    recipientName: 'Master Finch',
+    senderName: 'Elias',
+    message: `The library was quiet enough to hear the candles breathe this evening. I found the volume you mentioned — the one with the creaking spine and the map folded in the back — and left it on your desk beside the inkwell.
+
+Do take your time with it. Some books prefer to be read slowly, and this one has waited a great while for a careful reader.
+
+Yours in ink,`,
+  },
+  {
+    theme: 'snowfall',
+    handwriting: 'cursive',
+    owl: 'flying',
+    recipientName: 'Lena',
+    senderName: 'Wren',
+    message: `The first proper snow came down over Hogsmeade last night and turned every lantern into a little gold blur. I thought of your laugh before I thought of my own cold fingers.
+
+I saved you the seat by the frosted window at the tea shop, and a slice of spice cake besides. Come by before the snow settles; the walk is worth it.
+
+Keep warm,`,
+  },
+  {
     theme: 'hearth',
     handwriting: 'calligraphy',
     owl: 'happy',
@@ -98,6 +122,30 @@ Yours, always,`,
 I have sent a small jar of honey from the market by the orchard, and I promise it is better than my card tricks. I hope it finds a happy place beside your morning toast.
 
 With much affection and a small bow,`,
+  },
+  {
+    theme: 'archive',
+    handwriting: 'abbey',
+    owl: 'perched',
+    recipientName: 'Keeper',
+    senderName: 'Alastair',
+    message: `The oldest shelf has been whispering again. I found a ledger bound in moss-green cloth, its pages warm as if someone had only just closed it.
+
+The entry you wanted is there — the one about the owl who carried a letter a hundred years before we were born. I have marked the page with a bronze ribbon. Bring the key when you come.
+
+In confidence,`,
+  },
+  {
+    theme: 'dawn',
+    handwriting: 'scholar',
+    owl: 'flying',
+    recipientName: 'Friend',
+    senderName: 'Sera',
+    message: `The sky over the Owlery turned pink before the first bell rang, and the whole courtyard smelled of rain and fresh bread. I thought of you at the window with your tea, and hoped today would be gentle.
+
+There is a small parcel waiting at the gate for you — nothing grand, only something warm for the walk down the hill. Enjoy it while the light is still soft.
+
+Yours,`,
   },
 ]
 
@@ -640,9 +688,15 @@ export default function Compose() {
                 Letters from the Owlery
               </h2>
               <p className="subtitle">
-                Two finished letters, shown with the paper, handwriting, and courier that carried them.
+                Six finished letters, one in every atmosphere, shown with the paper, handwriting, and
+                courier that carried them.
               </p>
-              <div className="sample-grid mt-6 grid gap-8 lg:grid-cols-2">
+              <div
+                className="sample-grid mt-6"
+                role="region"
+                aria-label="Example letters, scroll sideways to read more"
+                tabIndex={0}
+              >
                 {SAMPLE_LETTERS.map((sample) => (
                   <figure className="sample-showcase" key={sample.senderName}>
                     <figcaption className="sample-caption">
@@ -659,8 +713,8 @@ export default function Compose() {
                   </figure>
                 ))}
               </div>
-              <p className="sample-swipe-hint hint mt-3 text-center sm:hidden">
-                Swipe sideways to read both letters.
+              <p className="sample-swipe-hint hint mt-3 text-center">
+                Scroll sideways to read all six letters.
               </p>
               <div className="home-cta mt-10 text-center">
                 <button type="button" className="btn btn-primary" onClick={() => goTo(1)}>

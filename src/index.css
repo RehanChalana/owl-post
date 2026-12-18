@@ -2097,6 +2097,39 @@ textarea {
   color: var(--bg-muted, #b2a891);
 }
 
+.sample-grid {
+  display: flex;
+  gap: 1.25rem;
+  margin-inline: -0.5rem;
+  padding: 0.25rem 0.5rem 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 0.5rem;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--accent, #d4a838) 55%, transparent) transparent;
+}
+
+.sample-grid::-webkit-scrollbar {
+  height: 8px;
+}
+
+.sample-grid::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent, #d4a838) 55%, transparent);
+}
+
+.sample-grid::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sample-grid .sample-showcase {
+  flex: 0 0 min(84vw, 32rem);
+  min-width: 0;
+  scroll-snap-align: center;
+}
+
 .sample-showcase {
   display: flex;
   flex-direction: column;
