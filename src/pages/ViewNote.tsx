@@ -236,7 +236,7 @@ export default function ViewNote() {
               <p className="sr-only">An owl is arriving with your letter.</p>
               <div className="arrival-scene" aria-hidden="true">
                 <div className="arrival-trail">
-                  {Array.from({ length: 16 }, (_, index) => (
+                  {Array.from({ length: 24 }, (_, index) => (
                     <span key={index} className="arrival-particle" />
                   ))}
                 </div>
