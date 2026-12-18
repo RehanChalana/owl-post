@@ -2328,7 +2328,7 @@ textarea {
   --ax2: 3vw;
   --ay2: -4vh;
   --ar2: 5deg;
-  --arrive-duration: 5s;
+  --arrive-duration: 6s;
 }
 
 .arrival-ink {
@@ -2341,7 +2341,7 @@ textarea {
   --ax2: -4vw;
   --ay2: -3vh;
   --ar2: -3deg;
-  --arrive-duration: 5.2s;
+  --arrive-duration: 6.2s;
 }
 
 .arrival-snow {
@@ -2354,7 +2354,7 @@ textarea {
   --ax2: 4vw;
   --ay2: -4vh;
   --ar2: 3deg;
-  --arrive-duration: 5.3s;
+  --arrive-duration: 6.3s;
 }
 
 .arrival-embers {
@@ -2367,7 +2367,7 @@ textarea {
   --ax2: -4vw;
   --ay2: 2vh;
   --ar2: -2deg;
-  --arrive-duration: 5.2s;
+  --arrive-duration: 6.2s;
 }
 
 .arrival-dust {
@@ -2380,7 +2380,7 @@ textarea {
   --ax2: -4vw;
   --ay2: -4vh;
   --ar2: 2deg;
-  --arrive-duration: 5.5s;
+  --arrive-duration: 6.5s;
 }
 
 .arrival-dawn {
@@ -2393,7 +2393,7 @@ textarea {
   --ax2: -4vw;
   --ay2: -4vh;
   --ar2: 3deg;
-  --arrive-duration: 5.2s;
+  --arrive-duration: 6.2s;
 }
 
 .arrival-scene {
