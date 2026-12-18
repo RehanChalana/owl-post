@@ -81,7 +81,7 @@ export default function ViewNote() {
 
   useEffect(() => {
     if (phase !== 'arriving') return
-    playArrivalWind(6400)
+    playArrivalWind(7000)
     const first = window.setTimeout(() => setArrivalCaption(0), 500)
     const second = window.setTimeout(() => setArrivalCaption(1), 3800)
     const third = window.setTimeout(() => setArrivalCaption(2), 7100)
