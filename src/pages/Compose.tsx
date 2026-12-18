@@ -214,8 +214,6 @@ export default function Compose() {
     Boolean(initialDraft?.message.trim() || initialDraft?.senderName.trim()),
   )
   const [mobilePreviewOpen, setMobilePreviewOpen] = useState(false)
-  const [sampleCanPrev, setSampleCanPrev] = useState(false)
-  const [sampleCanNext, setSampleCanNext] = useState(true)
   const headingRef = useRef<HTMLHeadingElement | null>(null)
   const sampleGridRef = useRef<HTMLDivElement | null>(null)
   const mountedRef = useRef(false)
@@ -247,19 +245,9 @@ export default function Compose() {
     }
   }, [])
 
-  function updateSampleArrows() {
-    const grid = sampleGridRef.current
-    if (!grid) return
-    const max = grid.scrollWidth - grid.clientWidth
-    setSampleCanPrev(grid.scrollLeft > 2)
-    setSampleCanNext(grid.scrollLeft < max - 2)
-  }
-
   useEffect(() => {
     const grid = sampleGridRef.current
     if (step !== 0 || !grid) return
-    let alive = true
-    updateSampleArrows()
     const onWheel = (event: WheelEvent) => {
       if (Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return
       const max = grid.scrollWidth - grid.clientWidth
@@ -270,19 +258,8 @@ export default function Compose() {
       event.preventDefault()
       grid.scrollLeft = next
     }
-    const onResize = () => updateSampleArrows()
     grid.addEventListener('wheel', onWheel, { passive: false })
-    grid.addEventListener('scroll', onResize, { passive: true })
-    window.addEventListener('resize', onResize)
-    document.fonts?.ready.then(() => {
-      if (alive) updateSampleArrows()
-    })
-    return () => {
-      alive = false
-      grid.removeEventListener('wheel', onWheel)
-      grid.removeEventListener('scroll', onResize)
-      window.removeEventListener('resize', onResize)
-    }
+    return () => grid.removeEventListener('wheel', onWheel)
   }, [step])
 
   function scrollSamples(direction: -1 | 1) {
@@ -291,8 +268,15 @@ export default function Compose() {
     const card = grid.querySelector<HTMLElement>('.sample-showcase')
     const gap = Number.parseFloat(getComputedStyle(grid).columnGap || getComputedStyle(grid).gap) || 0
     const stepWidth = (card?.offsetWidth ?? grid.clientWidth * 0.85) + gap
+    const max = Math.max(0, grid.scrollWidth - grid.clientWidth)
+    const atStart = grid.scrollLeft <= 2
+    const atEnd = grid.scrollLeft >= max - 2
+    let target = grid.scrollLeft + stepWidth * direction
+    if (direction === 1 && atEnd) target = 0
+    else if (direction === -1 && atStart) target = max
+    target = Math.max(0, Math.min(max, target))
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    grid.scrollBy({ left: stepWidth * direction, behavior: reduce ? 'auto' : 'smooth' })
+    grid.scrollTo({ left: target, behavior: reduce ? 'auto' : 'smooth' })
   }
 
   useEffect(() => {
@@ -747,7 +731,6 @@ export default function Compose() {
                   type="button"
                   className="sample-arrow sample-arrow-prev"
                   onClick={() => scrollSamples(-1)}
-                  disabled={!sampleCanPrev}
                   aria-label="Previous example letter"
                 >
                   <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -788,7 +771,6 @@ export default function Compose() {
                   type="button"
                   className="sample-arrow sample-arrow-next"
                   onClick={() => scrollSamples(1)}
-                  disabled={!sampleCanNext}
                   aria-label="Next example letter"
                 >
                   <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">

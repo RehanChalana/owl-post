@@ -2169,14 +2169,9 @@ textarea {
   right: 0;
 }
 
-.sample-arrow:hover:not(:disabled) {
+.sample-arrow:hover {
   border-color: var(--accent, #d4a838);
   background: color-mix(in srgb, var(--accent, #d4a838) 18%, var(--bg-2, #121a38));
-}
-
-.sample-arrow:disabled {
-  cursor: not-allowed;
-  opacity: 0.3;
 }
 
 .sample-swipe-hint {
