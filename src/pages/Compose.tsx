@@ -215,6 +215,7 @@ export default function Compose() {
   )
   const [mobilePreviewOpen, setMobilePreviewOpen] = useState(false)
   const headingRef = useRef<HTMLHeadingElement | null>(null)
+  const sampleGridRef = useRef<HTMLDivElement | null>(null)
   const mountedRef = useRef(false)
 
   const theme = themeById(themeId)
@@ -243,6 +244,23 @@ export default function Compose() {
       stopMusic()
     }
   }, [])
+
+  useEffect(() => {
+    const grid = sampleGridRef.current
+    if (step !== 0 || !grid) return
+    const onWheel = (event: WheelEvent) => {
+      if (Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return
+      const max = grid.scrollWidth - grid.clientWidth
+      if (max <= 1) return
+      const delta = event.deltaY * (event.deltaMode === 1 ? 16 : 1)
+      const next = Math.max(0, Math.min(max, grid.scrollLeft + delta))
+      if (next === grid.scrollLeft) return
+      event.preventDefault()
+      grid.scrollLeft = next
+    }
+    grid.addEventListener('wheel', onWheel, { passive: false })
+    return () => grid.removeEventListener('wheel', onWheel)
+  }, [step])
 
   useEffect(() => {
     if (!mountedRef.current) {
@@ -692,6 +710,7 @@ export default function Compose() {
                 courier that carried them.
               </p>
               <div
+                ref={sampleGridRef}
                 className="sample-grid mt-6"
                 role="region"
                 aria-label="Example letters, scroll sideways to read more"
