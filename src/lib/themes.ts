@@ -552,7 +552,7 @@ export const THEME_ARRIVALS: Record<ThemeId, ThemeArrival> = {
     variant: 'ink',
     captions: [
       'In a candlelit study, someone dipped a quill and wrote to you…',
-      'The ink dried, the wax pressed, and an owl was trusted with it.',
+      'The ink dried, {wax} pressed into a seal, and an owl was trusted with it.',
       "Dust settles on the old shelves — here's {owl} now!",
     ],
   },
@@ -576,7 +576,7 @@ export const THEME_ARRIVALS: Record<ThemeId, ThemeArrival> = {
     variant: 'dust',
     captions: [
       'Between towering shelves, someone slipped a letter into the dark…',
-      'Dust, bronze, a pressed seal — and one quiet owl took the errand.',
+      'Dust, bronze, {wax} pressed into a crest — and one quiet owl took the errand.',
       'A page turns in the hush — here comes {owl}!',
     ],
   },

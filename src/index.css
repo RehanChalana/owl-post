@@ -2423,10 +2423,14 @@ textarea {
 
 .arrival-trail {
   position: absolute;
-  inset: 0;
+  top: 0;
+  bottom: 0;
+  left: 50%;
   z-index: 0;
+  width: 100vw;
   overflow: visible;
   pointer-events: none;
+  transform: translateX(-50%);
 }
 
 .arrival-particle {
@@ -2569,67 +2573,131 @@ textarea {
 }
 
 .arrival-particle:nth-child(17) {
-  --px: -146px;
-  --py: -48px;
-  width: 6px;
-  height: 6px;
+  --px: -22vw;
+  --py: -88px;
+  width: 7px;
+  height: 7px;
   animation-delay: 1.1s;
 }
 
 .arrival-particle:nth-child(18) {
-  --px: 146px;
-  --py: 48px;
-  width: 7px;
-  height: 7px;
+  --px: 24vw;
+  --py: -70px;
+  width: 8px;
+  height: 8px;
   animation-delay: 1.6s;
 }
 
 .arrival-particle:nth-child(19) {
-  --px: -64px;
-  --py: -112px;
+  --px: -30vw;
+  --py: 18px;
   width: 8px;
   height: 8px;
   animation-delay: 2.3s;
 }
 
 .arrival-particle:nth-child(20) {
-  --px: 76px;
-  --py: 98px;
+  --px: 32vw;
+  --py: 34px;
   width: 7px;
   height: 7px;
   animation-delay: 3s;
 }
 
 .arrival-particle:nth-child(21) {
-  --px: -176px;
-  --py: 48px;
-  width: 6px;
-  height: 6px;
+  --px: -38vw;
+  --py: -34px;
+  width: 7px;
+  height: 7px;
   animation-delay: 3.55s;
 }
 
 .arrival-particle:nth-child(22) {
-  --px: 170px;
-  --py: 8px;
-  width: 8px;
-  height: 8px;
+  --px: 40vw;
+  --py: -12px;
+  width: 9px;
+  height: 9px;
   animation-delay: 4.15s;
 }
 
 .arrival-particle:nth-child(23) {
-  --px: -14px;
-  --py: 82px;
+  --px: -26vw;
+  --py: 92px;
   width: 6px;
   height: 6px;
   animation-delay: 4.65s;
 }
 
 .arrival-particle:nth-child(24) {
-  --px: 118px;
-  --py: -98px;
+  --px: 28vw;
+  --py: 84px;
   width: 7px;
   height: 7px;
   animation-delay: 5.05s;
+}
+
+.arrival-particle:nth-child(25) {
+  --px: -42vw;
+  --py: 52px;
+  width: 8px;
+  height: 8px;
+  animation-delay: 4.4s;
+}
+
+.arrival-particle:nth-child(26) {
+  --px: 42vw;
+  --py: 58px;
+  width: 8px;
+  height: 8px;
+  animation-delay: 4.8s;
+}
+
+.arrival-particle:nth-child(27) {
+  --px: -18vw;
+  --py: -118px;
+  width: 9px;
+  height: 9px;
+  animation-delay: 1.45s;
+}
+
+.arrival-particle:nth-child(28) {
+  --px: 20vw;
+  --py: -126px;
+  width: 8px;
+  height: 8px;
+  animation-delay: 1.95s;
+}
+
+.arrival-particle:nth-child(29) {
+  --px: -34vw;
+  --py: -102px;
+  width: 7px;
+  height: 7px;
+  animation-delay: 2.7s;
+}
+
+.arrival-particle:nth-child(30) {
+  --px: 36vw;
+  --py: -92px;
+  width: 8px;
+  height: 8px;
+  animation-delay: 3.2s;
+}
+
+.arrival-particle:nth-child(31) {
+  --px: -44vw;
+  --py: 6px;
+  width: 7px;
+  height: 7px;
+  animation-delay: 3.9s;
+}
+
+.arrival-particle:nth-child(32) {
+  --px: 44vw;
+  --py: 16px;
+  width: 8px;
+  height: 8px;
+  animation-delay: 4.35s;
 }
 
 .arrival-stars .arrival-particle {
