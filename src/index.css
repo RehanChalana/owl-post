@@ -2631,6 +2631,14 @@ textarea {
   display: none;
 }
 
+.envelope-keepsake .envelope-lining {
+  background: var(--envelope-lining, #131b38);
+}
+
+.envelope-keepsake .envelope-pocket::before {
+  opacity: 1;
+}
+
 /* Sending dispatch animation */
 .dispatch-stage {
   display: flex;
