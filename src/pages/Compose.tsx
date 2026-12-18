@@ -552,7 +552,7 @@ export default function Compose() {
                   Choose an owl courier, a paper, and a wax seal. Write a short letter, then share one
                   secret link — it vanishes after {LIMITS.ttlDays} days. No account, no feed.
                 </p>
-                <div className="mt-6 flex flex-wrap gap-3">
+                <div className="home-actions mt-6 flex flex-wrap gap-3">
                   <button type="button" className="btn btn-primary" onClick={() => goTo(1)}>
                     Send a letter by owl
                   </button>
@@ -605,14 +605,14 @@ export default function Compose() {
               </li>
             </ol>
 
-            <section id="examples" className="mt-12" aria-labelledby="examples-title">
+            <section id="examples" className="home-examples mt-12" aria-labelledby="examples-title">
               <h2 id="examples-title" className="section-title mt-0">
                 Letters from the Owlery
               </h2>
               <p className="subtitle">
                 Two finished letters, shown with the paper, handwriting, and courier that carried them.
               </p>
-              <div className="mt-6 grid gap-8 lg:grid-cols-2">
+              <div className="sample-grid mt-6 grid gap-8 lg:grid-cols-2">
                 {SAMPLE_LETTERS.map((sample) => (
                   <figure className="sample-showcase" key={sample.senderName}>
                     <figcaption className="sample-caption">
@@ -629,7 +629,10 @@ export default function Compose() {
                   </figure>
                 ))}
               </div>
-              <div className="mt-10 text-center">
+              <p className="sample-swipe-hint hint mt-3 text-center sm:hidden">
+                Swipe sideways to read both letters.
+              </p>
+              <div className="home-cta mt-10 text-center">
                 <button type="button" className="btn btn-primary" onClick={() => goTo(1)}>
                   Send a letter by owl
                 </button>
