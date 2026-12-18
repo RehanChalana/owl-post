@@ -2131,6 +2131,46 @@ textarea {
   scroll-snap-align: center;
 }
 
+.sample-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  margin-top: 0.65rem;
+}
+
+.sample-arrow {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--bg-ink, #f6ecd8) 22%, transparent);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--bg-2, #121a38) 55%, transparent);
+  color: var(--bg-ink, #f6ecd8);
+  font-family: Georgia, serif;
+  font-size: 1.55rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform 150ms ease, border-color 150ms ease, opacity 150ms ease;
+}
+
+.sample-arrow:hover:not(:disabled) {
+  transform: translateY(-1px);
+  border-color: var(--accent, #d4a838);
+}
+
+.sample-arrow:disabled {
+  cursor: not-allowed;
+  opacity: 0.35;
+}
+
+.sample-swipe-hint {
+  margin: 0;
+  font-size: 0.72rem;
+}
+
 .sample-showcase {
   display: flex;
   flex-direction: column;
