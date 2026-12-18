@@ -236,12 +236,9 @@ export default function ViewNote() {
               <p className="sr-only">An owl is arriving with your letter.</p>
               <div className="arrival-scene" aria-hidden="true">
                 <div className="arrival-trail">
-                  <span className="arrival-particle" />
-                  <span className="arrival-particle" />
-                  <span className="arrival-particle" />
-                  <span className="arrival-particle" />
-                  <span className="arrival-particle" />
-                  <span className="arrival-particle" />
+                  {Array.from({ length: 16 }, (_, index) => (
+                    <span key={index} className="arrival-particle" />
+                  ))}
                 </div>
                 <div className="arrival-flyer">
                   <Envelope

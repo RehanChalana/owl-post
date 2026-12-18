@@ -2453,15 +2453,15 @@ textarea {
   --py: -72px;
   width: 7px;
   height: 7px;
-  animation-delay: 1.7s;
+  animation-delay: 1.45s;
 }
 
 .arrival-particle:nth-child(3) {
   --px: -150px;
   --py: 16px;
-  width: 6px;
-  height: 6px;
-  animation-delay: 2.45s;
+  width: 7px;
+  height: 7px;
+  animation-delay: 1.95s;
 }
 
 .arrival-particle:nth-child(4) {
@@ -2469,23 +2469,103 @@ textarea {
   --py: 28px;
   width: 9px;
   height: 9px;
-  animation-delay: 3.2s;
+  animation-delay: 2.45s;
 }
 
 .arrival-particle:nth-child(5) {
   --px: -72px;
   --py: 82px;
-  width: 7px;
-  height: 7px;
-  animation-delay: 3.95s;
+  width: 8px;
+  height: 8px;
+  animation-delay: 2.95s;
 }
 
 .arrival-particle:nth-child(6) {
   --px: 88px;
   --py: 74px;
-  width: 5px;
-  height: 5px;
-  animation-delay: 4.7s;
+  width: 6px;
+  height: 6px;
+  animation-delay: 3.45s;
+}
+
+.arrival-particle:nth-child(7) {
+  --px: -46px;
+  --py: -94px;
+  width: 9px;
+  height: 9px;
+  animation-delay: 1.2s;
+}
+
+.arrival-particle:nth-child(8) {
+  --px: 58px;
+  --py: -90px;
+  width: 7px;
+  height: 7px;
+  animation-delay: 1.7s;
+}
+
+.arrival-particle:nth-child(9) {
+  --px: -166px;
+  --py: -20px;
+  width: 8px;
+  height: 8px;
+  animation-delay: 2.2s;
+}
+
+.arrival-particle:nth-child(10) {
+  --px: 158px;
+  --py: -32px;
+  width: 9px;
+  height: 9px;
+  animation-delay: 2.7s;
+}
+
+.arrival-particle:nth-child(11) {
+  --px: -134px;
+  --py: 68px;
+  width: 7px;
+  height: 7px;
+  animation-delay: 3.2s;
+}
+
+.arrival-particle:nth-child(12) {
+  --px: 138px;
+  --py: 62px;
+  width: 8px;
+  height: 8px;
+  animation-delay: 3.7s;
+}
+
+.arrival-particle:nth-child(13) {
+  --px: -24px;
+  --py: 36px;
+  width: 7px;
+  height: 7px;
+  animation-delay: 4.2s;
+}
+
+.arrival-particle:nth-child(14) {
+  --px: 32px;
+  --py: 48px;
+  width: 6px;
+  height: 6px;
+  animation-delay: 4.65s;
+}
+
+.arrival-particle:nth-child(15) {
+  --px: -102px;
+  --py: -28px;
+  width: 8px;
+  height: 8px;
+  animation-delay: 2.05s;
+}
+
+.arrival-particle:nth-child(16) {
+  --px: 98px;
+  --py: -6px;
+  width: 7px;
+  height: 7px;
+  animation-delay: 3.05s;
 }
 
 .arrival-stars .arrival-particle {
@@ -2510,12 +2590,18 @@ textarea {
 }
 
 .arrival-snow .arrival-particle {
-  width: 7px;
-  height: 7px;
+  width: 9px;
+  height: 9px;
   border-radius: 50%;
-  background: #f1fbff;
-  box-shadow: 0 0 8px rgba(210, 236, 255, 0.7);
+  background: #f7fcff;
+  box-shadow: 0 0 10px rgba(210, 236, 255, 0.85);
   animation-name: arrival-snow-particle;
+  animation-duration: 2.15s;
+}
+
+.arrival-snow .arrival-particle:nth-child(3n) {
+  width: 6px;
+  height: 6px;
 }
 
 .arrival-embers .arrival-particle {
@@ -2528,11 +2614,18 @@ textarea {
 }
 
 .arrival-dust .arrival-particle {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #d6c78e;
+  box-shadow: 0 0 7px rgba(214, 199, 142, 0.55);
+  animation-name: arrival-dust-particle;
+  animation-duration: 2.4s;
+}
+
+.arrival-dust .arrival-particle:nth-child(3n) {
   width: 4px;
   height: 4px;
-  border-radius: 50%;
-  background: #cbbd85;
-  animation-name: arrival-dust-particle;
 }
 
 .arrival-dawn .arrival-particle {
@@ -2650,8 +2743,8 @@ textarea {
     opacity: 0;
     transform: translate(-50%, -50%) scale(0.4);
   }
-  30% {
-    opacity: 0.9;
+  25% {
+    opacity: 0.95;
   }
   100% {
     opacity: 0;
@@ -2678,8 +2771,8 @@ textarea {
     opacity: 0;
     transform: translate(-50%, -50%) scale(0.4);
   }
-  35% {
-    opacity: 0.65;
+  30% {
+    opacity: 0.9;
   }
   100% {
     opacity: 0;
