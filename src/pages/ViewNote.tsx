@@ -16,16 +16,17 @@ import {
   toggleMusic,
 } from '../lib/audio'
 import { downloadLetterPdf } from '../lib/letterPdf'
-import { musicById, owlById, themeById, themeStyle } from '../lib/themes'
+import { THEME_ARRIVALS, musicById, owlById, themeById, themeStyle } from '../lib/themes'
 
 type LoadState = 'loading' | 'ready' | 'missing' | 'error'
-type Phase = 'closed' | 'opening' | 'open'
+type Phase = 'arriving' | 'closed' | 'opening' | 'open'
 
 export default function ViewNote() {
   const { id } = useParams<{ id: string }>()
   const [state, setState] = useState<LoadState>(id ? 'loading' : 'missing')
   const [note, setNote] = useState<Note | null>(null)
   const [phase, setPhase] = useState<Phase>('closed')
+  const [arrivalCaption, setArrivalCaption] = useState(0)
   const [attempt, setAttempt] = useState(0)
   const [playingTrack, setPlayingTrack] = useState<MusicId | null>(getPlayingTrack)
   const [pdfState, setPdfState] = useState<'idle' | 'working' | 'error'>('idle')
@@ -55,6 +56,9 @@ export default function ViewNote() {
         const data = (await response.json()) as Note
         setNote(data)
         setState('ready')
+        setArrivalCaption(0)
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        setPhase(reduced ? 'closed' : 'arriving')
       })
       .catch((error: unknown) => {
         if ((error as Error).name === 'AbortError') return
@@ -63,6 +67,18 @@ export default function ViewNote() {
 
     return () => controller.abort()
   }, [id, attempt])
+
+  useEffect(() => {
+    if (phase !== 'arriving') return
+    const second = window.setTimeout(() => setArrivalCaption(1), 1100)
+    const third = window.setTimeout(() => setArrivalCaption(2), 2400)
+    const done = window.setTimeout(() => setPhase('closed'), 3500)
+    return () => {
+      window.clearTimeout(second)
+      window.clearTimeout(third)
+      window.clearTimeout(done)
+    }
+  }, [phase])
 
   useEffect(() => {
     if (phase !== 'opening') return
@@ -75,6 +91,7 @@ export default function ViewNote() {
   }, [phase])
 
   function retry() {
+    setPhase('closed')
     setState('loading')
     setAttempt((value) => value + 1)
   }
@@ -112,6 +129,7 @@ export default function ViewNote() {
   const courier = owlById(note?.owl ?? NOTE_DEFAULTS.owl)
   const noteMusic = note?.music ?? NOTE_DEFAULTS.music
   const musicMeta = musicById(noteMusic)
+  const arrival = THEME_ARRIVALS[theme.id]
 
   return (
     <div className="app-shell" style={themeStyle(theme, note?.seal ?? NOTE_DEFAULTS.seal)}>
@@ -133,7 +151,7 @@ export default function ViewNote() {
             </span>
           </Link>
           <div className="flex flex-wrap items-center gap-2">
-            {note && noteMusic !== 'none' && phase !== 'closed' ? (
+            {note && noteMusic !== 'none' && phase !== 'closed' && phase !== 'arriving' ? (
               <button
                 type="button"
                 className="pill pill-interactive"
@@ -197,8 +215,43 @@ export default function ViewNote() {
             </div>
           )}
 
-          {state === 'ready' && note && phase !== 'open' && (
-            <div className="reveal-stage text-center">
+          {state === 'ready' && note && phase === 'arriving' && (
+            <div className={`arrival-stage arrival-${arrival.variant}`} aria-live="polite">
+              <p className="sr-only">An owl is arriving with your letter.</p>
+              <div className="arrival-scene" aria-hidden="true">
+                <div className="arrival-trail">
+                  <span className="arrival-particle" />
+                  <span className="arrival-particle" />
+                  <span className="arrival-particle" />
+                  <span className="arrival-particle" />
+                  <span className="arrival-particle" />
+                  <span className="arrival-particle" />
+                </div>
+                <div className="arrival-flyer">
+                  <Envelope
+                    owl={note.owl}
+                    seal={note.seal ?? NOTE_DEFAULTS.seal}
+                    envelope={note.envelope ?? NOTE_DEFAULTS.envelope}
+                    phase="closed"
+                    recipientName={note.recipientName}
+                  />
+                </div>
+              </div>
+              <p key={arrivalCaption} className="arrival-caption">
+                {arrival.captions[arrivalCaption].replace('{owl}', courier.name)}
+              </p>
+              <button
+                type="button"
+                className="btn btn-ghost btn-sm arrival-skip"
+                onClick={() => setPhase('closed')}
+              >
+                Skip ahead
+              </button>
+            </div>
+          )}
+
+          {state === 'ready' && note && phase !== 'open' && phase !== 'arriving' && (
+            <div className="reveal-stage page-enter text-center">
               <p className="sr-only" aria-live="polite">
                 {phase === 'opening' ? 'Breaking the wax seal and opening your letter' : ''}
               </p>
@@ -250,6 +303,21 @@ export default function ViewNote() {
               <p className="sr-only" aria-live="polite">
                 Letter opened
               </p>
+              <div
+                className="letter-keepsake"
+                role="img"
+                aria-label="The open envelope your letter arrived in"
+              >
+                <Envelope
+                  owl={note.owl}
+                  seal={null}
+                  envelope={note.envelope ?? NOTE_DEFAULTS.envelope}
+                  phase="open"
+                  recipientName={note.recipientName}
+                  className="envelope-keepsake"
+                  compact
+                />
+              </div>
               <div ref={letterCaptureRef}>
                 <Letter
                   message={note.message}

@@ -532,6 +532,64 @@ export const MUSICS: MusicMeta[] = [
   },
 ]
 
+export type ArrivalVariant = 'stars' | 'ink' | 'snow' | 'embers' | 'dust' | 'dawn'
+
+export type ThemeArrival = {
+  variant: ArrivalVariant
+  captions: [string, string, string]
+}
+
+export const THEME_ARRIVALS: Record<ThemeId, ThemeArrival> = {
+  midnight: {
+    variant: 'stars',
+    captions: [
+      'Far above the sleeping rooftops, someone wrote you a letter…',
+      'They sealed it in midnight wax and gave it to an owl.',
+      "A star winks. Ah — here's {owl} now!",
+    ],
+  },
+  parchment: {
+    variant: 'ink',
+    captions: [
+      'In a candlelit study, someone dipped a quill and wrote to you…',
+      'The ink dried, the wax pressed, and an owl was trusted with it.',
+      "Dust settles on the old shelves — here's {owl} now!",
+    ],
+  },
+  snowfall: {
+    variant: 'snow',
+    captions: [
+      'Beyond frost-laced windows, someone wrote you a letter…',
+      'They bundled it in wax and sent it out into the snow.',
+      "Snowflakes scatter — here's {owl} now!",
+    ],
+  },
+  hearth: {
+    variant: 'embers',
+    captions: [
+      'Beside a crackling fire, someone wrote you a letter…',
+      'They sealed it warm and handed it to a waiting owl.',
+      "An ember pops — here's {owl} now!",
+    ],
+  },
+  archive: {
+    variant: 'dust',
+    captions: [
+      'Between towering shelves, someone slipped a letter into the dark…',
+      'Dust, bronze, a pressed seal — and one quiet owl took the errand.',
+      'A page turns in the hush — here comes {owl}!',
+    ],
+  },
+  dawn: {
+    variant: 'dawn',
+    captions: [
+      'At first light, someone wrote you a letter…',
+      'They sealed it in rose-gold wax as the sky turned pink.',
+      "The morning glows — here's {owl} now!",
+    ],
+  },
+}
+
 export function themeById(id: ThemeId): Theme {
   return THEMES.find((theme) => theme.id === id) ?? THEMES[0]
 }
