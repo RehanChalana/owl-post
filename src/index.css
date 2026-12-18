@@ -1784,6 +1784,18 @@ textarea {
   z-index: 1;
 }
 
+.envelope-ribbon,
+.envelope-bow,
+.envelope-twine {
+  transition: opacity 180ms ease;
+}
+
+.envelope.is-open .envelope-ribbon,
+.envelope.is-open .envelope-bow,
+.envelope.is-open .envelope-twine {
+  opacity: 0;
+}
+
 .envelope.is-open .envelope-letter {
   opacity: 1;
   transform: translateY(-38%) scale(1);
