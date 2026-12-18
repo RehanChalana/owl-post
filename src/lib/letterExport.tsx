@@ -547,7 +547,6 @@ export async function renderLetterToCanvas(
   const muted = vars['--muted'] ?? '#6c5a44'
   const fontDisplay = vars['--font-display'] ?? '"Cinzel", Georgia, serif'
   const fontSign = vars['--font-sign'] ?? '"Caveat", cursive'
-  const sheetRadius = theme.id === 'dawn' ? 18 : 12
 
   const displayFamily = unquote(primaryFamily(fontDisplay))
   const signFamily = unquote(primaryFamily(fontSign))
@@ -642,10 +641,8 @@ export async function renderLetterToCanvas(
 
   const backgroundSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="${SHEET_W}" height="${sheetH}" viewBox="0 0 ${SHEET_W} ${sheetH}">
 <defs>
-<clipPath id="sheetClip"><rect width="${SHEET_W}" height="${sheetH}" rx="${sheetRadius}"/></clipPath>
 ${overlayDefs}
 </defs>
-<g clip-path="url(#sheetClip)">
 <rect width="${SHEET_W}" height="${sheetH}" fill="${paper}"/>
 ${overlayRects}
 <rect x="10" y="10" width="${SHEET_W - 20}" height="${sheetH - 20}" rx="${frame.radius}" fill="none" stroke="${frame.color}" stroke-opacity="${frame.opacity}" stroke-width="1.2"/>
@@ -656,7 +653,6 @@ ${cornerSvg('tr', SHEET_W - 12 - CORNER_SIZE, 12)}
 ${cornerSvg('bl', 12, sheetH - 12 - CORNER_SIZE)}
 ${cornerSvg('br', SHEET_W - 12 - CORNER_SIZE, sheetH - 12 - CORNER_SIZE)}
 <g opacity="0.52" transform="rotate(-11 ${round(postmarkCenterX)} ${round(postmarkCenterY)})">${postmarkSvg}</g>
-</g>
 </svg>`
 
   const backgroundImage = await loadSvgImage(backgroundSvg)
